@@ -1,5 +1,5 @@
 'use strict';
-/* Sword Fighting. Metres and seconds. Duels run along x on a platform 8 m long; side 0 stands at -x and faces +x. */
+/* Sword Fighting. Meters and seconds. Duels run along x on a platform 8 m long; side 0 stands at -x and faces +x. */
 const SW = { len: 4, gap: 1.6, push: [.5, .95, 1.4], names: ['Light', 'Solid', 'Heavy'], S: 1.12 };
 const DIR8 = [[0, 1], [.707, .707], [1, 0], [.707, -.707], [0, -1], [-.707, -.707], [-1, 0], [-.707, .707]], ARW = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
 const RIBN = ['#ff7a4a', '#3fa7ff', '#ffd23e', '#7ddf64', '#d58bff', '#ff8fc0', '#59e0d0', '#ffffff'];
@@ -9,7 +9,7 @@ function sliceGeo(G, N, cap) {
   for (let t = 0; t < G.ix.length; t += 3) { const I = [G.ix[t], G.ix[t + 1], G.ix[t + 2]], d = I.map(dst); for (let s = 0; s < 2; s++) { const sg = s ? -1 : 1, inn = d.map(q => q * sg >= 0), n = inn.filter(Boolean).length; if (n === 3) { out[s].ix.push(use(s, I[0]), use(s, I[1]), use(s, I[2])); continue; } if (!n) continue; const poly = [], ed = []; for (let k = 0; k < 3; k++) { const a = I[k], b = I[(k + 1) % 3], da = d[k], db = d[(k + 1) % 3]; if (inn[k]) poly.push(use(s, a)); if (inn[k] !== inn[(k + 1) % 3]) { const v = mix(vx(a), vx(b), da / (da - db)); poly.push(put(out[s], v)); ed.push(v.slice(0, 3)); } } for (let k = 1; k + 1 < poly.length; k++) out[s].ix.push(poly[0], poly[k], poly[k + 1]); if (ed.length === 2) loops[s].push(ed); } }
   const c = col(cap); for (let s = 0; s < 2; s++) { if (!loops[s].length) continue; const m = [0, 0, 0]; for (const [a] of loops[s]) for (let k = 0; k < 3; k++) m[k] += a[k] / loops[s].length; const nn = V.mul(N, s ? 1 : -1), pt = p => put(out[s], [...p, ...nn, ...c, 0, 0, 0]); for (const [a, b] of loops[s]) { const w = V.dot(V.cross(V.sub(a, m), V.sub(b, m)), nn) > 0; const A = pt(m), B = pt(w ? a : b), C = pt(w ? b : a); out[s].ix.push(A, B, C); } } return out;
 }
-const SWT = { bay: ['Harbour stage', 'gold'], falls: ['Waterfall stage', 'day'], roof: ['Rooftop nets', 'gold'], snow: ['Winter pool', 'snow'] };
+const SWT = { bay: ['Harbor stage', 'gold'], falls: ['Waterfall stage', 'day'], roof: ['Rooftop nets', 'gold'], snow: ['Winter pool', 'snow'] };
 const EKIND = [['Shield bearer', 1, 'flat', 1.1], ['Twin blades', 1, 'none', .72], ['Long pole', 1, 'tall', 1.2], ['Dancer', 1, 'swap', .85], ['Juggler', 1, 'none', .95], ['Bell ringer', 2, 'flat', 1.15], ['Heavy guard', 3, 'tall', 1.4], ['Mirror fighter', 2, 'copy', 1]];
 const GSTAGE = [['Beach steps', [[0], [2, 0]]], ['Fishing market', [[0, 4], [1], [2, 0]]], ['Rope bridge', [[2], [1, 3], [5]]], ['Bamboo garden', [[3, 3], [0, 1, 4], [5]]], ['The Lantern Captain', [[0, 2], ['cap']]], ['Drum tower', [[5, 0], [1, 1], [6]]], ['Silk hall', [[3, 1], [7], [2, 4, 3]]], ['Waterfall path', [[6], [1, 3, 1], [7, 5]]], ['Night rooftops', [[1, 1, 3], [6, 2], [7, 7]]], ['The Silk Magician', [[7, 3], [6, 1], ['mag']]]];
 

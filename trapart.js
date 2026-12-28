@@ -4,14 +4,14 @@ const TINK = '#2b2338', TPAT = ['dots', 'stripes', 'check', 'zig', 'cross', 'rin
 const TI = {
   c: null, t: 0,
   path(p, f, w = .068, s = TINK) { const c = this.c; c.beginPath(); p(c); if (f) { c.fillStyle = f; c.fill(); } if (w) { c.lineWidth = w; c.strokeStyle = s; c.lineJoin = c.lineCap = 'round'; c.stroke(); } },
-  /* solid colours are lit from above: a lighter top, a darker foot and a glint along the edge */
+  /* solid colors are lit from above: a lighter top, a darker foot and a glint along the edge */
   mc: new Map(), tone(f) { let e = this.mc.get(f); if (!e) this.mc.set(f, e = [AMIX(f, '#fff8e6', .34), f, AMIX(f, '#241238', .26)]); return e; },
   lit(f, y0, y1) { if (typeof f !== 'string' || f.length !== 7 || f[0] !== '#' || y1 - y0 < .1) return f; const T = this.tone(f), g = this.c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, T[0]); g.addColorStop(.42, T[1]); g.addColorStop(1, T[2]); return g; },
   box(x, y, w, h, r, f, lw, s) { this.path(c => c.roundRect(x, y, Math.max(.001, w), Math.max(.001, h), Math.min(r, w / 2, h / 2)), this.lit(f, y, y + h), lw, s); if (f && f.length === 7 && h > .22 && w > .3 && lw !== 0) { const c = this.c, i = .085 + Math.min(r, h / 2) * .3; c.beginPath(); c.moveTo(x + Math.min(r, w / 3) + .05, y + i); c.lineTo(x + w - Math.min(r, w / 3) - .05, y + i); c.lineWidth = .045; c.lineCap = 'round'; c.strokeStyle = 'rgba(255,255,255,.55)'; c.stroke(); } },
   circ(x, y, r, f, lw, s) { let g = f; if (typeof f === 'string' && f.length === 7 && r > .07) { const T = this.tone(f); g = this.c.createRadialGradient(x - r * .35, y - r * .42, r * .05, x, y, r * 1.08); g.addColorStop(0, T[0]); g.addColorStop(.5, T[1]); g.addColorStop(1, T[2]); } this.path(c => c.arc(x, y, r, 0, TAU), g, lw, s); },
   poly(P, f, lw, s, open) { if (f && f.length === 7) { let a = 1e9, b = -1e9; for (const p of P) { a = Math.min(a, p[1]); b = Math.max(b, p[1]); } f = this.lit(f, a, b); } this.path(c => { P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); if (!open) c.closePath(); }, f, lw, s); },
   line(P, w = .09, s = TINK) { this.poly(P, null, w, s, 1); },
-  /* the stitched owner's tag: colour and pattern both say who placed it */
+  /* the stitched owner's tag: color and pattern both say who placed it */
   tag(x, y, col, pat, s = .3) { const c = this.c; c.save(); c.translate(x, y); c.scale(s, s); this.box(-.8, -.55, 1.6, 1.1, .2, col, .14); c.strokeStyle = c.fillStyle = '#ffffffd8'; c.lineWidth = .13; c.beginPath(); switch (TPAT[pat % 8]) { case 'dots': for (const X of [-.4, 0, .4]) { c.moveTo(X + .12, 0); c.arc(X, 0, .12, 0, TAU); } c.fill(); break; case 'stripes': for (const X of [-.4, 0, .4]) { c.moveTo(X - .15, .3); c.lineTo(X + .15, -.3); } c.stroke(); break; case 'check': c.rect(-.4, -.3, .3, .3); c.rect(-.1, 0, .3, .3); c.rect(.2, -.3, .3, .3); c.fill(); break; case 'zig': c.moveTo(-.5, .15); c.lineTo(-.25, -.2); c.lineTo(0, .15); c.lineTo(.25, -.2); c.lineTo(.5, .15); c.stroke(); break; case 'cross': c.moveTo(-.2, 0); c.lineTo(.2, 0); c.moveTo(0, -.25); c.lineTo(0, .25); c.stroke(); break; case 'rings': c.arc(0, 0, .25, 0, TAU); c.stroke(); break; case 'bars': c.moveTo(-.45, -.15); c.lineTo(.45, -.15); c.moveTo(-.45, .15); c.lineTo(.45, .15); c.stroke(); } c.restore(); },
   teeth(x0, x1, y, h, f = '#ff5a2a', n) { n ||= Math.max(2, Math.round((x1 - x0) / .28)); const P = [[x0, y]]; for (let i = 0; i < n; i++) { P.push([lerp(x0, x1, (i + .5) / n), y - h], [lerp(x0, x1, (i + 1) / n), y]); } this.poly(P, f, .06); },
 };
@@ -60,7 +60,7 @@ const TART = {
   /* editor only */
   ground(d, t, p) { TI.box(-p.w0 / 2, -p.h0 / 2, p.w0, p.h0, .1, '#8a94a6'); },
 };
-/* the runners: eight animals (trapcast.js), then eight pieces of luggage. o: {k kind, c colour, f facing, v speed, vy, st state, t clock, ph stride, hurt} drawn with feet at 0,0 */
+/* the runners: eight animals (trapcast.js), then eight pieces of luggage. o: {k kind, c color, f facing, v speed, vy, st state, t clock, ph stride, hurt} drawn with feet at 0,0 */
 const TWHO = ['Cuthbert the capybara', 'Marina the otter', 'Percival the penguin', 'Saffron the red panda', 'Baxter the moose', 'Dotty the toad', 'Gulliver the pelican', 'Rocco the armadillo', 'Rolly the case', 'Brolly the umbrella', 'Duff the holdall', 'Satch the satchel', 'Hatty the hatbox', 'Thermo the flask', 'Packer the backpack', 'Strum the guitar case'];
 const TBODY = [
   c => { TI.line([[-.16, -.98], [-.16, -1.1], [.16, -1.1], [.16, -.98]], .08); TI.box(-.34, -.99, .68, .72, .13, c); for (const x of [-.2, 0, .2]) TI.line([[x, -.42], [x, -.32]], .05, '#0003'); TI.line([[-.3, -.46], [.3, -.46]], .05, '#0002'); },

@@ -15,7 +15,8 @@
 | Memories | Camera button on screen and phones, photo album, past games, running score with each friend | done |
 | Start | Play on this device, use this screen as the TV (no buttons, phones do everything), use this phone as a controller, one phone and a TV. Just friends, or friends and bots | done |
 | Hair | 36 styles in four groups, 22 of them new and mostly men's cuts: fades, quiff, pompadour, slick back, flat top, curtains, twists, locs, cornrows and more. All fit under hats | done |
-| Home | Four layouts: table, grid, list, big picture | done |
+| Home | Four layouts, nine color palettes (one follows the player's own color) and thirteen backgrounds: five versions of the room, seven plain ones, or a photo that stays on the device | done |
+| Motion | Rebuilt: reads which way is up, right and towards the TV, so a swing means the same however the phone is held; punches and thrusts are read from the hand's speed; wind-ups are ignored | done |
 | One phone and a TV | Three guided steps, a quieter home screen, controls that work without looking, a mark under each thumb, a picture that stays steady in a swing and fills phones with a notch | done |
 | App | Steps for each browser on the first visit, one-tap adding where offered, the player carried over on iPhone, opens with no internet | done |
 | Extra | Tutorials before each game, one phone and a TV, joining over any network, live picture for far friends | done |
@@ -23,6 +24,8 @@
 ## Checked by automatic tests in a computer browser
 - Every mode of every game with 1 and 8 players: 140 runs with random buttons, no errors. With bots turned off, 66 runs with 2 and 3 people; one crash in Basketball with two people was found and fixed.
 - Every mode played to its results screen with one person and with three. Found and fixed: grabbing the sack crashed Platform Brawl's distance mode, a landed sack was counted again and again until it crashed, a sword duel that ran out of time crashed, and tied teammates were all given a win.
+- Motion: 23 kinds of movement, four times each, made by a simulated phone and reported the way each browser does it. On iPhone and Android style readings 92 of 92 were read correctly (6 to 8 of 92 before), about 0 ms after the fastest point of the swing (about 40 before). Steering followed within half a degree (6 degrees off and 0.12 s behind before). A real arm has not tried it yet.
+- Looks: every palette and background, kept after a reload, white text readable on all of them.
 - One phone and a TV: 23 steps with real touches and pretend movement.
 - The app guide: 19 steps, including a first start with empty storage. Opening with no internet and updating: 7 steps.
 - Memory: starting and leaving each game over and over does not pile anything up.

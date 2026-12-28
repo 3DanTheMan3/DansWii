@@ -1,6 +1,6 @@
 'use strict';
 /* The Parlor people: big round heads, simple cheerful faces, soft clothes and one skeleton, posed in code for every game.
-   Measurements are in metres for someone 1.5 m tall. A character faces +z. */
+   Measurements are in meters for someone 1.5 m tall. A character faces +z. */
 const mixC = (a, b, t) => { a = col(a); b = col(b); t = clamp(t, 0, 1); return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; };
 /* how far a headphone band has to rise to clear each tall hairstyle */
 const HUP = { 9: .06, 16: .03, 17: .035, 19: .045, 23: .04, 24: .04, 25: .04, 31: .025, 34: .02, 32: .02 };

@@ -1,5 +1,5 @@
 'use strict';
-/* Basketball. Metres and seconds. The rim is centred on x = 0, z = 0 and the court runs out along +z. */
+/* Basketball. Meters and seconds. The rim is centered on x = 0, z = 0 and the court runs out along +z. */
 const HP = { rim: 3.05, rr: .2375, tube: .009, br: .12, board: -.38, g: 9.81, arc: 6.75, half: 12.2, side: 7.5, base: -1.5, S: 1.28 };
 const hpD = p => Math.hypot(p[0], p[2]);
 /* velocity that carries a ball from a to the ring at a given launch angle. bank aims off the glass, floor bounces it in */
@@ -56,7 +56,7 @@ function hpCourt(id) {
 const TRICKS = [['Straight up', 'Any way it goes in', {}], ['Nothing but net', 'It must not touch the rim or the board', { need: b => !b.rim && !b.gls, hw: .9 }], ['Off the glass', 'It must touch the backboard', { bank: 1, need: b => b.gls }], ['Moon shot', 'As high as you can', { deg: 69, hw: .75 }], ['Bounce it in', 'Off the floor first', { floor: 1, need: b => b.bn > 0, hw: .8 }], ['Over the head', 'Facing the wrong way', { back: 1, deg: 60, hw: .7 }], ['One knee', 'Down low', { low: 1, deg: 56, hw: .85 }], ['Hook shot', 'One hand, side on', { hook: 1, deg: 57, hw: .8 }]];
 const HSPOT = [['the free throw line', 0, 4.2], ['the left wing', -4.9, 4.9], ['the top of the arc', 0, 7], ['the right wing', 4.9, 4.9], ['the left corner', -6.8, .3], ['the right corner', 6.8, .3], ['close range', 1.6, 2.2], ['way downtown', 0, 9.6]];
 const RACKS = [[-6.75, .2], [-5, 4.95], [0, 7.05], [5, 4.95], [6.75, .2]];
-const HTEAM = [['Night Shift', [1.3, .8, 1]], ['Corner Shop', [1.4, .6, 1.3]], ['Early Birds', [.7, 1.4, .9]], ['Tin Roof', [.9, 1.2, .8]], ['Harbour Six', [1, 1, 1.3]], ['Loose Change', [1.1, 1.3, .7]]];
+const HTEAM = [['Night Shift', [1.3, .8, 1]], ['Corner Shop', [1.4, .6, 1.3]], ['Early Birds', [.7, 1.4, .9]], ['Tin Roof', [.9, 1.2, .8]], ['Harbor Six', [1, 1, 1.3]], ['Loose Change', [1.1, 1.3, .7]]];
 const WORDS = ['HOOPS', 'CRISP', 'JELLY', 'LEMON'];
 
 class HoopGame extends Play {

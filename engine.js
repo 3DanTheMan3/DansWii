@@ -160,7 +160,7 @@ const Prim = {
     return { p, n, u, i };
   },
 };
-/* what a colour is made of, for models that share a palette; code numbers are listed in people.js */
+/* what a color is made of, for models that share a palette; code numbers are listed in people.js */
 const SURF = {}; const surfs = (code, ...c) => c.forEach(k => SURF[k] = code);
 class Geo {
   constructor() { this.v = []; this.ix = []; this.n = 0; }
@@ -461,7 +461,7 @@ const R = {
     if (!n) return; const u = this.pP.u; gl.useProgram(this.pP.p); gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform3f(u.uR, Vm[0], Vm[4], Vm[8]); gl.uniform3f(u.uU, Vm[1], Vm[5], Vm[9]);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.pBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, D, 0, n * 12); gl.bindVertexArray(this.pVao); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); gl.enable(gl.CULL_FACE); gl.depthMask(true);
   },
-  /* how many pixels tall something s metres high at p was, in the last frame's nearest view */
+  /* how many pixels tall something s meters high at p was, in the last frame's nearest view */
   px(p, s) { let m = 0; for (const [e, k] of this.cam1) m = Math.max(m, s * k / Math.max(.2, V.dist(p, e))); return m; },
   /* world point -> css pixels inside a view, or null when behind */
   project(v, p) { const m = v.vp; if (!m) return null; const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; if (w <= 0) return null; return [v.x - this.il + ((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * .5 + .5) * v.w, v.y - this.it + (.5 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * .5) * v.h, w]; },

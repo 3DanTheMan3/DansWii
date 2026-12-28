@@ -32,8 +32,8 @@ The first time someone makes a player on a phone, the site shows the exact steps
 - **Android:** one tap where the browser offers it, or the browser menu, then **Add to Home screen** or **Install app**.
 - The site keeps a copy of itself on the device (`sw.js`), so it opens with no internet. Joining from other phones still needs a connection. A new version shows on the next visit.
 
-## Home screen layouts
-Press **Layout** on the home screen: **Table** (models), **Grid** (every game at once), **List** (names down the side) or **Big picture** (one game fills the screen). Each device remembers its own, and one phone with a TV has its own choice.
+## Home screen layouts, colors and backgrounds
+Press **Layout** on the home screen. **Colors** changes the buttons and the room, **Background** changes the time and place, swaps the room for a plain color, or uses a photo of yours (it stays on the device). Layouts: **Table** (models), **Grid** (every game at once), **List** (names down the side) or **Big picture** (one game fills the screen). Each device remembers its own, and one phone with a TV has its own choice.
 
 **Friends somewhere else:** send them the link. Their phone joins over any network, mobile data included. To let them see the game, open the room panel on a computer and choose **Show my screen to far friends**.
 
@@ -59,4 +59,4 @@ Anything in this file is public, so only use accounts made for this.
 Players, friends, scores and settings stay in the browser that made them. No sign-up and no tracking. A room code lets anyone who has it join, so share it only with people you want in.
 
 ## Tests
-With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/tvmode.js` (TV screen and bots), `node tests/onetv.js` (one phone and a TV), `node tests/app.js` and `node tests/offline.js` (the app), `node tests/finish.js` (every mode to the end), `node tests/clock.js` (every clock runs out), `node tests/leak.js` (memory), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.
+With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/tvmode.js` (TV screen and bots), `node tests/onetv.js` (one phone and a TV), `node tests/app.js` and `node tests/offline.js` (the app), `node tests/finish.js` (every mode to the end), `node tests/clock.js` (every clock runs out), `node tests/leak.js` (memory), `node tests/motion.js` and `node tests/motion2.js` (movement), `node tests/looks.js` (palettes and backgrounds), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.

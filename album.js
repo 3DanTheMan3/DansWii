@@ -23,7 +23,7 @@ const cleanWho = L => (Array.isArray(L) ? L : []).slice(0, 8).map(w => ({ n: cle
 /* ---------- past games ---------- */
 const Past = {
   max: 120,
-  /* a record that either screen or phone can keep: r = [account, name, colour, emoji, place, score, computer?] */
+  /* a record that either screen or phone can keep: r = [account, name, color, emoji, place, score, computer?] */
   make(o, id) { const g = GAMES[id], O = UI.lastO || UI.optsFor(id); return { id: uid(8), g: id, m: String(g.modes.find(m => m.id === (O?.mode))?.name || '').slice(0, 24), t: Date.now(), s: clamp(Math.round((performance.now() - (UI.t0 || performance.now())) / 1000), 0, 36000), h: String(o.title || '').slice(0, 40), r: o.rows.slice(0, 12).map(r => [r.who.human ? (r.who.pad?.kind === 'local' ? Store.me.id : String(r.who.pad?.acc || '')) : '', cleanName(r.who.name), cleanColor(r.who.color), cleanEmoji(r.who.emoji), r.place | 0, String(r.score ?? '').slice(0, 14), r.who.human ? 0 : 1]) }; },
   clean(q) { if (!q || typeof q !== 'object' || !/^[a-z0-9]{6,12}$/.test(q.id) || q.g !== 'mix' && !GAMES[q.g] || !Array.isArray(q.r)) return null; return { id: q.id, g: q.g, m: String(q.m || '').slice(0, 24), t: Math.abs(Date.now() - q.t) < 864e5 ? +q.t : Date.now(), s: clamp(q.s | 0, 0, 36000), h: String(q.h || '').slice(0, 40), r: q.r.slice(0, 12).filter(Array.isArray).map(r => [String(r[0] || '').slice(0, 24), cleanName(r[1]), cleanColor(r[2]), cleanEmoji(r[3]), clamp(r[4] | 0, 1, 12), String(r[5] ?? '').slice(0, 14), r[6] ? 1 : 0]) }; },
   add(q) {

@@ -34,8 +34,8 @@ class WebLink extends Link {
   take(st, w, id) { const k = st?._i; if (!k || k === this.me) return; if (this.role === 'host' && st.r === 'host') return; const v = this.via.get(k) || this.via.set(k, {}).get(k), o = this.peers.get(k); v[w] = performance.now(); if (w === 'd') v.pid = id; if (o && st._n < o.st._n && st._n > o.st._n - 1e5) { o.at = performance.now(); return; } if (w === 'd' && this.vid && st.vw && !v.call) { v.call = this.A.P.call(id, this.vid); } if (w === 'd' && !st.vw && v.call) { v.call.close(); v.call = null; } this.got(k, st); }
   /* go easy on the public relay when everyone has a direct line */
   pace() { const now = performance.now(), V = [...this.via.values()].filter(v => now - Math.max(v.d || 0, v.r || 0) < 6000); if (this.B) this.B.calm = V.length > 0 && V.every(v => now - (v.d || 0) < 1500); this.direct = V.length > 0 && V.every(v => now - (v.d || 0) < 1500); }
-  send() { this.state._n++; this.A?.cs && this.A.send(); this.B?.tx(); }
-  set(o) { Object.assign(this.state, o); this.send(); }
+  send(now) { this.state._n++; this.A?.cs && this.A.send(); this.B?.tx(now && !this.B.calm); }
+  set(o, now) { Object.assign(this.state, o); this.send(now); }
   close() { this.dead = true; clearInterval(this.kt); this.A?.close(); this.B?.close(); }
   /* a live picture for friends who are somewhere else */
   share(stream) { this.vid = stream; this.set({ tv: stream ? 1 : 0 }); if (!stream) for (const v of this.via.values()) { v.call?.close(); v.call = null; } }

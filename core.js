@@ -34,7 +34,7 @@ const HAIRC = ['#1f1a19', '#4a2f1f', '#7a4c2c', '#d2a55c', '#a8432a', '#8d939c',
 const EYEC = ['#5a3a22', '#2f6f9f', '#4b7a4a', '#7d6a3a', '#5b6673', '#2a1c14'];
 const CLOTHC = ['#2f3e57', '#3a3d42', '#8a7a5f', '#6b7f5a', '#7d3f3a', '#e8e4da', '#4d6f94', '#5b4a72'];
 const SHOEC = ['#f4f2ec', '#2a2c31', '#c8452f', '#2f62b8', '#e0a63a', '#4f7d57', '#8b5a36', '#b0b6be'];
-/* Every choice in the character editor. A list of colours draws swatches; a list of names draws buttons. */
+/* Every choice in the character editor. A list of colors draws swatches; a list of names draws buttons. */
 const LOOK = {
   body: ['Slim', 'Average', 'Athletic', 'Broad', 'Curvy', 'Big'], ht: ['Short', 'Shorter', 'Medium', 'Taller', 'Tall'], skin: SKINS,
   face: ['Oval', 'Round', 'Square', 'Long', 'Heart'], es: ['Round', 'Almond', 'Wide', 'Relaxed'], ec: EYEC, brow: ['Soft', 'Straight', 'Thick', 'Arched'], nose: ['Small', 'Straight', 'Broad', 'Button'], lips: ['Natural', 'Full', 'Thin'], beard: ['None', 'Stubble', 'Moustache', 'Goatee', 'Short beard', 'Full beard'], mark: ['None', 'Freckles', 'Rosy cheeks'],

@@ -1,6 +1,6 @@
 'use strict';
 /* Bowling. The physics half has no graphics in it, so the tests can run it alone.
-   Lane runs along -z from the foul line at z = 0. Units are metres, kilograms and seconds. */
+   Lane runs along -z from the foul line at z = 0. Units are meters, kilograms and seconds. */
 const BOWL = { // tuning values, in one place
   headZ: -18.29, gap: .3048, hw: .5267, gutter: .235, ballR: .1085, ballM: 6.6, pinM: 1.53, hc: .147, ix: .0112, iy: .0021,
   oilMu: .038, dryMu: .24, oil: { house: 12.2, long: 13.6, short: 10.4 }, speed: [4.6, 10.4], spin: 4.1, ePin: .62, eBall: .55, muPin: .13, muBall: .11, muFloor: .3, posMax: .45, angMax: 6 * Math.PI / 180, settle: 6,
@@ -78,7 +78,7 @@ const ballMesh = c => { const q = seeded(9), w = Array.from({ length: 6 }, () =>
 
 GAMES.bowling = {
   id: 'bowling', name: 'Bowling', players: '1–8', hold: 'swing the phone like your arm', desc: 'Swing, let go at the bottom, and curl it into the pocket. Every pin is real physics.',
-  how: ['Move left or right, then aim. The dotted line shows where a straight ball goes.', 'With motion: hold your thumb on the phone, swing back and forward, and lift your thumb at the bottom.', 'With touch: swipe up. Faster swipes throw harder, and a curved swipe hooks the ball.', 'Change ball with the Ball arrows (Q and E on a keyboard). Heavy ones drive through, hook balls curve late.', 'Aim just beside the front pin, not dead centre, for the best chance of a strike.'],
+  how: ['Move left or right, then aim. The dotted line shows where a straight ball goes.', 'With motion: hold your thumb on the phone, swing back and forward, and lift your thumb at the bottom.', 'With touch: swipe up. Faster swipes throw harder, and a curved swipe hooks the ball.', 'Change ball with the Ball arrows (Q and E on a keyboard). Heavy ones drive through, hook balls curve late.', 'Aim just beside the front pin, not dead center, for the best chance of a strike.'],
   modes: [{ id: 'classic', name: 'Classic', desc: 'Ten pins, real scoring' }, { id: 'party', name: '100 pins', desc: 'A very wide lane' }, { id: 'spares', name: 'Spare practice', desc: 'Clear ten tricky leaves' }, { id: 'gates', name: 'Gate course', desc: 'Time it, or curve round' }, { id: 'low', name: 'Low ball', desc: 'Fewest pins wins' }],
   quick: { mode: 'classic', frames: 3, cpu: 1 }, cpu: 1,
   opts: [{ id: 'alley', name: 'Alley', values: Object.entries(ALLEYS).map(([k, a]) => [k, a.name]), def: 'moon' }, { id: 'frames', name: 'Length', values: [[3, '3 frames'], [5, '5 frames'], [10, '10 frames']], def: 5, for: ['classic', 'party'] }, { id: 'cpu', name: 'Computer bowlers', values: [[0, 'None'], [1, '1'], [2, '2'], [3, '3']], def: 1, for: ['classic', 'party', 'gates', 'low'] }, { id: 'lvl', name: 'Computer level', values: [[0, 'Easy'], [1, 'Medium'], [2, 'Hard'], [3, 'Expert']], def: 1, for: ['classic', 'party', 'gates', 'low'] }, { id: 'oil', name: 'Lane oil', values: [['house', 'House'], ['long', 'Long'], ['short', 'Short']], def: 'house' }, { id: 'wear', name: 'Oil wears away', values: [[0, 'Off'], [1, 'On']], def: 0 }, { id: 'bump', name: 'Bumpers', values: [[0, 'Off'], [1, 'On']], def: 0 }, { id: 'assist', name: 'Aim help', values: [[1, 'On'], [0, 'Off']], def: 1 }],

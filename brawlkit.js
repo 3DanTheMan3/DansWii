@@ -16,7 +16,7 @@ const cleanKit = k => { if (Array.isArray(k)) k = k[0]; if (typeof k === 'string
 const kitStr = k => [k.n, k.s, k.u, k.d, k.y].join('.');
 const kitK = k => { k = cleanKit(k); const S = q => { const m = BSPEC[k[q]]; return [m[0], m[2], m[3]]; }; return { id: 'you', name: 'Yourself', note: BSTYLE[k.y][1], top: 0, ...BSTYLE[k.y][2], sN: S('n'), sS: S('s'), sU: S('u'), sD: S('d') }; };
 const kitList = f => Object.keys(BSPEC).filter(k => BSPEC[k][4] === f);
-/* the computer's fighters. Each is a person with a look of their own (in play.js), a nickname and favourite moves */
+/* the computer's fighters. Each is a person with a look of their own (in play.js), a nickname and favorite moves */
 const BOTKIT = {
   Mabel: ['lasso.counter.brolly.spill.0', 'The librarian'], Otto: ['bucket.bull.spring.slam.2', 'The baker'], Juniper: ['snack.tunnel.leap.gift.0', 'The gardener'], Rook: ['fire.dash.rocket.burst.1', 'The bike courier'], Pim: ['pops.spin.brolly.twirl.3', 'The popcorn seller'], Oda: ['blink.boom.zip.counter.1', 'The magician'], Bram: ['reel.spin.leap.wave.2', 'The drummer'], Faye: ['gust.dash.broom.burst.3', 'The kite flyer'], Tilly: ['lost.blink.zip.gift.1', 'The treasure hunter'], Casper: ['wave.bull.spring.gust.2', 'The lifeguard'], Ines: ['boom.fire.rocket.twirl.0', 'The firework maker'],
 };
