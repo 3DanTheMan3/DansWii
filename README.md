@@ -6,10 +6,10 @@ There is nothing to build and nothing to install. These files are the whole site
 ## Put it online (free)
 
 **From a phone, the quickest way: GitHub Pages with one file**
-1. Sign in at github.com and make a new **public** repository, for example `parlor`.
+1. Sign in at github.com and make a new **public** repository, for example `DansWii`.
 2. Choose **Add file > Upload files** and pick `index.html` from the `one-file` folder. Press **Commit changes**.
 3. Open **Settings > Pages**. Under **Source** choose **Deploy from a branch**, pick `main` and `/ (root)`, and press **Save**.
-4. After a minute or two the page shows your address, like `https://yourname.github.io/parlor/`.
+4. After a minute or two the page shows your address, like `https://yourname.github.io/DansWii/`.
 
 **From a computer**
 Upload everything in this folder the same way instead. It loads a little faster and is easier to change. You can also drag the folder onto Netlify Drop (app.netlify.com/drop).
@@ -24,7 +24,16 @@ The address must start with `https://`. Phones only share motion with secure pag
 
 If every phone leaves, a TV screen pauses the game and shows its code again. To leave TV mode, press and hold the screen (or any key) for two seconds.
 
-**One phone and a TV:** open the address on the phone in Safari or Chrome, choose **One phone and a TV**, then mirror the phone (Screen Mirroring on iPhone; Cast, Screen Cast or Smart View on Android) or use **Send it to the TV** where a Chromecast is offered.
+**One phone and a TV:** choose **One phone and a TV** and follow the three steps: connect (AirPlay, Screen Cast or Smart View, a cable, Chromecast, or the TV's own browser), turn the phone sideways, turn on motion. Next time it is one tap. Because you look at the TV and not at the phone, a thumb only has to land near a button, and the TV shows where each thumb is. A Chromecast or the TV's own browser gives the best picture, because the phone then shows only the controls.
+
+## Make it an app
+The first time someone makes a player on a phone, the site shows the exact steps for their browser. The same guide is under **Get the app** on the first screen and in Settings.
+- **iPhone and iPad:** Safari's menu or Share button, then **Add to Home Screen**, then **Add**. The new app starts with the player you already made.
+- **Android:** one tap where the browser offers it, or the browser menu, then **Add to Home screen** or **Install app**.
+- The site keeps a copy of itself on the device (`sw.js`), so it opens with no internet. Joining from other phones still needs a connection. A new version shows on the next visit.
+
+## Home screen layouts
+Press **Layout** on the home screen: **Table** (models), **Grid** (every game at once), **List** (names down the side) or **Big picture** (one game fills the screen). Each device remembers its own, and one phone with a TV has its own choice.
 
 **Friends somewhere else:** send them the link. Their phone joins over any network, mobile data included. To let them see the game, open the room panel on a computer and choose **Show my screen to far friends**.
 
@@ -50,4 +59,4 @@ Anything in this file is public, so only use accounts made for this.
 Players, friends, scores and settings stay in the browser that made them. No sign-up and no tracking. A room code lets anyone who has it join, so share it only with people you want in.
 
 ## Tests
-With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/tvmode.js` (TV screen and bots), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.
+With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/tvmode.js` (TV screen and bots), `node tests/onetv.js` (one phone and a TV), `node tests/app.js` and `node tests/offline.js` (the app), `node tests/finish.js` (every mode to the end), `node tests/clock.js` (every clock runs out), `node tests/leak.js` (memory), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.

@@ -14,10 +14,17 @@
 | Friends | Saved friends, codes and QR squares, a built-in scanner, requests that wait until the other person is back, invitations | done |
 | Memories | Camera button on screen and phones, photo album, past games, running score with each friend | done |
 | Start | Play on this device, use this screen as the TV (no buttons, phones do everything), use this phone as a controller, one phone and a TV. Just friends, or friends and bots | done |
+| Home | Four layouts: table, grid, list, big picture | done |
+| One phone and a TV | Three guided steps, a quieter home screen, controls that work without looking, a mark under each thumb, a picture that stays steady in a swing and fills phones with a notch | done |
+| App | Steps for each browser on the first visit, one-tap adding where offered, the player carried over on iPhone, opens with no internet | done |
 | Extra | Tutorials before each game, one phone and a TV, joining over any network, live picture for far friends | done |
 
 ## Checked by automatic tests in a computer browser
 - Every mode of every game with 1 and 8 players: 140 runs with random buttons, no errors. With bots turned off, 66 runs with 2 and 3 people; one crash in Basketball with two people was found and fixed.
+- Every mode played to its results screen with one person and with three. Found and fixed: grabbing the sack crashed Platform Brawl's distance mode, a landed sack was counted again and again until it crashed, a sword duel that ran out of time crashed, and tied teammates were all given a win.
+- One phone and a TV: 23 steps with real touches and pretend movement.
+- The app guide: 19 steps, including a first start with empty storage. Opening with no internet and updating: 7 steps.
+- Memory: starting and leaving each game over and over does not pile anything up.
 - TV screen: 11 steps, from the code, to a phone joining, picking bots, playing, dropping out and coming back.
 - Every menu on a TV-sized screen and on a phone both ways round.
 - Found and fixed on the way: the sea was missing in Harbour Crane and Ice Warehouse, long match titles ran off the screen, the D-pad could jump to the wrong game, and results buttons were hidden on small phones.
@@ -32,6 +39,7 @@
 
 ## Not checked, because it needs real things
 - Real phones and their motion sensors, real TVs, Chromecast, AirPlay.
+- Adding the app on a real iPhone or Android phone, and whether the player carries over there.
 - How it all sounds to a person, and whether the announcer's voice is pleasant on each device.
 - Scanning with a real camera.
 - How long the public relays really keep a waiting friend request.
@@ -44,4 +52,3 @@
 - A vote on the home screen when two people want different games (Party Mix has one).
 - Everyone bowling at the same moment on separate lanes.
 - Tennis players changing ends.
-- Installing as an app that works without a connection.

@@ -11,6 +11,8 @@ function el(tag, at, ...kids) {
   for (const k of kids.flat(3)) if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : String(k));
   return e;
 }
+/* the browsers inside televisions are often a few years old */
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = Document.prototype.replaceChildren = DocumentFragment.prototype.replaceChildren = function (...k) { while (this.lastChild) this.lastChild.remove(); this.append(...k); };
 const uid = (n = 16) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join(''); };
 const ICON = (d, s = 24) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = {
@@ -51,11 +53,13 @@ const Store = {
   load() { try { this.d = JSON.parse(localStorage.getItem('parlor.v1')); } catch (e) { } if (!this.d || this.d.v !== 1) this.d = { v: 1, cur: null, acc: {}, dev: {} }; this.d.dev = { music: .6, sfx: .9, quality: 'auto', view: 'auto', theme: 'auto', motionReduce: false, recent: [], hideHost: false, ...this.d.dev }; },
   t: 0, save() { clearTimeout(this.t); this.t = setTimeout(() => this.now(), 150); }, now() { try { localStorage.setItem('parlor.v1', JSON.stringify(this.d)); this.ok = true; } catch (e) { this.ok = false; } },
   get me() { return this.d.acc[this.d.cur]; }, get dev() { return this.d.dev; },
+  blank: () => ({ hand: 'R', sens: 1, vib: true, touch: false, emoji: '🙂', stats: {}, badges: {}, friends: {}, best: {} }),
+  clean(q, id) { const o = k => q[k] && typeof q[k] === 'object' && !Array.isArray(q[k]) ? q[k] : {}; return { ...this.blank(), ...q, id, name: cleanName(q.name), color: cleanColor(q.color), emoji: cleanEmoji(q.emoji), look: cleanLook(q.look), stats: o('stats'), badges: o('badges'), friends: o('friends'), best: o('best') }; },
   make(o = {}) { const a = { id: uid(), name: 'Player', color: pick(COLORS), emoji: pick(EMOJI.Animals.split(' ')), look: randomLook(), hand: 'R', sens: 1, vib: true, touch: false, stats: {}, badges: {}, friends: {}, best: {}, ...o }; this.d.acc[a.id] = a; this.d.cur = a.id; this.save(); return a; },
 };
 const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e]/g, '').trim().slice(0, 14) || 'Player';
 const cleanColor = s => /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : '#e4572e';
-const cleanEmoji = s => { const g = [...new Intl.Segmenter().segment(String(s ?? '🙂'))][0]?.segment || '🙂'; return g.length <= 16 ? g : '🙂'; };
+const cleanEmoji = s => { const t = String(s ?? '🙂'), g = (Intl.Segmenter ? [...new Intl.Segmenter().segment(t)][0]?.segment : [...t].slice(0, 2).join('')) || '🙂'; return g.length <= 16 ? g : '🙂'; };
 
 /* ---------- sound ---------- the mixer's bones; sound.js and songs.js fill it in */
 const AU = {

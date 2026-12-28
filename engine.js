@@ -366,8 +366,12 @@ const R = {
     const e = gl.getExtension('EXT_texture_filter_anisotropic'); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     if (this.track) this.track.push(o); return o;
   },
+  il: 0, it: 0, flipT: 0,
   resize() {
-    const c = this.canvas, w = c.clientWidth, h = c.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2) * this.scale; this.dpr = d;
+    const c = this.canvas, w = c.clientWidth, h = c.clientHeight, now = performance.now(); if (w !== this.lw || h !== this.lh) { const was = this.lw > this.lh, is = w > h; if (this.lw && was !== is) this.flipT = now; this.lw = w; this.lh = h; this.inT = 0; }
+    /* in the middle of a swing a phone may think it was turned. Keep the picture as it was for a moment instead of rebuilding it twice */ if (this.hold && this.w && now - this.flipT < 900) return;
+    if (!(this.inT > now)) { this.inT = now + 1500; const g = document.getElementById('hud'); if (g) { this.il = g.offsetLeft; this.it = g.offsetTop; } }
+    const d = Math.min(window.devicePixelRatio || 1, 2) * this.scale; this.dpr = d;
     const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d)); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
     this.w = w; this.h = h;
   },
@@ -460,7 +464,7 @@ const R = {
   /* how many pixels tall something s metres high at p was, in the last frame's nearest view */
   px(p, s) { let m = 0; for (const [e, k] of this.cam1) m = Math.max(m, s * k / Math.max(.2, V.dist(p, e))); return m; },
   /* world point -> css pixels inside a view, or null when behind */
-  project(v, p) { const m = v.vp; if (!m) return null; const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; if (w <= 0) return null; return [v.x + ((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * .5 + .5) * v.w, v.y + (.5 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * .5) * v.h, w]; },
+  project(v, p) { const m = v.vp; if (!m) return null; const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; if (w <= 0) return null; return [v.x - this.il + ((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * .5 + .5) * v.w, v.y - this.it + (.5 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * .5) * v.h, w]; },
 };
 
 /* ---------- particles: k 0 soft, 1 disc, 2 ring, 3 square ---------- */
