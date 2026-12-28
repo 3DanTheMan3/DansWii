@@ -5,7 +5,7 @@
 |---|---|---|
 | 1–3 | Rooms, phone joining, players, friends, controllers, menu shelf, results, trophies, settings, Party Mix | done |
 | 4–6 | Kart Racing, Bowling, Tennis | done |
-| 7–9 | Death Match, Platform Brawl (fight as yourself with 27 special moves and four styles to choose from), Rocket Soccer | done |
+| 7–9 | Death Match, Platform Brawl (fight as yourself with 27 special moves and four styles to choose from, against 11 computer people who each have their own look, name and moves), Rocket Soccer | done |
 | 10–12 | Co-op Puzzle (50 levels, 6 party games, level maker), Basketball, Golf | done |
 | 13–15 | Sword Fighting, Boxing, Soccer | done |
 | 16–18 | Trap Builder (40 pieces, 8 painted places, eight animal runners of our own plus eight pieces of luggage, map maker), Ragdoll Brawl (8 places, 5 modes), Arena Shooter (6 museums, 8 modes) | done |
@@ -13,15 +13,17 @@
 | Sound | A tune for each game and the menus, new effects, crowds and background sound for each place, engine and ball sounds, an announcer, and sounds from the phone's own speaker | done |
 | Friends | Saved friends, codes and QR squares, a built-in scanner, requests that wait until the other person is back, invitations | done |
 | Memories | Camera button on screen and phones, photo album, past games, running score with each friend | done |
+| Start | Play on this device, use this screen as the TV (no buttons, phones do everything), use this phone as a controller, one phone and a TV. Just friends, or friends and bots | done |
 | Extra | Tutorials before each game, one phone and a TV, joining over any network, live picture for far friends | done |
 
 ## Checked by automatic tests in a computer browser
-- Every mode of every game with 1 and 8 players: 140 runs with random buttons, no errors.
+- Every mode of every game with 1 and 8 players: 140 runs with random buttons, no errors. With bots turned off, 66 runs with 2 and 3 people; one crash in Basketball with two people was found and fixed.
+- TV screen: 11 steps, from the code, to a phone joining, picking bots, playing, dropping out and coming back.
 - Every menu on a TV-sized screen and on a phone both ways round.
 - Found and fixed on the way: the sea was missing in Harbour Crane and Ice Warehouse, long match titles ran off the screen, the D-pad could jump to the wrong game, and results buttons were hidden on small phones.
 - Sound: every tune's bars, notes, loudness and tuning, and all 84 sounds the games ask for, were measured by computer. Nobody has listened to them yet. This found and fixed silent goal and crate sounds, plucked strings that were out of tune, and an echo that would have failed on most phones.
 - Friends, photos and history: 26 steps between three separate devices through a stand-in relay. The QR reader found 119 of 120 codes that were turned, tilted, blurred or small.
-- Platform Brawl: each special move used on a target, and 300 computer fights with random moves. The four styles won between 41% and 50%.
+- Platform Brawl: each special move used on a target, and 100 fights between the new computer people. The four styles won 53%, 44%, 40% and 36%, so they are not perfectly even.
 - Trap Builder: all 820 pairs of pieces side by side, nothing broke, every catch credited to its owner. No map can be crossed before pieces are added.
 - Ragdoll Brawl: 3 minutes with 8 fighters after the new scenery, and 30 minutes before it: nothing broke and no body needed repair.
 - Arena Shooter: every start point, area and route reachable, start areas never in view of each other, 80 computer team matches before the new scenery, 50 to 30 between the two sides (the plan asked for 500).

@@ -17,9 +17,12 @@ Upload everything in this folder the same way instead. It loads a little faster 
 The address must start with `https://`. Phones only share motion with secure pages.
 
 ## Play
-1. Open the address on a TV browser, laptop or tablet and choose **Play on this screen**.
+1. Open the address on a TV browser, laptop or tablet and choose **Use this screen as the TV**. It shows a square code and a room code, and nothing on it can be pressed. (To play with that device's own touch, keys or gamepad, choose **Play on this device**. Phones can join that too.)
 2. On each phone, scan the square code or type the five-character room code.
 3. Tap **Join and turn on motion**, or use touch.
+4. On a phone, choose **Just friends** or **Friends and bots**. The button on the home screen changes it later.
+
+If every phone leaves, a TV screen pauses the game and shows its code again. To leave TV mode, press and hold the screen (or any key) for two seconds.
 
 **One phone and a TV:** open the address on the phone in Safari or Chrome, choose **One phone and a TV**, then mirror the phone (Screen Mirroring on iPhone; Cast, Screen Cast or Smart View on Android) or use **Send it to the TV** where a Chromecast is offered.
 
@@ -47,4 +50,4 @@ Anything in this file is public, so only use accounts made for this.
 Players, friends, scores and settings stay in the browser that made them. No sign-up and no tracking. A room code lets anyone who has it join, so share it only with people you want in.
 
 ## Tests
-With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.
+With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/tvmode.js` (TV screen and bots), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.
