@@ -378,3 +378,5 @@ body:has(.kits) .snapb,body:has(.gars) .snapb,body:has(.sh-picks) .snapb,body:ha
 
 .over .c-drift{background:linear-gradient(#ee5a33,#d63d18);color:#fff;text-shadow:0 1px 2px #0005}
 .hello{padding-top:var(--st)}#sheet{padding-left:max(16px,var(--sl));padding-right:max(16px,var(--sr))}@media(max-width:560px){#sheet{padding-left:0;padding-right:0}}
+
+.hairg{display:grid;gap:18px}

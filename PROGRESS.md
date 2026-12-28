@@ -14,6 +14,7 @@
 | Friends | Saved friends, codes and QR squares, a built-in scanner, requests that wait until the other person is back, invitations | done |
 | Memories | Camera button on screen and phones, photo album, past games, running score with each friend | done |
 | Start | Play on this device, use this screen as the TV (no buttons, phones do everything), use this phone as a controller, one phone and a TV. Just friends, or friends and bots | done |
+| Hair | 36 styles in four groups, 22 of them new and mostly men's cuts: fades, quiff, pompadour, slick back, flat top, curtains, twists, locs, cornrows and more. All fit under hats | done |
 | Home | Four layouts: table, grid, list, big picture | done |
 | One phone and a TV | Three guided steps, a quieter home screen, controls that work without looking, a mark under each thumb, a picture that stays steady in a swing and fills phones with a notch | done |
 | App | Steps for each browser on the first visit, one-tap adding where offered, the player carried over on iPhone, opens with no internet | done |
