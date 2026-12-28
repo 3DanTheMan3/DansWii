@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+:root{--rt:env(safe-area-inset-top,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 /* Parlor: daylight, white cards, deep blue-black ink, one accent colour per player. */
 :root{color-scheme:light;--wall:#f4f2ed;--shelf:#e9e5dc;--ink:#1c2130;--quiet:#5a6070;--card:#ffffff;--line:#1b213016;--acc:#dd4420;--a1:#ee5a33;--a2:#d63d18;--ash:#d63d1840;--asel:#fff6f2;--accink:#fff;--sun:#f0b429;--glass:#ffffffeb;--sh:0 1px 2px #1b213012,0 8px 28px #1b21301c;--shs:0 1px 2px #1b213014,0 3px 12px #1b213018;--disp:Gabarito,'Avenir Next Rounded','Arial Rounded MT Bold',system-ui,sans-serif;--read:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--edge,var(--wall))}#bar{display:none;position:fixed;left:0;right:0;top:0;height:12px;z-index:99;pointer-events:none;background:var(--bar,#f4f2ed);-webkit-background-clip:text;background-clip:text}.solid #bar{display:block}:root{--full:100vh}html.iapp,.iapp body{height:var(--full);height:min(var(--full),calc(100vh + var(--st)));height:min(var(--full),calc(100dvh + var(--st)))}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--edge,var(--wall))}#bar{display:none;position:fixed;left:0;right:0;top:0;height:12px;z-index:99;pointer-events:none;background:var(--bar,#f4f2ed);-webkit-background-clip:text;background-clip:text}.solid #bar{display:block}@media(max-aspect-ratio:85/100){.dk-lock{display:none}}.dk-lock.on{color:var(--acc);background:var(--asel)}:root{--full:100vh}html.iapp,.iapp body{height:var(--full);height:min(var(--full),calc(100vh + var(--rt)));height:min(var(--full),calc(100dvh + var(--rt)))}
 body{color:var(--ink);font:17px/1.45 var(--read);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #gl{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
 #ui,#hud,#rings,#touch{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none}#ui,#touch{left:var(--sl);right:var(--sr)}#hud{top:var(--st);left:var(--sl);right:var(--sr);bottom:var(--sb)}#hud>*{--st:0px;--sb:0px;--sl:0px;--sr:0px}#ui>*{pointer-events:auto}#rings{z-index:40}#hud{overflow:hidden}
@@ -947,7 +947,7 @@ const randomLook = () => { const o = { v: 2 }; for (const k in LOOK) o[k] = Math
 const Store = {
   d: null, mem: {},
   load() { try { this.d = JSON.parse(localStorage.getItem('parlor.v1')); } catch (e) { } if (!this.d || this.d.v !== 1) this.d = { v: 1, cur: null, acc: {}, dev: {} }; this.d.dev = { music: .6, sfx: .9, quality: 'auto', view: 'auto', theme: 'auto', motionReduce: false, recent: [], hideHost: false, ...this.d.dev }; },
-  t: 0, save() { clearTimeout(this.t); this.t = setTimeout(() => this.now(), 150); }, now() { try { localStorage.setItem('parlor.v1', JSON.stringify(this.d)); this.ok = true; } catch (e) { this.ok = false; } },
+  t: 0, save() { clearTimeout(this.t); this.t = setTimeout(() => this.now(), 150); }, /* closing the app a moment after a change must not lose it */ flush() { if (this.t) this.now(); }, now() { clearTimeout(this.t); this.t = 0; try { localStorage.setItem('parlor.v1', JSON.stringify(this.d)); this.ok = true; } catch (e) { this.ok = false; } },
   get me() { return this.d.acc[this.d.cur]; }, get dev() { return this.d.dev; },
   blank: () => ({ hand: 'R', sens: 1, vib: true, touch: false, emoji: '🙂', stats: {}, badges: {}, friends: {}, best: {} }),
   clean(q, id) { const o = k => q[k] && typeof q[k] === 'object' && !Array.isArray(q[k]) ? q[k] : {}; return { ...this.blank(), ...q, id, name: cleanName(q.name), color: cleanColor(q.color), emoji: cleanEmoji(q.emoji), look: cleanLook(q.look), stats: o('stats'), badges: o('badges'), friends: o('friends'), best: o('best') }; },
@@ -1199,25 +1199,25 @@ const INST = {
 /* a loop made only of whole cycles, so that it never clicks; n slightly different players */
 function har(o, f, L, n = 1) { const T = o.length / SR; for (let p = 0; p < n; p++) { const c = Math.round(f * T) + (n > 1 ? Math.round((p - (n - 1) / 2) * f * T * .0028) : 0), ph = Math.random() * TAU; for (let k = 0; k < L.length; k++) { if (!L[k] || c * (k + 1) / T > 15000) continue; const w = TAU * c * (k + 1) / o.length, C = 2 * Math.cos(w), a0 = ph * (k + 1); let y2 = Math.sin(a0 - w) * L[k], y1 = Math.sin(a0) * L[k]; for (let i = 0; i < o.length; i++) { o[i] += y1; const y = C * y1 - y2; y2 = y1; y1 = y; } } } return o; }
 
-/* ---------- each game's place: its echo, what you hear in the background, and which sound stands in for which ---------- */
+/* ---------- each game's place: its echo, the odd sound in the distance, and which sound stands in for which. Nothing plays all the time: a steady wash of wind or crowd comes out of a phone as hiss ---------- */
 const PLACE = {
   phone: { sp: 'room' },
-  menu: { sp: 'room', bed: [['still', .1]], ev: [['bird', .035, 3, 11, 'out']] },
-  kart: { sp: 'out', bed: [['breeze', .1], ['roar', .07]], ev: [['bird', .04, 3, 9]] },
-  bowling: { sp: 'hall', bed: [['murmur', .2], ['still', .16]], ev: [['crack', .05, 5, 14, 'far'], ['pin', .03, 3, 9, 'far']], as: { drop: 'laned' } },
-  tennis: { sp: 'out', bed: [['murmur', .06], ['breeze', .07]], ev: [['bird', .06, 2, 7]] },
-  fighter: { sp: 'out', bed: [['breeze', .11], ['murmur', .07]], ev: [['crackle', .1, .3, 1.4]] },
-  brawl: { sp: 'out', bed: [['roar', .16], ['breeze', .07]], ev: [['bell', .02, 6, 17, 'far']] },
-  rocket: { sp: 'arena', bed: [['roar', .26], ['hum', .05]], as: { bounce: 'dribble', bump: 'thud' } },
-  puzzle: { sp: 'room', bed: [['still', .14]], ev: [['tick', .035, 1, 1], ['paper', .03, 4, 12]] },
-  hoops: { sp: 'gym', bed: [['murmur', .13]], as: { horn: 'buzzer', box: 'board', squeak: 'shoe', hitbig: 'slam', hit: 'thud', clash: 'slap', gutter: 'back' } },
-  golf: { sp: 'out', bed: [['breeze', .13], ['waves', .1]], ev: [['bird', .07, 2, 7]], as: { hitbig: 'wood', hit: 'putt', pin: 'flag', paper: 'sand', land: 'turf' } },
-  swords: { sp: 'out', bed: [['waves', .2], ['roar', .14]], ev: [['gull', .03, 6, 16]], as: { clash: 'foamx', block: 'foam', hit: 'foamh', hitbig: 'foamb', boom: 'drum' } },
-  boxing: { sp: 'hall', bed: [['murmur', .22]], as: { hit: 'glove', hitbig: 'gloveb', bell: 'ringbell', block: 'guard', drop: 'wood' } },
-  soccer: { sp: 'arena', bed: [['roar', .34]], as: { hit: 'thud', pin: 'post', drop: 'wood', land: 'turf', box: 'thud', gutter: 'swipe' } },
-  traps: { sp: 'hall', bed: [['murmur', .1], ['still', .12]], ev: [['gate', .03, 14, 32, 'far']], as: { crack: 'wood' } },
-  ragdoll: { sp: 'gym', bed: [['works', .13]], as: { squeak: 'rubber' } },
-  shooter: { sp: 'hall', bed: [['still', .2]], ev: [['tick', .02, 1, 1]] },
+  menu: { sp: 'room', ev: [['bird', .035, 3, 11, 'out']] },
+  kart: { sp: 'out', ev: [['bird', .04, 3, 9]] },
+  bowling: { sp: 'hall', ev: [['crack', .05, 5, 14, 'far'], ['pin', .03, 3, 9, 'far']], as: { drop: 'laned' } },
+  tennis: { sp: 'out', ev: [['bird', .06, 2, 7]] },
+  fighter: { sp: 'out', ev: [['crackle', .1, .3, 1.4]] },
+  brawl: { sp: 'out', ev: [['bell', .02, 6, 17, 'far']] },
+  rocket: { sp: 'arena', as: { bounce: 'dribble', bump: 'thud' } },
+  puzzle: { sp: 'room', ev: [['tick', .035, 1, 1], ['paper', .03, 4, 12]] },
+  hoops: { sp: 'gym', as: { horn: 'buzzer', box: 'board', squeak: 'shoe', hitbig: 'slam', hit: 'thud', clash: 'slap', gutter: 'back' } },
+  golf: { sp: 'out', ev: [['bird', .07, 2, 7]], as: { hitbig: 'wood', hit: 'putt', pin: 'flag', paper: 'sand', land: 'turf' } },
+  swords: { sp: 'out', ev: [['gull', .03, 6, 16]], as: { clash: 'foamx', block: 'foam', hit: 'foamh', hitbig: 'foamb', boom: 'drum' } },
+  boxing: { sp: 'hall', as: { hit: 'glove', hitbig: 'gloveb', bell: 'ringbell', block: 'guard', drop: 'wood' } },
+  soccer: { sp: 'arena', as: { hit: 'thud', pin: 'post', drop: 'wood', land: 'turf', box: 'thud', gutter: 'swipe' } },
+  traps: { sp: 'hall', ev: [['gate', .03, 14, 32, 'far']], as: { crack: 'wood' } },
+  ragdoll: { sp: 'gym', as: { squeak: 'rubber' } },
+  shooter: { sp: 'hall', ev: [['tick', .02, 1, 1]] },
 };
 const ECHO = { room: [.7, 5200, .3, 5], gym: [1.7, 3800, .34, 9], hall: [1.5, 3000, .3, 7], arena: [2.6, 2600, .34, 12], out: [.9, 2400, .16, 3] };
 
@@ -1241,7 +1241,7 @@ const FXN = { /* sounds that are played on the instruments: [instrument, note, s
 const FXD = { win: [['dtp', .7, 0], ['dtp', .6, .36], ['dtp', .9, .8], ['dcr', .4, .8]], goal: [['dtp', .7, .15], ['dcr', .22, .15]], go: [['dtp', .7, 0], ['dcr', .26, 0]] };
 
 Object.assign(AU, {
-  B: {}, beds: {}, busyN: 0, lastP: {}, as: null, where: '', ex: 0,
+  B: {}, busyN: 0, lastP: {}, as: null, where: '', ex: 0,
   /* ---- switching on ---- */
   start() {
     if (this.c) { if (this.c.state !== 'running' && !document.hidden) this.c.resume?.().catch?.(() => { }); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -1289,9 +1289,8 @@ Object.assign(AU, {
   /* ---- crowds and places, worked out in the background ---- */
   off(d, f, loop) { const X = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!X) return Promise.reject(); const xf = loop ? .8 : 0, r = 32000, c = new X(2, (d + xf) * r | 0, r); f(c); return new Promise((ok, no) => { c.oncomplete = e => ok(e.renderedBuffer); const p = c.startRendering(); p?.then?.(ok, no); }).then(b => { let m = 1e-6; const n = b.length, F = xf * r | 0; for (let q = 0; q < 2; q++) { const x = b.getChannelData(q); if (F) for (let i = 0; i < F; i++) { const u = i / F; x[i] = x[i] * Math.sqrt(u) + x[n - F + i] * Math.sqrt(1 - u); } for (let i = 0; i < n; i += 3) m = Math.max(m, Math.abs(x[i])); } for (let q = 0; q < 2; q++) { const x = b.getChannelData(q); for (let i = 0; i < n; i++) x[i] *= .9 / m; } b.end = d; return b; }); },
   get(k) { const e = this.B['c' + k]; if (e?.b) return e.b; if (!e) { const S = GRAND[k], q = this.B['c' + k] = {}; this.off(S[0], S[1], S[2]).then(b => { q.b = b; q.f?.forEach(f => f(b)); }, () => { }); } return null; },
-  people(k, p, v) { if (!this.c) return; const b = this.get(k + (Math.random() * 2 | 0)) || this.get(k + '0') || this.get(k + '1'); this.ex = Math.max(this.ex, Math.min(1, v)); const T = this.c.currentTime; for (const e of Object.values(this.beds)) if (e.k === 'roar' || e.k === 'murmur') { const g = e.g.gain; g.cancelScheduledValues(T); g.setTargetAtTime(e.v * (1 + v * 1.6), T, .12); g.setTargetAtTime(e.v, T + 1.4, .9); } if (b) this.shot(b, { v: { cheer: .85, clap: .6, ooh: .6 }[k] * Math.min(1.3, v), p: p * .5, k: R3(.95, 1.05), rv: .3 }); },
-  bed(k, v) { const e = this.beds[k] = { k, v, g: this.c.createGain() }; e.g.gain.value = 0; e.g.connect(this.amb); const on = b => { if (this.beds[k] !== e) return; const s = e.s = this.c.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = b.end; s.connect(e.g); s.start(0, Math.random() * b.end * .9); e.g.gain.setTargetAtTime(v, this.c.currentTime, .9); }; const b = this.get(k); if (b) on(b); else (this.B['c' + k].f ||= []).push(on); },
-  scene(id) { if (!this.c) return; const S = PLACE[id] || PLACE.menu; this.as = S.as || null; if (this.where === id) return; this.where = id; for (const k in this.beds) { const e = this.beds[k]; e.g.gain.cancelScheduledValues(0); e.g.gain.setTargetAtTime(0, this.c.currentTime, .3); e.s?.stop(this.c.currentTime + 2); setTimeout(() => e.g.disconnect(), 2500); } this.beds = {}; this.space(S.sp); for (const [k, v] of S.bed || []) this.bed(k, v); this.evs = (S.ev || []).map(e => ({ e, at: this.c.currentTime + R3(1, e[3] + 1) })); },
+  people(k, p, v) { if (!this.c) return; const b = this.get(k + (Math.random() * 2 | 0)) || this.get(k + '0') || this.get(k + '1'); this.ex = Math.max(this.ex, Math.min(1, v)); if (b) this.shot(b, { v: { cheer: .85, clap: .6, ooh: .6 }[k] * Math.min(1.3, v), p: p * .5, k: R3(.95, 1.05), rv: .3 }); },
+  scene(id) { if (!this.c) return; const S = PLACE[id] || PLACE.menu; this.as = S.as || null; if (this.where === id) return; this.where = id; this.space(S.sp); this.evs = (S.ev || []).map(e => ({ e, at: this.c.currentTime + R3(1, e[3] + 1) })); },
   /* get the common sounds ready a little at a time, so that nothing hitches */
   warm(L = ['tap', 'tick', 'tuck', 'whoosh', 'land', 'step', 'slap', 'punch', 'smash', 'pop', 'dk', 'ds', 'dh', 'dtp', 'dcr'], F) { const Q = F ? F.slice() : []; for (const k of L) if (SMP[k]) for (let i = 0; i < SMP[k][0]; i++) Q.push(() => { const S = SMP[k], e = this.B[k] ||= []; e[i] ||= this.make(S[1], o => S[2](o, i)); }); if (!F) for (const k of ['cheer0', 'clap0', 'ooh0', 'cheer1']) Q.push(() => this.get(k)); const go = () => { const f = Q.shift(); if (!f) return; try { f(); } catch (e) { } setTimeout(go, 12); }; setTimeout(go, 60); },
   tick() {
@@ -1315,15 +1314,6 @@ const cheer1 = long => c => { const D = long; mouths(c, 34, m => { const t0 = R3
 const ooh1 = d => c => mouths(c, 26, m => { const t0 = R3(0, .2), L = d - t0 - R3(.2, .6); m.o.frequency.setValueAtTime(m.f0 * 1.35, t0); m.o.frequency.exponentialRampToValueAtTime(m.f0 * R3(.78, .95), t0 + L); m.say(any(['oo', 'oh', 'oh']), 0); m.g.setValueAtTime(0, t0); m.g.linearRampToValueAtTime(.12 * m.far, t0 + .16); m.g.setTargetAtTime(0, t0 + L * .55, L * .16); });
 const GRAND = {
   cheer0: [3, cheer1(3)], cheer1: [3.6, cheer1(3.6)], ooh0: [1.8, ooh1(1.8)], ooh1: [2.2, ooh1(2.2)], clap0: [2.4, c => hands(c, 2.3, 95, .6, u => Math.min(1, u * 9) * Math.pow(1 - u, .7))], clap1: [2.8, c => hands(c, 2.7, 80, .6, u => Math.min(1, u * 9) * Math.pow(1 - u, .7))],
-  /* people talking, too far off to make out */
-  murmur: [9, c => { const T = c.length / c.sampleRate; mouths(c, 13, m => { let t = R3(0, 1.4); while (t < T) { const words = 2 + Math.random() * 6 | 0; let f = m.f0 * R3(.95, 1.15); for (let w = 0; w < words && t < T; w++) { const L = R3(.09, .24); f = clamp(f * R3(.9, 1.1), m.f0 * .8, m.f0 * 1.3); m.o.frequency.setTargetAtTime(f, t, .03); m.say(any(['ah', 'eh', 'oh', 'oo', 'ay']), t); m.g.setTargetAtTime(.1 * m.far * R3(.5, 1), t, .025); m.g.setTargetAtTime(.004, t + L, .03); t += L + R3(.02, .09); } t += R3(.3, 1.9); } }); hiss(c, 'lowpass', 340, .6, .02); }, 1],
-  /* a full stand: a wash of voices with the odd shout */
-  roar: [10, c => { const T = c.length / c.sampleRate; hiss(c, 'bandpass', 620, .55, .16, (f, g) => { for (let t = 0; t < T; t += 1.1) { g.linearRampToValueAtTime(R3(.12, .2), t); f.linearRampToValueAtTime(R3(520, 760), t); } }); hiss(c, 'bandpass', 1500, .7, .05); mouths(c, 26, m => { let t = R3(0, 2); m.say(any(['ah', 'oh', 'eh']), 0); while (t < T) { const L = R3(.4, 1.6); m.o.frequency.setTargetAtTime(m.f0 * R3(1, 1.5), t, .08); m.g.setTargetAtTime(.045 * m.far, t, .12); m.g.setTargetAtTime(0, t + L, .16); t += L + R3(.4, 2.6); } }); hands(c, T - .2, 9, .1); }, 1],
-  waves: [14, c => { const T = c.length / c.sampleRate, W = (f0, v, per, ph) => hiss(c, 'lowpass', f0, .5, 0, (f, g) => { g.setValueAtTime(v * .2, 0); for (let t = ph; t < T; t += per) { g.setTargetAtTime(v, t, .7); f.setTargetAtTime(f0 * 1.9, t, .8); g.setTargetAtTime(v * .16, t + 2, 1.2); f.setTargetAtTime(f0 * .7, t + 2, 1.4); } }); W(700, .3, 7, .5); W(480, .34, 5.2, 2.6); }, 1],
-  breeze: [12, c => { const T = c.length / c.sampleRate; hiss(c, 'bandpass', 420, .7, .16, (f, g) => { for (let t = 0; t < T; t += 1.7) { g.linearRampToValueAtTime(R3(.05, .24), t); f.linearRampToValueAtTime(R3(280, 640), t); } }); hiss(c, 'bandpass', 2600, .5, .02, (f, g) => { for (let t = 0; t < T; t += 1.3) g.linearRampToValueAtTime(R3(.004, .035), t); }); }, 1],
-  still: [8, c => { hiss(c, 'lowpass', 190, .6, .3); hiss(c, 'bandpass', 900, .5, .012); }, 1],
-  hum: [4, c => { for (const [f, v] of [[60, .3], [120, .2], [180, .08], [240, .05]]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(c.destination); o.start(); } hiss(c, 'lowpass', 260, .6, .12); }, 1],
-  works: [6.4, c => { hiss(c, 'lowpass', 230, .7, .22); hiss(c, 'bandpass', 700, .8, .03); for (const [f, v] of [[50, .16], [100, .1], [150, .05]]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(c.destination); o.start(); } const k = c.createBuffer(1, c.sampleRate * .3 | 0, c.sampleRate), x = k.getChannelData(0); for (let i = 0; i < x.length; i++) { const t = i / c.sampleRate; x[i] = (Math.sin(TAU * 172 * t) * .7 + Math.sin(TAU * 391 * t) * .3 + (Math.random() - .5) * .6 * Math.exp(-t * 60)) * Math.exp(-t * 17); } for (let i = 0; i * .8 < 7.2; i++) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = k; s.playbackRate.value = i % 4 ? 1 : .8; g.gain.value = i % 2 ? .1 : .18; s.connect(g); g.connect(c.destination); s.start(i * .8); } }, 1],
 };
 
 /* ---------- a voice that reads out the big moments, using the device's own speech ---------- */
@@ -2646,7 +2636,7 @@ class KartGame {
     const N = this.T.N; if (this.battle) { const al = L.filter(r => !r.out); if (this.st === 'race' && (al.length < 2 || this.time > 180 || this.hum.every(r => r.out) && this.time > 4)) { this.st = 'end'; AU.play('win'); if (al[0]?.human) { this.note(this.rank[0], 'Last one driving', 3); UI.badge(this.rank[0].who, 'win'); } } } for (const r of L) { if (r.done || this.battle) continue; r.lapT += dt; const lp = Math.floor(r.prog / N); if (lp > (r.lap ?? -1)) { if (r.lap === undefined || r.lap < 0) { r.lap = lp; r.lapT = 0; } else { r.lap = lp; r.laps.push(r.lapT); if (r.lapT < r.best) { r.best = r.lapT; if (r.human && lp > 1) this.note(r, 'Best lap ' + clock(r.lapT)); } r.lapT = 0; if (lp >= this.laps) this.cross(r); else if (r.human) { AU.play('point', r.pan()); if (lp === this.laps - 1) { this.note(r, 'Final lap', 2.2); if (!this.lateOn) { this.lateOn = true; AU.fast = .09; AU.heat = 1; AU.play('win', 0, .5); } } } } } if (r.human && !this.battle) { const w = Math.cos(angDiff(r.h, this.T.S[r.gi].h)); r.wrong = w < -.35 && r.v > 3 ? r.wrong + dt : 0; } r.warn = r.warn !== undefined ? r.warn : undefined; }
     if (this.mode === 'time' && this.st === 'race') { const h = this.hum[0]; if (h && (this.rt = (this.rt || 0) + dt) > .1) { this.rt = 0; this.rec.push(Math.round(h.x * 10), Math.round(h.y * 10), Math.round(h.z * 10), Math.round((h.h + h.vis) * 100)); } }
     if (this.st === 'end' || !this.battle && this.hum.every(r => r.done)) { this.st = 'end'; this.endT += dt; if (this.endT > 3.2) this.finish(); } else if (!this.battle && this.hum.some(r => r.done)) { this.wait = (this.wait || 0) + dt; if (this.wait > 30) this.finish(); }
-    AU.heat = this.lateOn ? 1 : 0; this.hum.forEach((r, i) => { const v = Math.abs(r.v) / KART.top, on = this.hum.length > 2 ? .6 : 1; AU.loop('eng' + i, 'engine', (.55 + v * 1.25 + (r.air ? .35 : 0) + (r.bt > 0 ? .28 : 0)) * (1 + i * .06), (.09 + v * .06) * on, 700 + v * 2600); AU.loop('scr' + i, 'skid', .8 + r.stage * .14, r.drift && !r.air ? .09 * on : 0, 3600); AU.loop('wnd' + i, 'noise', 500 + v * 600, clamp(v - .5, 0, 1) * .05 * on); });
+    AU.heat = this.lateOn ? 1 : 0; this.hum.forEach((r, i) => { const v = Math.abs(r.v) / KART.top, on = this.hum.length > 2 ? .6 : 1; AU.loop('eng' + i, 'engine', (.55 + v * 1.25 + (r.air ? .35 : 0) + (r.bt > 0 ? .28 : 0)) * (1 + i * .06), (.09 + v * .06) * on, 700 + v * 2600); AU.loop('scr' + i, 'skid', .8 + r.stage * .14, r.drift && !r.air ? .09 * on : 0, 3600); });
   }
   rank0() { this.rank = [...this.R].sort((a, b) => b.prog - a.prog); this.rank.forEach((r, i) => r.place = i + 1); }
   cross(r) {
@@ -6585,6 +6575,69 @@ Object.assign(UI, {
 </script>
 <script>
 'use strict';
+/* ---------- keep the picture sideways ----------
+   An iPhone gives a web app no way to stop it turning, and its own rotation lock only holds upright. So when the lock is on and the phone turns the page upright, the whole page is
+   turned back by a quarter, and everything inside goes on as if nothing happened: sizes, touches and style rules are all answered for the sideways shape.
+   A phone used as a controller and a phone shown on a TV are left alone. Android can lock itself, and is asked to first. */
+const Side = {
+  on: false, dir: 1, ready: false,
+  /* the size of the window as it really is */
+  W: () => innerWidth, H: () => innerHeight, under: (x, y) => document.elementsFromPoint(x, y),
+  /* phones only: a finger for a pointer, and small */
+  get can() { return !!window.PARLOR_PHONE || matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 620 && !inClaude(); },
+  get locked() { return !!Store.dev.side; },
+  get want() { return this.locked && this.can && UI.mode !== 'phone' && !UI.tvOnly && !TV.on && UI.scr !== 'one'; },
+  /* the way the phone was last held: 1 with its top to the left, -1 with its top to the right */
+  held() { const a = window.orientation ?? screen.orientation?.angle; return a === 90 ? 1 : a === -90 || a === 270 ? -1 : 0; },
+  fit() {
+    const W = this.W(), H = this.H(); if (W > H) { const d = this.held(); if (d) this.last = d; } const on = this.want && H > W, dir = Store.dev.sideD || 1; if (!on) { if (this.on) this.off(); return; }
+    if (this.on && this.w === W && this.h === H && this.dir === dir) return; this.prep(); const was = this.on; this.on = true; this.dir = dir; this.w = W; this.h = H; const b = document.body.style, r = document.documentElement.style, top = 'env(safe-area-inset-top,0px)', end = 'env(safe-area-inset-bottom,0px)';
+    Object.assign(b, { position: 'fixed', left: 0, top: 0, width: H + 'px', height: W + 'px', transformOrigin: '0 0', transform: dir > 0 ? `translate(${W}px,0) rotate(90deg)` : `translate(0,${H}px) rotate(-90deg)` });
+    for (const [k, v] of [['--sw', H / 100 + 'px'], ['--sh', W / 100 + 'px'], ['--sl', top], ['--sr', top], ['--st', '0px'], ['--sb', `calc(${end}*.6)`]]) r.setProperty(k, v); if (!was) this.sheets(true);
+  },
+  off() { this.on = false; const b = document.body.style, r = document.documentElement.style; for (const k of ['position', 'left', 'top', 'width', 'height', 'transformOrigin', 'transform']) b[k] = ''; for (const k of ['--sw', '--sh', '--sl', '--sr', '--st', '--sb']) r.removeProperty(k); this.sheets(false); },
+  sheets(on) { this.css.disabled = !on; for (const s of this.own) s.disabled = on; },
+  /* once, the first time it is needed */
+  prep() {
+    if (this.ready) return; this.ready = true; const G = (o, k) => { while (o) { const d = Object.getOwnPropertyDescriptor(o, k); if (d) return d; o = Object.getPrototypeOf(o); } }, S = this;
+    /* the style rules again, with width and height trading places */
+    this.own = [...document.styleSheets].filter(s => { try { return s.cssRules.length && !/fonts\.googleapis/.test(s.href || ''); } catch (e) { return false; } }); const flip = { width: 'height', height: 'width', portrait: 'landscape', landscape: 'portrait' };
+    const text = this.own.flatMap(s => [...s.cssRules]).map(r => (r.selectorText || '').includes('.iapp') ? r.cssText : r.cssText.replace(/@media[^{]*/g, m => m.replace(/(min|max)-aspect-ratio: ?(\d+) ?\/ ?(\d+)/g, (_, a, x, y) => `${a === 'min' ? 'max' : 'min'}-aspect-ratio:${y}/${x}`).replace(/\b(width|height|portrait|landscape)\b/g, k => flip[k]))
+      .replace(/(-?(?:\d*\.)?\d+)[ds]?v([wh])\b/g, (_, n, k) => `calc(${n}*var(--s${k}))`).replace(/touch-action: ?pan-[xy]/g, 'touch-action:pan-x pan-y')).join('\n') + '\ninput[type=range]{touch-action:none}';
+    this.css = el('style'); this.css.textContent = text; document.head.append(this.css); this.css.disabled = true;
+    /* sizes */
+    const iw = G(window, 'innerWidth').get, ih = G(window, 'innerHeight').get; this.W = () => iw.call(window); this.H = () => ih.call(window); for (const [k, a, b] of [['innerWidth', iw, ih], ['innerHeight', ih, iw]]) Object.defineProperty(window, k, { configurable: true, get: () => (S.on ? b : a).call(window) });
+    /* touches */
+    const X = (x, y) => S.dir > 0 ? y : S.h - y, Y = (x, y) => S.dir > 0 ? S.w - x : x; for (const P of [window.MouseEvent, window.PointerEvent, window.Touch]) for (const [a, b] of [['clientX', 'clientY'], ['x', 'y']]) { const p = P?.prototype, dx = p && Object.getOwnPropertyDescriptor(p, a), dy = p && Object.getOwnPropertyDescriptor(p, b); if (!dx?.get || !dy?.get) continue; Object.defineProperty(p, a, { configurable: true, enumerable: true, get() { const x = dx.get.call(this); return S.on ? X(x, dy.get.call(this)) : x; } }); Object.defineProperty(p, b, { configurable: true, enumerable: true, get() { const y = dy.get.call(this); return S.on ? Y(dx.get.call(this), y) : y; } }); }
+    /* the browser's own sliders only listen along the glass */
+    let r = null; const slide = e => { const b = r.getBoundingClientRect(), lo = +r.min || 0, hi = +(r.max || 100), st = +r.step || 1, t = 13, u = clamp((e.clientX - b.left - t) / Math.max(1, b.width - t * 2), 0, 1), v = String(+(lo + Math.round(u * (hi - lo) / st) * st).toFixed(4)); if (v !== r.value) { r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); } };
+    addEventListener('touchstart', e => { if (S.on && e.target.matches?.('input[type=range]')) e.preventDefault(); }, { capture: true, passive: false }); addEventListener('pointerdown', e => { if (S.on && e.target.matches?.('input[type=range]')) { r = e.target; slide(e); } }, true); addEventListener('pointermove', e => { if (r && S.on) slide(e); }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (r) r.dispatchEvent(new Event('change', { bubbles: true })); r = null; }, true);
+    /* where things are */
+    const box = Element.prototype.getBoundingClientRect; Element.prototype.getBoundingClientRect = function () { const r = box.call(this); return S.on ? S.dir > 0 ? new DOMRect(r.top, S.w - r.right, r.height, r.width) : new DOMRect(S.h - r.bottom, r.left, r.height, r.width) : r; };
+    const at = Document.prototype.elementFromPoint, all = Document.prototype.elementsFromPoint, back = (x, y) => S.dir > 0 ? [S.w - y, x] : [y, S.h - x]; this.under = (x, y) => all.call(document, x, y); document.elementFromPoint = (x, y) => at.apply(document, S.on ? back(x, y) : [x, y]); document.elementsFromPoint = (x, y) => all.apply(document, S.on ? back(x, y) : [x, y]);
+  },
+  native(on) { try { if (on) { if (!isIOS && App.on) screen.orientation?.lock?.('landscape')?.catch?.(() => { }); } else if (!isIOS) screen.orientation?.unlock?.(); } catch (e) { } },
+  set(v, quiet) { this.told = 1; Store.dev.side = v ? 1 : 0; if (v) Store.dev.sideD = this.W() > this.H() ? this.held() || this.last || 1 : Store.dev.sideD || 1; Store.save(); this.native(v); this.fit(); this.mark(); if (!quiet) UI.toast(v ? 'Locked sideways' : 'Unlocked. The picture turns with your phone', null, null, v ? 'lock' : 'unlock'); },
+  turn() { Store.dev.sideD = -(Store.dev.sideD || 1); Store.save(); this.fit(); },
+  mark() { const b = $('.dk-lock'); if (b) { const v = this.locked; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v ? 'true' : 'false'); b.replaceChildren(icon(v ? 'lock' : 'unlock', 22), el('span', v ? 'Locked' : 'Lock')); } },
+};
+Object.assign(IC, { lock: '<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>', unlock: '<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 7.600-1.700"/>' });
+{
+  const hm = UI.home.bind(UI); UI.home = function () { hm(); const d = $('#ui .dock'); if (!d || !Side.can || TV.on) return; d.append(el('button.dk.dk-lock', { 'data-f': 1, 'aria-label': 'Keep the picture sideways', onclick: () => { AU.play('click'); Side.set(!Side.locked); } })); Side.mark(); Side.fit(); };
+  const ps = UI.pause.bind(UI); UI.pause = function (who) { const p = this.paused; ps(who); const c = $('#sheet.pause .col'); if (p || !c || !Side.can || TV.on || !Side.locked && Side.H() > Side.W()) return; const b = el('button.btn.wide', { 'data-f': 1, onclick: () => { AU.play('click'); Side.set(!Side.locked, 1); b.textContent = t(); } }), t = () => Side.locked ? 'Unlock turning' : 'Lock sideways'; b.textContent = t(); c.children[1].before(b); };
+  const st = UI.sheetSettings.bind(UI); UI.sheetSettings = function (back) {
+    st(back); const h = [...document.querySelectorAll('#sheet h3')].find(q => q.textContent === 'This device'); if (!h || !Side.can || TV.on) return; const f = el('button.btn.sm', { 'data-f': 1, hidden: !Side.on, onclick: () => { AU.play('click'); Side.turn(); } }, 'Turn it over');
+    h.after(this.row('Keep it sideways', el('div.btnrow', f, this.tog(Side.locked, v => { Side.set(v, 1); f.hidden = !Side.on; }, 'Keep it sideways')), 'The picture stays put when the phone tilts'));
+  };
+  const go = () => Side.fit(); addEventListener('resize', go); addEventListener('orientationchange', go);
+  /* the first time a phone is turned sideways, say that it can be kept that way; and when it opens locked, offer the way out */
+  setInterval(() => { go(); if (!Side.can || UI.playing || $('#sheet') || !['start', 'home'].includes(UI.scr) || TV.on || UI.mode === 'phone') return; if (Side.on && !Side.told) { Side.told = 1; UI.toast('Locked sideways', 'Unlock', () => Side.set(0), 'lock'); } else if (!Side.locked && Side.W() > Side.H() && !Store.dev.sideTip && Store.me) { Store.dev.sideTip = 1; Store.save(); UI.toast('Keep it sideways, even when the phone tilts?', 'Lock', () => Side.set(1), 'lock'); } }, 300);
+  /* already locked: turned before the first picture is drawn */
+  const th = UI.theme.bind(UI); UI.theme = function () { th(); if (!Side.locked) return; Side.native(true); Side.fit(); };
+}
+</script>
+<script>
+'use strict';
 /* ---------- DansWii as an app on the home screen ----------
    Shown once, right after someone makes their player (or on their next visit), and always there in Settings and on the first screen.
    Android and desktop browsers can add it with one tap. An iPhone has no such button, so it gets the exact steps for its own browser. */
@@ -6627,20 +6680,20 @@ const appIcon = s => { const e = el('span.appi'); e.innerHTML = `<svg viewBox="0
    The see-through setting is read only when an icon is added. Icons added on the evening of 28 December 2026 have a solid bar instead, colored by #bar, until they are added again. */
 const Edge = {
   get app() { return !!window.PARLOR_IOSAPP || isIOS && !!navigator.standalone; },
-  get gap() { const s = [screen.width, screen.height].sort((a, b) => a - b), g = s[innerHeight > innerWidth ? 1 : 0] - innerHeight; return this.app && g > 15 && g < 100 ? g : 0; },
-  get sat() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st')) || 0; },
+  get gap() { const s = [screen.width, screen.height].sort((a, b) => a - b), g = s[Side.H() > Side.W() ? 1 : 0] - Side.H(); return this.app && g > 15 && g < 100 ? g : 0; },
+  get sat() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rt')) || 0; },
   /* an icon with a solid bar behind the clock, which adding it again removes */
-  get solid() { return innerHeight > innerWidth && this.gap > 0 && this.sat < 5; }, get old() { return this.solid && !Store.dev.tr; },
+  get solid() { return Side.H() > Side.W() && this.gap > 0 && this.sat < 5; }, get old() { return this.solid && !Store.dev.tr; },
   /* the color showing at one edge of the page */
   at(top) {
     const rgb = s => { const m = /rgba?\(([\d.]+), ?([\d.]+), ?([\d.]+)(?:, ?([\d.]+))?\)/g, L = [...s.matchAll(m)].filter(q => +(q[4] ?? 1) > .7); return L.length ? L[top ? 0 : L.length - 1].slice(1, 4).map(Number) : null; };
-    for (const e of document.elementsFromPoint(innerWidth / 2, top ? 14 : innerHeight - 2)) {
-      if (e.id === 'gl') { if (R.off) return null; const c = this.cv ||= Object.assign(document.createElement('canvas'), { width: 8, height: 1 }), x = c.getContext('2d', { willReadFrequently: true }), g = $('#gl'); x.drawImage(g, g.width * .3, top ? 0 : g.height - 3, g.width * .4, 3, 0, 0, 8, 1); const d = x.getImageData(0, 0, 8, 1).data, s = [0, 0, 0]; for (let i = 0; i < 32; i++) if (i % 4 < 3) s[i % 4] += d[i] / 8; return s; }
+    for (const e of Side.under(Side.W() / 2, top ? 14 : Side.H() - 2)) {
+      if (e.id === 'gl') { if (R.off) return null; const c = this.cv ||= Object.assign(document.createElement('canvas'), { width: 8, height: 1 }), x = c.getContext('2d', { willReadFrequently: true }), g = $('#gl'); if (Side.on) x.drawImage(g, top === Side.dir > 0 ? 0 : g.width - 3, g.height * .3, 3, g.height * .4, 0, 0, 8, 1); else x.drawImage(g, g.width * .3, top ? 0 : g.height - 3, g.width * .4, 3, 0, 0, 8, 1); const d = x.getImageData(0, 0, 8, 1).data, s = [0, 0, 0]; for (let i = 0; i < 32; i++) if (i % 4 < 3) s[i % 4] += d[i] / 8; return s; }
       const s = getComputedStyle(e), c = rgb(s.backgroundImage) || rgb(s.backgroundColor); if (c && e !== document.body && e !== document.documentElement) return c;
     } return null;
   },
   tick(t) {
-    if (t < this.next) return; this.next = t + (UI.playing ? 2500 : 500); const g = this.gap, tall = innerHeight > innerWidth, D = document.documentElement; if (tall) { this.bar = this.solid; D.classList.toggle('solid', this.bar); }
+    if (t < this.next) return; this.next = t + (UI.playing ? 2500 : 500); const g = this.gap, tall = Side.H() > Side.W(), D = document.documentElement; if (tall) { this.bar = this.solid; D.classList.toggle('solid', this.bar); }
     if (g && (!tall || !this.bar)) this.set(D.style, '--edge', this.at(tall ? false : !!this.bar));
     if (tall && this.bar) { const c = this.at(true); if (c) { const Y = (c[0] * .3 + c[1] * .59 + c[2] * .11) / 255, k = Math.max(1, .48 / Math.max(Y, .04)); /* light enough to read the clock on */ this.set(D.style, '--bar', c.map(v => Math.min(235, v * k + (k > 1 ? 8 : 0)))); } }
     /* still short after a good while: turning the phone makes iOS measure again */
@@ -6678,7 +6731,8 @@ UI.sheetApp = function (done, room) {
   const st = UI.sheetSettings.bind(UI); UI.sheetSettings = function (b) { st(b); const q = $('#sheet .setq'); if (q && App.kind) q.append(el('button.btn.sm', { 'data-f': 1, onclick: () => this.sheetApp() }, icon('addb', 20), 'Get the app')); if (q && Edge.old) q.append(el('button.btn.sm', { 'data-f': 1, onclick: () => this.sheetFix() }, icon('addb', 20), 'Fill the whole screen')); };
   /* keep a copy of the site on the device, so that it opens quickly and works with no internet */
   if (!inClaude() && 'serviceWorker' in navigator && (location.protocol === 'https:' || window.PARLOR_SW) && document.querySelector('link[rel=manifest]')) addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { }); });
-  if (Edge.app) { document.documentElement.classList.add('iapp'); const f0 = UI.frame.bind(UI); UI.frame = function (t) { f0(t); try { Edge.tick(t); } catch (e) { } }; }
+  addEventListener('pagehide', () => Store.flush()); document.addEventListener('visibilitychange', () => { if (document.hidden) Store.flush(); });
+  if (Edge.app) { document.documentElement.classList.add('iapp'); /* asks the phone not to clear this app's saves when space runs low */ navigator.storage?.persist?.().catch(() => { }); const f0 = UI.frame.bind(UI); UI.frame = function (t) { f0(t); try { Edge.tick(t); } catch (e) { } }; }
 }
 </script>
 <script>UI.boot();</script>

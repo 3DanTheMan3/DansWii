@@ -159,25 +159,25 @@ const INST = {
 /* a loop made only of whole cycles, so that it never clicks; n slightly different players */
 function har(o, f, L, n = 1) { const T = o.length / SR; for (let p = 0; p < n; p++) { const c = Math.round(f * T) + (n > 1 ? Math.round((p - (n - 1) / 2) * f * T * .0028) : 0), ph = Math.random() * TAU; for (let k = 0; k < L.length; k++) { if (!L[k] || c * (k + 1) / T > 15000) continue; const w = TAU * c * (k + 1) / o.length, C = 2 * Math.cos(w), a0 = ph * (k + 1); let y2 = Math.sin(a0 - w) * L[k], y1 = Math.sin(a0) * L[k]; for (let i = 0; i < o.length; i++) { o[i] += y1; const y = C * y1 - y2; y2 = y1; y1 = y; } } } return o; }
 
-/* ---------- each game's place: its echo, what you hear in the background, and which sound stands in for which ---------- */
+/* ---------- each game's place: its echo, the odd sound in the distance, and which sound stands in for which. Nothing plays all the time: a steady wash of wind or crowd comes out of a phone as hiss ---------- */
 const PLACE = {
   phone: { sp: 'room' },
-  menu: { sp: 'room', bed: [['still', .1]], ev: [['bird', .035, 3, 11, 'out']] },
-  kart: { sp: 'out', bed: [['breeze', .1], ['roar', .07]], ev: [['bird', .04, 3, 9]] },
-  bowling: { sp: 'hall', bed: [['murmur', .2], ['still', .16]], ev: [['crack', .05, 5, 14, 'far'], ['pin', .03, 3, 9, 'far']], as: { drop: 'laned' } },
-  tennis: { sp: 'out', bed: [['murmur', .06], ['breeze', .07]], ev: [['bird', .06, 2, 7]] },
-  fighter: { sp: 'out', bed: [['breeze', .11], ['murmur', .07]], ev: [['crackle', .1, .3, 1.4]] },
-  brawl: { sp: 'out', bed: [['roar', .16], ['breeze', .07]], ev: [['bell', .02, 6, 17, 'far']] },
-  rocket: { sp: 'arena', bed: [['roar', .26], ['hum', .05]], as: { bounce: 'dribble', bump: 'thud' } },
-  puzzle: { sp: 'room', bed: [['still', .14]], ev: [['tick', .035, 1, 1], ['paper', .03, 4, 12]] },
-  hoops: { sp: 'gym', bed: [['murmur', .13]], as: { horn: 'buzzer', box: 'board', squeak: 'shoe', hitbig: 'slam', hit: 'thud', clash: 'slap', gutter: 'back' } },
-  golf: { sp: 'out', bed: [['breeze', .13], ['waves', .1]], ev: [['bird', .07, 2, 7]], as: { hitbig: 'wood', hit: 'putt', pin: 'flag', paper: 'sand', land: 'turf' } },
-  swords: { sp: 'out', bed: [['waves', .2], ['roar', .14]], ev: [['gull', .03, 6, 16]], as: { clash: 'foamx', block: 'foam', hit: 'foamh', hitbig: 'foamb', boom: 'drum' } },
-  boxing: { sp: 'hall', bed: [['murmur', .22]], as: { hit: 'glove', hitbig: 'gloveb', bell: 'ringbell', block: 'guard', drop: 'wood' } },
-  soccer: { sp: 'arena', bed: [['roar', .34]], as: { hit: 'thud', pin: 'post', drop: 'wood', land: 'turf', box: 'thud', gutter: 'swipe' } },
-  traps: { sp: 'hall', bed: [['murmur', .1], ['still', .12]], ev: [['gate', .03, 14, 32, 'far']], as: { crack: 'wood' } },
-  ragdoll: { sp: 'gym', bed: [['works', .13]], as: { squeak: 'rubber' } },
-  shooter: { sp: 'hall', bed: [['still', .2]], ev: [['tick', .02, 1, 1]] },
+  menu: { sp: 'room', ev: [['bird', .035, 3, 11, 'out']] },
+  kart: { sp: 'out', ev: [['bird', .04, 3, 9]] },
+  bowling: { sp: 'hall', ev: [['crack', .05, 5, 14, 'far'], ['pin', .03, 3, 9, 'far']], as: { drop: 'laned' } },
+  tennis: { sp: 'out', ev: [['bird', .06, 2, 7]] },
+  fighter: { sp: 'out', ev: [['crackle', .1, .3, 1.4]] },
+  brawl: { sp: 'out', ev: [['bell', .02, 6, 17, 'far']] },
+  rocket: { sp: 'arena', as: { bounce: 'dribble', bump: 'thud' } },
+  puzzle: { sp: 'room', ev: [['tick', .035, 1, 1], ['paper', .03, 4, 12]] },
+  hoops: { sp: 'gym', as: { horn: 'buzzer', box: 'board', squeak: 'shoe', hitbig: 'slam', hit: 'thud', clash: 'slap', gutter: 'back' } },
+  golf: { sp: 'out', ev: [['bird', .07, 2, 7]], as: { hitbig: 'wood', hit: 'putt', pin: 'flag', paper: 'sand', land: 'turf' } },
+  swords: { sp: 'out', ev: [['gull', .03, 6, 16]], as: { clash: 'foamx', block: 'foam', hit: 'foamh', hitbig: 'foamb', boom: 'drum' } },
+  boxing: { sp: 'hall', as: { hit: 'glove', hitbig: 'gloveb', bell: 'ringbell', block: 'guard', drop: 'wood' } },
+  soccer: { sp: 'arena', as: { hit: 'thud', pin: 'post', drop: 'wood', land: 'turf', box: 'thud', gutter: 'swipe' } },
+  traps: { sp: 'hall', ev: [['gate', .03, 14, 32, 'far']], as: { crack: 'wood' } },
+  ragdoll: { sp: 'gym', as: { squeak: 'rubber' } },
+  shooter: { sp: 'hall', ev: [['tick', .02, 1, 1]] },
 };
 const ECHO = { room: [.7, 5200, .3, 5], gym: [1.7, 3800, .34, 9], hall: [1.5, 3000, .3, 7], arena: [2.6, 2600, .34, 12], out: [.9, 2400, .16, 3] };
 
@@ -201,7 +201,7 @@ const FXN = { /* sounds that are played on the instruments: [instrument, note, s
 const FXD = { win: [['dtp', .7, 0], ['dtp', .6, .36], ['dtp', .9, .8], ['dcr', .4, .8]], goal: [['dtp', .7, .15], ['dcr', .22, .15]], go: [['dtp', .7, 0], ['dcr', .26, 0]] };
 
 Object.assign(AU, {
-  B: {}, beds: {}, busyN: 0, lastP: {}, as: null, where: '', ex: 0,
+  B: {}, busyN: 0, lastP: {}, as: null, where: '', ex: 0,
   /* ---- switching on ---- */
   start() {
     if (this.c) { if (this.c.state !== 'running' && !document.hidden) this.c.resume?.().catch?.(() => { }); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -249,9 +249,8 @@ Object.assign(AU, {
   /* ---- crowds and places, worked out in the background ---- */
   off(d, f, loop) { const X = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!X) return Promise.reject(); const xf = loop ? .8 : 0, r = 32000, c = new X(2, (d + xf) * r | 0, r); f(c); return new Promise((ok, no) => { c.oncomplete = e => ok(e.renderedBuffer); const p = c.startRendering(); p?.then?.(ok, no); }).then(b => { let m = 1e-6; const n = b.length, F = xf * r | 0; for (let q = 0; q < 2; q++) { const x = b.getChannelData(q); if (F) for (let i = 0; i < F; i++) { const u = i / F; x[i] = x[i] * Math.sqrt(u) + x[n - F + i] * Math.sqrt(1 - u); } for (let i = 0; i < n; i += 3) m = Math.max(m, Math.abs(x[i])); } for (let q = 0; q < 2; q++) { const x = b.getChannelData(q); for (let i = 0; i < n; i++) x[i] *= .9 / m; } b.end = d; return b; }); },
   get(k) { const e = this.B['c' + k]; if (e?.b) return e.b; if (!e) { const S = GRAND[k], q = this.B['c' + k] = {}; this.off(S[0], S[1], S[2]).then(b => { q.b = b; q.f?.forEach(f => f(b)); }, () => { }); } return null; },
-  people(k, p, v) { if (!this.c) return; const b = this.get(k + (Math.random() * 2 | 0)) || this.get(k + '0') || this.get(k + '1'); this.ex = Math.max(this.ex, Math.min(1, v)); const T = this.c.currentTime; for (const e of Object.values(this.beds)) if (e.k === 'roar' || e.k === 'murmur') { const g = e.g.gain; g.cancelScheduledValues(T); g.setTargetAtTime(e.v * (1 + v * 1.6), T, .12); g.setTargetAtTime(e.v, T + 1.4, .9); } if (b) this.shot(b, { v: { cheer: .85, clap: .6, ooh: .6 }[k] * Math.min(1.3, v), p: p * .5, k: R3(.95, 1.05), rv: .3 }); },
-  bed(k, v) { const e = this.beds[k] = { k, v, g: this.c.createGain() }; e.g.gain.value = 0; e.g.connect(this.amb); const on = b => { if (this.beds[k] !== e) return; const s = e.s = this.c.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = b.end; s.connect(e.g); s.start(0, Math.random() * b.end * .9); e.g.gain.setTargetAtTime(v, this.c.currentTime, .9); }; const b = this.get(k); if (b) on(b); else (this.B['c' + k].f ||= []).push(on); },
-  scene(id) { if (!this.c) return; const S = PLACE[id] || PLACE.menu; this.as = S.as || null; if (this.where === id) return; this.where = id; for (const k in this.beds) { const e = this.beds[k]; e.g.gain.cancelScheduledValues(0); e.g.gain.setTargetAtTime(0, this.c.currentTime, .3); e.s?.stop(this.c.currentTime + 2); setTimeout(() => e.g.disconnect(), 2500); } this.beds = {}; this.space(S.sp); for (const [k, v] of S.bed || []) this.bed(k, v); this.evs = (S.ev || []).map(e => ({ e, at: this.c.currentTime + R3(1, e[3] + 1) })); },
+  people(k, p, v) { if (!this.c) return; const b = this.get(k + (Math.random() * 2 | 0)) || this.get(k + '0') || this.get(k + '1'); this.ex = Math.max(this.ex, Math.min(1, v)); if (b) this.shot(b, { v: { cheer: .85, clap: .6, ooh: .6 }[k] * Math.min(1.3, v), p: p * .5, k: R3(.95, 1.05), rv: .3 }); },
+  scene(id) { if (!this.c) return; const S = PLACE[id] || PLACE.menu; this.as = S.as || null; if (this.where === id) return; this.where = id; this.space(S.sp); this.evs = (S.ev || []).map(e => ({ e, at: this.c.currentTime + R3(1, e[3] + 1) })); },
   /* get the common sounds ready a little at a time, so that nothing hitches */
   warm(L = ['tap', 'tick', 'tuck', 'whoosh', 'land', 'step', 'slap', 'punch', 'smash', 'pop', 'dk', 'ds', 'dh', 'dtp', 'dcr'], F) { const Q = F ? F.slice() : []; for (const k of L) if (SMP[k]) for (let i = 0; i < SMP[k][0]; i++) Q.push(() => { const S = SMP[k], e = this.B[k] ||= []; e[i] ||= this.make(S[1], o => S[2](o, i)); }); if (!F) for (const k of ['cheer0', 'clap0', 'ooh0', 'cheer1']) Q.push(() => this.get(k)); const go = () => { const f = Q.shift(); if (!f) return; try { f(); } catch (e) { } setTimeout(go, 12); }; setTimeout(go, 60); },
   tick() {
@@ -275,15 +274,6 @@ const cheer1 = long => c => { const D = long; mouths(c, 34, m => { const t0 = R3
 const ooh1 = d => c => mouths(c, 26, m => { const t0 = R3(0, .2), L = d - t0 - R3(.2, .6); m.o.frequency.setValueAtTime(m.f0 * 1.35, t0); m.o.frequency.exponentialRampToValueAtTime(m.f0 * R3(.78, .95), t0 + L); m.say(any(['oo', 'oh', 'oh']), 0); m.g.setValueAtTime(0, t0); m.g.linearRampToValueAtTime(.12 * m.far, t0 + .16); m.g.setTargetAtTime(0, t0 + L * .55, L * .16); });
 const GRAND = {
   cheer0: [3, cheer1(3)], cheer1: [3.6, cheer1(3.6)], ooh0: [1.8, ooh1(1.8)], ooh1: [2.2, ooh1(2.2)], clap0: [2.4, c => hands(c, 2.3, 95, .6, u => Math.min(1, u * 9) * Math.pow(1 - u, .7))], clap1: [2.8, c => hands(c, 2.7, 80, .6, u => Math.min(1, u * 9) * Math.pow(1 - u, .7))],
-  /* people talking, too far off to make out */
-  murmur: [9, c => { const T = c.length / c.sampleRate; mouths(c, 13, m => { let t = R3(0, 1.4); while (t < T) { const words = 2 + Math.random() * 6 | 0; let f = m.f0 * R3(.95, 1.15); for (let w = 0; w < words && t < T; w++) { const L = R3(.09, .24); f = clamp(f * R3(.9, 1.1), m.f0 * .8, m.f0 * 1.3); m.o.frequency.setTargetAtTime(f, t, .03); m.say(any(['ah', 'eh', 'oh', 'oo', 'ay']), t); m.g.setTargetAtTime(.1 * m.far * R3(.5, 1), t, .025); m.g.setTargetAtTime(.004, t + L, .03); t += L + R3(.02, .09); } t += R3(.3, 1.9); } }); hiss(c, 'lowpass', 340, .6, .02); }, 1],
-  /* a full stand: a wash of voices with the odd shout */
-  roar: [10, c => { const T = c.length / c.sampleRate; hiss(c, 'bandpass', 620, .55, .16, (f, g) => { for (let t = 0; t < T; t += 1.1) { g.linearRampToValueAtTime(R3(.12, .2), t); f.linearRampToValueAtTime(R3(520, 760), t); } }); hiss(c, 'bandpass', 1500, .7, .05); mouths(c, 26, m => { let t = R3(0, 2); m.say(any(['ah', 'oh', 'eh']), 0); while (t < T) { const L = R3(.4, 1.6); m.o.frequency.setTargetAtTime(m.f0 * R3(1, 1.5), t, .08); m.g.setTargetAtTime(.045 * m.far, t, .12); m.g.setTargetAtTime(0, t + L, .16); t += L + R3(.4, 2.6); } }); hands(c, T - .2, 9, .1); }, 1],
-  waves: [14, c => { const T = c.length / c.sampleRate, W = (f0, v, per, ph) => hiss(c, 'lowpass', f0, .5, 0, (f, g) => { g.setValueAtTime(v * .2, 0); for (let t = ph; t < T; t += per) { g.setTargetAtTime(v, t, .7); f.setTargetAtTime(f0 * 1.9, t, .8); g.setTargetAtTime(v * .16, t + 2, 1.2); f.setTargetAtTime(f0 * .7, t + 2, 1.4); } }); W(700, .3, 7, .5); W(480, .34, 5.2, 2.6); }, 1],
-  breeze: [12, c => { const T = c.length / c.sampleRate; hiss(c, 'bandpass', 420, .7, .16, (f, g) => { for (let t = 0; t < T; t += 1.7) { g.linearRampToValueAtTime(R3(.05, .24), t); f.linearRampToValueAtTime(R3(280, 640), t); } }); hiss(c, 'bandpass', 2600, .5, .02, (f, g) => { for (let t = 0; t < T; t += 1.3) g.linearRampToValueAtTime(R3(.004, .035), t); }); }, 1],
-  still: [8, c => { hiss(c, 'lowpass', 190, .6, .3); hiss(c, 'bandpass', 900, .5, .012); }, 1],
-  hum: [4, c => { for (const [f, v] of [[60, .3], [120, .2], [180, .08], [240, .05]]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(c.destination); o.start(); } hiss(c, 'lowpass', 260, .6, .12); }, 1],
-  works: [6.4, c => { hiss(c, 'lowpass', 230, .7, .22); hiss(c, 'bandpass', 700, .8, .03); for (const [f, v] of [[50, .16], [100, .1], [150, .05]]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(c.destination); o.start(); } const k = c.createBuffer(1, c.sampleRate * .3 | 0, c.sampleRate), x = k.getChannelData(0); for (let i = 0; i < x.length; i++) { const t = i / c.sampleRate; x[i] = (Math.sin(TAU * 172 * t) * .7 + Math.sin(TAU * 391 * t) * .3 + (Math.random() - .5) * .6 * Math.exp(-t * 60)) * Math.exp(-t * 17); } for (let i = 0; i * .8 < 7.2; i++) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = k; s.playbackRate.value = i % 4 ? 1 : .8; g.gain.value = i % 2 ? .1 : .18; s.connect(g); g.connect(c.destination); s.start(i * .8); } }, 1],
 };
 
 /* ---------- a voice that reads out the big moments, using the device's own speech ---------- */

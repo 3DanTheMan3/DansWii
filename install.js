@@ -41,20 +41,20 @@ const appIcon = s => { const e = el('span.appi'); e.innerHTML = `<svg viewBox="0
    The see-through setting is read only when an icon is added. Icons added on the evening of 28 December 2026 have a solid bar instead, colored by #bar, until they are added again. */
 const Edge = {
   get app() { return !!window.PARLOR_IOSAPP || isIOS && !!navigator.standalone; },
-  get gap() { const s = [screen.width, screen.height].sort((a, b) => a - b), g = s[innerHeight > innerWidth ? 1 : 0] - innerHeight; return this.app && g > 15 && g < 100 ? g : 0; },
-  get sat() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st')) || 0; },
+  get gap() { const s = [screen.width, screen.height].sort((a, b) => a - b), g = s[Side.H() > Side.W() ? 1 : 0] - Side.H(); return this.app && g > 15 && g < 100 ? g : 0; },
+  get sat() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rt')) || 0; },
   /* an icon with a solid bar behind the clock, which adding it again removes */
-  get solid() { return innerHeight > innerWidth && this.gap > 0 && this.sat < 5; }, get old() { return this.solid && !Store.dev.tr; },
+  get solid() { return Side.H() > Side.W() && this.gap > 0 && this.sat < 5; }, get old() { return this.solid && !Store.dev.tr; },
   /* the color showing at one edge of the page */
   at(top) {
     const rgb = s => { const m = /rgba?\(([\d.]+), ?([\d.]+), ?([\d.]+)(?:, ?([\d.]+))?\)/g, L = [...s.matchAll(m)].filter(q => +(q[4] ?? 1) > .7); return L.length ? L[top ? 0 : L.length - 1].slice(1, 4).map(Number) : null; };
-    for (const e of document.elementsFromPoint(innerWidth / 2, top ? 14 : innerHeight - 2)) {
-      if (e.id === 'gl') { if (R.off) return null; const c = this.cv ||= Object.assign(document.createElement('canvas'), { width: 8, height: 1 }), x = c.getContext('2d', { willReadFrequently: true }), g = $('#gl'); x.drawImage(g, g.width * .3, top ? 0 : g.height - 3, g.width * .4, 3, 0, 0, 8, 1); const d = x.getImageData(0, 0, 8, 1).data, s = [0, 0, 0]; for (let i = 0; i < 32; i++) if (i % 4 < 3) s[i % 4] += d[i] / 8; return s; }
+    for (const e of Side.under(Side.W() / 2, top ? 14 : Side.H() - 2)) {
+      if (e.id === 'gl') { if (R.off) return null; const c = this.cv ||= Object.assign(document.createElement('canvas'), { width: 8, height: 1 }), x = c.getContext('2d', { willReadFrequently: true }), g = $('#gl'); if (Side.on) x.drawImage(g, top === Side.dir > 0 ? 0 : g.width - 3, g.height * .3, 3, g.height * .4, 0, 0, 8, 1); else x.drawImage(g, g.width * .3, top ? 0 : g.height - 3, g.width * .4, 3, 0, 0, 8, 1); const d = x.getImageData(0, 0, 8, 1).data, s = [0, 0, 0]; for (let i = 0; i < 32; i++) if (i % 4 < 3) s[i % 4] += d[i] / 8; return s; }
       const s = getComputedStyle(e), c = rgb(s.backgroundImage) || rgb(s.backgroundColor); if (c && e !== document.body && e !== document.documentElement) return c;
     } return null;
   },
   tick(t) {
-    if (t < this.next) return; this.next = t + (UI.playing ? 2500 : 500); const g = this.gap, tall = innerHeight > innerWidth, D = document.documentElement; if (tall) { this.bar = this.solid; D.classList.toggle('solid', this.bar); }
+    if (t < this.next) return; this.next = t + (UI.playing ? 2500 : 500); const g = this.gap, tall = Side.H() > Side.W(), D = document.documentElement; if (tall) { this.bar = this.solid; D.classList.toggle('solid', this.bar); }
     if (g && (!tall || !this.bar)) this.set(D.style, '--edge', this.at(tall ? false : !!this.bar));
     if (tall && this.bar) { const c = this.at(true); if (c) { const Y = (c[0] * .3 + c[1] * .59 + c[2] * .11) / 255, k = Math.max(1, .48 / Math.max(Y, .04)); /* light enough to read the clock on */ this.set(D.style, '--bar', c.map(v => Math.min(235, v * k + (k > 1 ? 8 : 0)))); } }
     /* still short after a good while: turning the phone makes iOS measure again */
@@ -92,5 +92,6 @@ UI.sheetApp = function (done, room) {
   const st = UI.sheetSettings.bind(UI); UI.sheetSettings = function (b) { st(b); const q = $('#sheet .setq'); if (q && App.kind) q.append(el('button.btn.sm', { 'data-f': 1, onclick: () => this.sheetApp() }, icon('addb', 20), 'Get the app')); if (q && Edge.old) q.append(el('button.btn.sm', { 'data-f': 1, onclick: () => this.sheetFix() }, icon('addb', 20), 'Fill the whole screen')); };
   /* keep a copy of the site on the device, so that it opens quickly and works with no internet */
   if (!inClaude() && 'serviceWorker' in navigator && (location.protocol === 'https:' || window.PARLOR_SW) && document.querySelector('link[rel=manifest]')) addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { }); });
-  if (Edge.app) { document.documentElement.classList.add('iapp'); const f0 = UI.frame.bind(UI); UI.frame = function (t) { f0(t); try { Edge.tick(t); } catch (e) { } }; }
+  addEventListener('pagehide', () => Store.flush()); document.addEventListener('visibilitychange', () => { if (document.hidden) Store.flush(); });
+  if (Edge.app) { document.documentElement.classList.add('iapp'); /* asks the phone not to clear this app's saves when space runs low */ navigator.storage?.persist?.().catch(() => { }); const f0 = UI.frame.bind(UI); UI.frame = function (t) { f0(t); try { Edge.tick(t); } catch (e) { } }; }
 }

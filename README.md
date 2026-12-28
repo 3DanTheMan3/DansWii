@@ -32,6 +32,9 @@ The first time someone makes a player on a phone, the site shows the exact steps
 - **Android:** one tap where the browser offers it, or the browser menu, then **Add to Home screen** or **Install app**.
 - The site keeps a copy of itself on the device (`sw.js`), so it opens with no internet. Joining from other phones still needs a connection. A new version shows on the next visit.
 
+## Keeping a phone sideways
+Turn the phone sideways and tap the lock in the top bar. It is in the pause menu and in Settings too, where **Turn it over** switches which way round it sits.
+
 ## Home screen layouts, colors and backgrounds
 Press **Layout** on the home screen. **Colors** changes the buttons and the room, **Background** changes the time and place, swaps the room for a plain color, or uses a photo of yours (it stays on the device). Layouts: **Table** (models), **Grid** (every game at once), **List** (names down the side) or **Big picture** (one game fills the screen). Each device remembers its own, and one phone with a TV has its own choice.
 

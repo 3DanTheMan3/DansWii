@@ -53,7 +53,7 @@ const randomLook = () => { const o = { v: 2 }; for (const k in LOOK) o[k] = Math
 const Store = {
   d: null, mem: {},
   load() { try { this.d = JSON.parse(localStorage.getItem('parlor.v1')); } catch (e) { } if (!this.d || this.d.v !== 1) this.d = { v: 1, cur: null, acc: {}, dev: {} }; this.d.dev = { music: .6, sfx: .9, quality: 'auto', view: 'auto', theme: 'auto', motionReduce: false, recent: [], hideHost: false, ...this.d.dev }; },
-  t: 0, save() { clearTimeout(this.t); this.t = setTimeout(() => this.now(), 150); }, now() { try { localStorage.setItem('parlor.v1', JSON.stringify(this.d)); this.ok = true; } catch (e) { this.ok = false; } },
+  t: 0, save() { clearTimeout(this.t); this.t = setTimeout(() => this.now(), 150); }, /* closing the app a moment after a change must not lose it */ flush() { if (this.t) this.now(); }, now() { clearTimeout(this.t); this.t = 0; try { localStorage.setItem('parlor.v1', JSON.stringify(this.d)); this.ok = true; } catch (e) { this.ok = false; } },
   get me() { return this.d.acc[this.d.cur]; }, get dev() { return this.d.dev; },
   blank: () => ({ hand: 'R', sens: 1, vib: true, touch: false, emoji: '🙂', stats: {}, badges: {}, friends: {}, best: {} }),
   clean(q, id) { const o = k => q[k] && typeof q[k] === 'object' && !Array.isArray(q[k]) ? q[k] : {}; return { ...this.blank(), ...q, id, name: cleanName(q.name), color: cleanColor(q.color), emoji: cleanEmoji(q.emoji), look: cleanLook(q.look), stats: o('stats'), badges: o('badges'), friends: o('friends'), best: o('best') }; },
