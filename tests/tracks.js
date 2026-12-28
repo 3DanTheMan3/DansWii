@@ -1,0 +1,3 @@
+const {Track,TRACKS}=require('./load')(['engine.js','kart.js'],'{Track,TRACKS}');const out={};
+for(const k in TRACKS){const t=new Track(TRACKS[k]);const minR=Math.min(...t.S.map(s=>1/Math.abs(s.k)));let ov=1e9;for(let i=0;i<t.N;i+=3)for(let j=i+30;j<t.N;j+=3){if(t.N-j+i<30)continue;const d=Math.hypot(t.S[i].x-t.S[j].x,t.S[i].z-t.S[j].z);ov=Math.min(ov,d)}console.log(k,'len',t.len.toFixed(0),'minR',minR.toFixed(0),'closest',ov.toFixed(0),'cut m',Math.sqrt(t.cut.l2).toFixed(0),'saves',((t.cut.b-t.cut.a)*t.ds-Math.sqrt(t.cut.l2)).toFixed(0));out[k]={S:t.S.map(s=>[s.x,s.z,s.y,s.w,s.r]),cut:[t.cut.a,t.cut.b],d:TRACKS[k]};}
+require('fs').writeFileSync('/tmp/tracks.json',JSON.stringify(out));

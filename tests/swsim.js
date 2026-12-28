@@ -1,0 +1,5 @@
+const {open}=require('./pw');(async()=>{const o=await open({w:400,h:300});const p=await o.mk();const go=(f,a)=>p.evaluate(f,a);await go(()=>{Store.make({name:'Dan'});UI.me();UI.home();Store.dev.quality='low';UI.qual();R.off=true;UI.localOn=true;window.duel=(setup,n=16)=>{let w=[0,0],len=0,st=0;for(let k=0;k<n;k++){UI.play('swords',{...UI.optsFor('swords'),mode:'duel'});const g=UI.game;g.wild=0;setup(g);let i=0,res=null;g.wonD=f=>{res=f.side;};for(;i<120*240&&res===null;i++){for(const h of g.hum)if(!h.off)g.bot(h,h.pad,i);g.step(1/120)}if(res===null)st++;else w[res]++;len+=i/120;UI.quit()}return w.join('-')+(st?' unfinished '+st:'')+' '+(len/n).toFixed(0)+'s each'}});
+const cpu=(a,b)=>go(([a,b])=>duel(g=>{g.hum=[];const F=g.F;F[0].w={...F[0].w,cpu:true,human:false};const br=g.brain.bind(g);g.brain=(f,o,dt)=>{g.lvl=f.side?b:a;br(f,o,dt)}}),[a,b]);
+for(const [a,b] of [[0,0],[1,1],[3,3],[0,3],[1,2]])console.log('computer',a,'v',b,await cpu(a,b));
+for(const l of [0,1,2,3])console.log('patient bot v computer',l,await go(l=>duel(g=>{g.lvl=l}),l),'| wild bot',await go(l=>duel(g=>{g.lvl=l;g.wild=1}),l));
+await o.done()})();
