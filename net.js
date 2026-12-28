@@ -12,7 +12,7 @@ class Mq {
   str(s) { const b = new TextEncoder().encode(s); return [b.length >> 8, b.length & 255, ...b]; }
   pack(h, body) { const L = []; let n = body.length; do { let d = n % 128; n = n / 128 | 0; if (n) d |= 128; L.push(d); } while (n); const o = new Uint8Array(1 + L.length + body.length); o[0] = h; o.set(L, 1); o.set(body, 1 + L.length); return o; }
   sub(t) { this.ws.send(this.pack(0x82, [0, 1, ...this.str(t), 0])); }
-  pub(t, data) { if (!this.up || this.ws.bufferedAmount > 40000) return; const T = this.str(t), b = new Uint8Array(T.length + data.length); b.set(T); b.set(data, T.length); this.ws.send(this.pack(0x30, b)); }
+  pub(t, data, keep) { if (!this.up || this.ws.bufferedAmount > 40000) return; const T = this.str(t), b = new Uint8Array(T.length + data.length); b.set(T); b.set(data, T.length); this.ws.send(this.pack(keep ? 0x31 : 0x30, b)); }
   take(d) { const b = new Uint8Array(this.buf.length + d.length); b.set(this.buf); b.set(d, this.buf.length); let p = 0; while (p + 2 <= b.length) { let n = 0, m = 1, q = p + 1, c; do { if (q >= b.length) { this.buf = b.slice(p); return; } c = b[q++]; n += (c & 127) * m; m *= 128; } while (c & 128); if (q + n > b.length) break; const k = b[p] >> 4, x = b.subarray(q, q + n); p = q + n; if (k === 2) { if (x[1] === 0) { this.up = true; this.wait = 800; clearInterval(this.pt); this.pt = setInterval(() => { try { this.ws.send(this.pack(0xC0, [])); } catch (e) { } }, 20000); this.o.up?.(this); } else this.ws.close(); } else if (k === 3) { const tl = x[0] << 8 | x[1]; this.o.msg?.(new TextDecoder().decode(x.subarray(2, 2 + tl)), x.slice(2 + tl), this); } } this.buf = b.slice(p); }
   close() { this.dead = true; clearTimeout(this.rt); clearInterval(this.pt); try { this.ws?.close(); } catch (e) { } }
 }

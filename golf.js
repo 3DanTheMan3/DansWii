@@ -117,7 +117,7 @@ class GolfGame extends Play {
     const c = q.club; q.sw = { t: 0, pw, path, face, hit: 0 }; q.st = 'swing'; q.pb = q.b.slice(); q.psf = q.sf; q.pred = null; this.redef(q);
   }
   contact(q) {
-    const s = q.sw, c = q.club; s.hit = 1; q.n++; if (c === 7) q.puts++; const b = q.fb = this.shot(q, c, q.aim, s.pw, s.path, s.face); q.st = 'fly'; q.rec = [q.b.slice()]; q.d0 = q.d; q.dry = q.b.slice(); q.fly = 0; const hit = this.hears(q); if (hit) { AU.play(c === 7 ? 'hit' : 'hitlight', 0, c === 7 ? .35 : 1); if (c < 7) AU.play('whoosh', 0, .5); q.p.pad?.buzz(c === 7 ? 1 : 2); if (q.sf === 'sand') FX.burst(q.b, 26, 5, { life: .7, s: .14, c: '#6a6570', g: 9 }); else if (c > 1 && c < 7) { FX.burst(q.b, 9, 3, { life: .6, s: .07, c: '#7a5a3a', g: 9 }); this.div.push([q.b[0], q.b[1] + .015, q.b[2], q.aim]); } } if (s.pw > 1.03 && hit && c < 7) this.big(q, 'Overswing');
+    const s = q.sw, c = q.club; s.hit = 1; q.n++; if (c === 7) q.puts++; const b = q.fb = this.shot(q, c, q.aim, s.pw, s.path, s.face); q.st = 'fly'; q.rec = [q.b.slice()]; q.d0 = q.d; q.dry = q.b.slice(); q.fly = 0; const hit = this.hears(q); if (hit) { AU.play(c === 7 ? 'putt' : c < 2 ? 'drive' : 'iron', 0, c === 7 ? .9 : 1); if (c < 7) AU.play('whoosh', 0, .5); q.p.pad?.buzz(c === 7 ? 1 : 2); if (q.sf === 'sand') FX.burst(q.b, 26, 5, { life: .7, s: .14, c: '#6a6570', g: 9 }); else if (c > 1 && c < 7) { FX.burst(q.b, 9, 3, { life: .6, s: .07, c: '#7a5a3a', g: 9 }); this.div.push([q.b[0], q.b[1] + .015, q.b[2], q.aim]); } } if (s.pw > 1.03 && hit && c < 7) this.big(q, 'Overswing');
   }
   hears(q) { return !this.all || !q.p.cpu; }
   big(q, t, cls = '') { for (const o of this.pn) if (!o.q || o.q === q) { o.b.textContent = t; o.b.className = 'gf-big on ' + cls; o.bt = 1.6; } }

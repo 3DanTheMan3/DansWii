@@ -1,4 +1,4 @@
-# Parlor
+# DansWii
 
 A party console in a web page: 15 games, one shared screen, and phones as controllers.
 There is nothing to build and nothing to install. These files are the whole site.
@@ -25,6 +25,12 @@ The address must start with `https://`. Phones only share motion with secure pag
 
 **Friends somewhere else:** send them the link. Their phone joins over any network, mobile data included. To let them see the game, open the room panel on a computer and choose **Show my screen to far friends**.
 
+## Friends, photos and past games
+- **Friends:** open Friends and choose **Show my code** or **Scan a friend's code**. The other person gets a request and has to accept. It can wait for them on the message relays below, locked with their code, until they next open the site. A relay may drop a waiting note, so the site sends it again if there is no answer.
+- **Photos:** press the camera button on the screen, on a phone, or V on a keyboard. They are kept in **Memories**, the latest 80 on each device.
+- **Past games:** **Memories** also keeps the last 120 games and the running score with each friend.
+- All of this is stored in the browser. Clearing its site data deletes it, and Safari can clear it after a week of not visiting unless the site is on your Home Screen. **Settings > Back up** makes a code that carries players, friends and scores to another device. Photos are not part of it.
+
 ## How phones connect
 Two roads are used at once, and the faster one wins:
 1. A direct line from phone to screen, introduced by the free PeerJS service.
@@ -41,4 +47,4 @@ Anything in this file is public, so only use accounts made for this.
 Players, friends, scores and settings stay in the browser that made them. No sign-up and no tracking. A room code lets anyone who has it join, so share it only with people you want in.
 
 ## Tests
-With Node and Playwright: `node tests/names.js`, `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.
+With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.

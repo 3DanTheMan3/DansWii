@@ -1,4 +1,5 @@
 'use strict';
+const SITE = 'DansWii';
 /* Parlor core: saved data, sound, QR codes, rooms and the links between screens and phones. */
 const $ = (s, r = document) => r.querySelector(s);
 /* el('div.cls#id', {attrs}, ...children): text children are always set as text, never markup */
@@ -56,141 +57,15 @@ const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u007f\u200b-\u200
 const cleanColor = s => /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : '#e4572e';
 const cleanEmoji = s => { const g = [...new Intl.Segmenter().segment(String(s ?? '🙂'))][0]?.segment || '🙂'; return g.length <= 16 ? g : '🙂'; };
 
-/* ---------- sound ---------- */
+/* ---------- sound ---------- the mixer's bones; sound.js and songs.js fill it in */
 const AU = {
-  c: null, song: null, step: 0, next: 0, heat: 0, loops: {},
-  start() {
-    if (this.c) { this.c.state === 'suspended' && this.c.resume(); return; }
-    const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = this.c = new C();
-    const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.connect(c.destination);
-    this.m = c.createGain(); this.fx = c.createGain(); this.m.connect(comp); this.fx.connect(comp); this.vol();
-    const L = c.sampleRate * 1.6 | 0, ir = c.createBuffer(2, L, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3.2); }
-    this.rv = c.createConvolver(); this.rv.buffer = ir; const rg = c.createGain(); rg.gain.value = .35; this.rv.connect(rg); rg.connect(comp);
-    const N = c.sampleRate * 2, nb = this.nb = c.createBuffer(1, N, c.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < N; i++) d[i] = Math.random() * 2 - 1;
-    this.next = c.currentTime + .1; setInterval(() => this.tick(), 40); document.addEventListener('visibilitychange', () => { document.hidden ? c.suspend() : c.resume(); });
-  },
-  vol() { if (!this.c) return; this.m.gain.setTargetAtTime(Store.dev.music * .5, this.c.currentTime, .1); this.fx.gain.setTargetAtTime(Store.dev.sfx, this.c.currentTime, .05); },
-  duck(t = .6) { if (!this.c) return; const g = this.m.gain, n = this.c.currentTime, v = Store.dev.music * .5; g.cancelScheduledValues(n); g.setTargetAtTime(v * .25, n, .03); g.setTargetAtTime(v, n + t, .25); },
-  /* one voice. o: {f, f2, d, v, w (wave), a (attack), lp, q, pan, rv, bus, t} */
-  n(o) {
-    if (!this.c) return; const c = this.c, t = o.t ?? c.currentTime, x = c.createOscillator(), g = c.createGain(); let out = g; x.type = o.w || 'sine'; x.frequency.setValueAtTime(o.f, t); if (o.f2) x.frequency.exponentialRampToValueAtTime(Math.max(20, o.f2), t + (o.fd || o.d)); if (o.det) x.detune.value = o.det;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.v ?? .3, t + (o.a ?? .004)); g.gain.exponentialRampToValueAtTime(.0004, t + o.d); x.connect(g);
-    if (o.lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(o.lp, t); if (o.lp2) f.frequency.exponentialRampToValueAtTime(o.lp2, t + o.d); f.Q.value = o.q || .5; g.connect(f); out = f; }
-    this.route(out, o); x.start(t); x.stop(t + o.d + .05);
-  },
-  /* filtered noise. o: {f, f2, q, d, v, a, ty, pan, rv} */
-  z(o) {
-    if (!this.c) return; const c = this.c, t = o.t ?? c.currentTime, x = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); x.buffer = this.nb; x.loop = true; f.type = o.ty || 'bandpass'; f.frequency.setValueAtTime(o.f, t); if (o.f2) f.frequency.exponentialRampToValueAtTime(o.f2, t + o.d); f.Q.value = o.q || 1;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.v ?? .3, t + (o.a ?? .003)); g.gain.exponentialRampToValueAtTime(.0004, t + o.d); x.connect(f); f.connect(g); this.route(g, o); x.start(t, Math.random() * 1.5); x.stop(t + o.d + .05);
-  },
-  route(node, o) { const c = this.c, b = o.bus || this.fx; if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = clamp(o.pan, -1, 1); node.connect(p); node = p; } node.connect(b); if (o.rv) { const g = c.createGain(); g.gain.value = o.rv; node.connect(g); g.connect(this.rv); } },
-  /* sustained loop: loop('engine0','saw',f,v) updates every frame; v 0 fades out */
-  loop(id, kind, f, v, lp) {
-    if (!this.c) return; let L = this.loops[id]; const c = this.c, t = c.currentTime;
-    if (!L) { if (v <= 0) return; const g = c.createGain(), fl = c.createBiquadFilter(); g.gain.value = 0; fl.type = kind === 'noise' ? 'bandpass' : 'lowpass'; let s; if (kind === 'noise') { s = c.createBufferSource(); s.buffer = this.nb; s.loop = true; } else { s = c.createOscillator(); s.type = kind; } s.connect(fl); fl.connect(g); g.connect(this.fx); s.start(); L = this.loops[id] = { s, g, fl, kind }; }
-    if (kind === 'noise') L.fl.frequency.setTargetAtTime(f, t, .05); else { L.s.frequency.setTargetAtTime(f, t, .04); L.fl.frequency.setTargetAtTime(lp || f * 5, t, .05); } L.g.gain.setTargetAtTime(v, t, .05);
-  },
-  quiet() { for (const k in this.loops) { const L = this.loops[k]; L.g.gain.setTargetAtTime(0, this.c.currentTime, .05); L.s.stop(this.c.currentTime + .4); } this.loops = {}; },
-  crowd(v = .3, up = 1, d = 1.6) { for (let i = 0; i < 4; i++) this.z({ f: rnd(500, 1500), f2: rnd(700, 1900) * up, q: 1.5, d: d * rnd(.7, 1.1), v: v * .35, a: .12 * rnd(.5, 1.5), pan: rnd(-.7, .7), rv: .3 }); for (let i = 0; i < v * 26; i++) this.z({ t: this.c?.currentTime + rnd(.05, d), f: rnd(1100, 2400), q: 2, d: .04, v: v * .22, pan: rnd(-.8, .8) }); },
-  play(name, p = 0, v = 1) {
-    if (Store.dev.caps && CAPS[name] && v > .3) caption(CAPS[name]); if (!this.c) return; const j = rnd(.94, 1.06), n = o => this.n({ pan: p, ...o, v: (o.v ?? .3) * v }), z = o => this.z({ pan: p, ...o, v: (o.v ?? .3) * v }), T = this.c.currentTime;
-    switch (name) {
-      case 'hover': n({ f: 620 * j, d: .07, v: .06, w: 'triangle' }); break;
-      case 'click': n({ f: 300 * j, f2: 170, d: .09, v: .3, w: 'triangle' }); z({ f: 1900 * j, d: .03, v: .22, q: 2 }); break;
-      case 'back': n({ f: 260 * j, f2: 180, d: .12, v: .22, w: 'triangle' }); break;
-      case 'open': [392, 494, 587, 784].forEach((f, i) => n({ f, d: .5, v: .11, w: 'triangle', t: T + i * .06, rv: .5 })); break;
-      case 'join': { const b = 330 * Math.pow(2, (Math.random() * 5 | 0) / 12); [1, 1.25, 1.5].forEach((k, i) => n({ f: b * k, d: .3, v: .16, w: 'triangle', t: T + i * .07, rv: .4 })); break; }
-      case 'leave': [440, 330].forEach((f, i) => n({ f, d: .25, v: .12, w: 'triangle', t: T + i * .09 })); break;
-      case 'count': n({ f: 440, d: .28, v: .3, w: 'triangle' }); n({ f: 880, d: .15, v: .1 }); break;
-      case 'go': n({ f: 880, d: .7, v: .3, w: 'triangle', rv: .4 }); n({ f: 1320, d: .5, v: .12, rv: .4 }); break;
-      case 'point': [523, 659, 784].forEach((f, i) => n({ f, d: .28, v: .15, w: 'triangle', t: T + i * .055 })); break;
-      case 'win': [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => { n({ f, d: .5, v: .17, w: 'triangle', t: T + i * .11, rv: .4 }); n({ f: f / 2, d: .4, v: .1, w: 'sawtooth', lp: 900, t: T + i * .11 }); }); break;
-      case 'badge': [784, 988, 1175, 1568].forEach((f, i) => n({ f, d: .7, v: .1, t: T + i * .08, rv: .6 })); break;
-      case 'coin': n({ f: 1180 * j, d: .09, v: .1, w: 'triangle' }); n({ f: 1760 * j, d: .22, v: .1, w: 'triangle', t: T + .05 }); break;
-      case 'pin': { const f = rnd(780, 1500); n({ f, f2: f * .8, d: .09, v: .24, w: 'triangle', rv: .3 }); n({ f: f * 2.4, d: .05, v: .1 }); z({ f: f * 1.7, q: 3, d: .05, v: .4, rv: .3 }); break; }
-      case 'crack': z({ f: 900 * j, f2: 400, q: .8, d: .16, v: 1, rv: .5 }); n({ f: 210, f2: 90, d: .18, v: .6 }); n({ f: 1240 * j, d: .08, v: .3, w: 'triangle' }); break;
-      case 'drop': n({ f: 96, f2: 58, d: .2, v: .7 }); z({ f: 260, q: .8, d: .1, v: .4 }); break;
-      case 'gutter': n({ f: 120, f2: 60, d: .3, v: .5 }); z({ f: 300, q: 1, d: .5, v: .35 }); break;
-      case 'machine': z({ f: 180, f2: 340, q: 3, d: .7, v: .16, a: .1 }); n({ f: 70, d: .6, v: .1, w: 'sawtooth', lp: 260, a: .06 }); break;
-      case 'clunk': n({ f: 150 * j, f2: 80, d: .13, v: .35, w: 'square', lp: 500 }); z({ f: 700, d: .05, v: .2 }); break;
-      case 'hop': n({ f: 230 * j, f2: 420, d: .11, v: .14, w: 'triangle' }); break;
-      case 'charge1': case 'charge2': case 'charge3': { const k = +name[6]; n({ f: [0, 660, 880, 1175][k], d: .3, v: .13, w: 'triangle' }); n({ f: [0, 990, 1320, 1760][k], d: .35, v: .09, t: T + .04 }); break; }
-      case 'boost': z({ f: 500, f2: 2600, q: .8, d: .7, v: .4 }); n({ f: 120, f2: 330, d: .5, v: .22, w: 'sawtooth', lp: 1200 }); break;
-      case 'crash': z({ f: 420 * j, f2: 120, q: .6, d: .3, v: .7 }); n({ f: 130, f2: 50, d: .25, v: .5 }); break;
-      case 'bump': n({ f: 170 * j, f2: 80, d: .12, v: .35 }); z({ f: 500, d: .06, v: .2 }); break;
-      case 'item': [660, 880, 1100, 1320, 1650].forEach((f, i) => n({ f: f * j, d: .1, v: .09, w: 'square', lp: 2500, t: T + i * .05 })); break;
-      case 'reel': n({ f: 900 * rnd(.8, 1.3), d: .03, v: .05, w: 'square', lp: 2600 }); break;
-      case 'throw': z({ f: 700, f2: 2200, q: 1.2, d: .22, v: .3 }); n({ f: 380, f2: 720, d: .16, v: .14, w: 'triangle' }); break;
-      case 'warn': n({ f: 990, d: .09, v: .12, w: 'square', lp: 2200 }); n({ f: 990, d: .09, v: .12, w: 'square', lp: 2200, t: T + .14 }); break;
-      case 'spin': for (let i = 0; i < 5; i++) n({ f: 900 - i * 110, f2: 600 - i * 90, d: .11, v: .15, w: 'triangle', t: T + i * .1 }); break;
-      case 'bubble': n({ f: 300, f2: 900, d: .3, v: .15, rv: .3 }); break;
-      case 'pop': n({ f: 700, f2: 200, d: .08, v: .3 }); z({ f: 1800, d: .06, v: .3 }); break;
-      case 'bell': [523, 1046.5, 1570, 2217].forEach((f, i) => n({ f: f * .75, d: 1.6 - i * .3, v: .14 / (i + 1), rv: .6 })); break;
-      case 'splash': z({ f: 900, f2: 300, q: .5, d: .6, v: .5 }); break;
-      case 'racket': n({ f: 520 * j, f2: 260, d: .09, v: .35, w: 'triangle' }); z({ f: 1500 * j, q: 1.4, d: .06, v: .5, rv: .25 }); break;
-      case 'racketgood': n({ f: 760 * j, f2: 380, d: .12, v: .45, w: 'triangle', rv: .3 }); z({ f: 2100, q: 1.2, d: .09, v: .7, rv: .35 }); n({ f: 1520, d: .16, v: .08 }); break;
-      case 'bounce': n({ f: 190 * j, f2: 95, d: .1, v: .4 }); z({ f: 600, d: .04, v: .2 }); break;
-      case 'net': z({ f: 380, q: 1, d: .2, v: .4 }); break;
-      case 'step': z({ f: rnd(300, 600), q: 2, d: .04, v: .07 }); break;
-      case 'whoosh': z({ f: 400, f2: 1500, q: 1.4, d: .2, v: .25, a: .05 }); break;
-      case 'thunder': z({ f: 90, f2: 45, q: .5, d: 1.8, v: .8, ty: 'lowpass', a: .05 }); break;
-      case 'ooh': for (let i = 0; i < 5; i++) n({ f: rnd(200, 300), f2: rnd(150, 200), d: .9, v: .04, w: 'sawtooth', lp: 700, a: .15, pan: rnd(-.7, .7), rv: .4 }); break;
-      case 'whistle': for (let i = 0; i < 2; i++) n({ f: 2300, f2: 2180, d: i ? .5 : .16, v: .12, w: 'square', lp: 5000, t: T + i * .2 }); break;
-      case 'horn': [220, 277, 330].forEach(f => n({ f, d: .9, v: .16, w: 'sawtooth', lp: 1500, a: .03 })); break;
-      case 'hitlight': z({ f: 1500 * j, q: .9, d: .07, v: .5 }); n({ f: 240 * j, f2: 120, d: .08, v: .35 }); break;
-      case 'hit': z({ f: 900 * j, f2: 300, q: .7, d: .13, v: .75 }); n({ f: 190 * j, f2: 70, d: .15, v: .6 }); break;
-      case 'hitbig': z({ f: 620 * j, f2: 140, q: .5, d: .26, v: 1.1, rv: .4 }); n({ f: 140, f2: 42, d: .32, v: .9 }); n({ f: 860 * j, d: .06, v: .2, w: 'square', lp: 2600 }); break;
-      case 'ko': n({ f: 520, f2: 60, d: 1, v: .4, w: 'sawtooth', lp: 1400, lp2: 200, rv: .6 }); z({ f: 500, f2: 90, q: .5, d: .9, v: .9, rv: .6 }); break;
-      case 'block': n({ f: 700 * j, f2: 520, d: .1, v: .25, w: 'triangle' }); z({ f: 2400, d: .05, v: .3 }); break;
-      case 'jump': n({ f: 260 * j, f2: 520, d: .13, v: .13, w: 'triangle' }); break;
-      case 'land': z({ f: 240, q: .8, d: .08, v: .25 }); break;
-      case 'glass': for (let i = 0; i < 7; i++) n({ f: rnd(1800, 4600), d: rnd(.1, .4), v: .06, t: T + rnd(.14), rv: .5 }); z({ f: 4200, d: .15, v: .35 }); break;
-      case 'zap': n({ f: 1500 * j, f2: 420, d: .09, v: .13, w: 'sawtooth', lp: 3800 }); break;
-      case 'zap2': n({ f: 900 * j, f2: 160, d: .2, v: .26, w: 'square', lp: 2400 }); z({ f: 1800, f2: 500, d: .14, v: .3 }); break;
-      case 'boom': z({ f: 200, f2: 60, q: .4, d: .6, v: 1.1, ty: 'lowpass', rv: .4 }); n({ f: 90, f2: 30, d: .5, v: .7 }); break;
-      case 'kick': n({ f: 170 * j, f2: 70, d: .11, v: .55 }); z({ f: 800 * j, d: .05, v: .3 }); break;
-      case 'swish': z({ f: 3200, f2: 1400, q: .9, d: .22, v: .3, a: .02 }); break;
-      case 'rim': n({ f: 430 * j, d: .3, v: .22, w: 'triangle' }); n({ f: 1090 * j, d: .18, v: .1 }); break;
-      case 'dribble': n({ f: 130 * j, f2: 64, d: .09, v: .35 }); break;
-      case 'clash': n({ f: 1250 * j, f2: 900, d: .2, v: .22, w: 'triangle', rv: .3 }); n({ f: 1880 * j, d: .14, v: .12 }); z({ f: 2800, d: .07, v: .45 }); break;
-      case 'cup': [520, 410, 470, 380].forEach((f, i) => n({ f, d: .09, v: .22, w: 'triangle', t: T + i * .06 })); break;
-      case 'paper': z({ f: 2600 * j, q: .8, d: .06, v: .14 }); break;
-      case 'squeak': n({ f: 700 * j, f2: 1300, d: .1, v: .12, w: 'triangle' }); break;
-      case 'cheer': this.crowd(.5 * v, 1.2); break;
-      case 'clap': this.crowd(.25 * v, 1, 1.1); break;
-    }
-  },
-  tune(s) { if (this.song === s) return; this.song = s; this.step = 0; this.heat = 0; if (this.c) this.next = this.c.currentTime + .25; },
-  tick() {
-    const c = this.c; if (!c || c.state !== 'running') return; const S = SONGS[this.song]; if (!S) return; if (this.next < c.currentTime - .5) this.next = c.currentTime + .05;
-    const d = 60 / (S.bpm * (1 + (this.fast || 0))) / 4; while (this.next < c.currentTime + .16) { S.f(this.step, this.next + (S.sw && this.step % 2 ? d * S.sw : 0), this.heat); this.next += d; this.step++; }
-  },
+  c: null, song: null, step: 0, next: 0, heat: 0, fast: 0, loops: {}, start() { }, play() { }, loop() { }, tune() { }, vol() { }, scene() { },
+  quiet() { if (this.c) for (const k in this.loops) { const L = this.loops[k]; L.g.gain.setTargetAtTime(0, this.c.currentTime, .05); L.s.stop(this.c.currentTime + .5); } this.loops = {}; },
 };
+const SONGS = {};
 const CAPS = { crack: 'Pins crash', cheer: 'Crowd cheers', clap: 'Applause', ooh: 'Crowd gasps', warn: 'Warning beeps', go: 'Start horn', win: 'Fanfare', bell: 'Bell rings', thunder: 'Deep boom', splash: 'Splash', crash: 'Crash', whistle: 'Whistle', horn: 'Horn', count: 'Countdown beep', hitbig: 'Heavy hit', ko: 'Knockout' };
 const caption = t => { let b = $('#caps'); if (!b) document.body.append(b = el('div#caps')); b.replaceChildren(el('span', t)); clearTimeout(b.t); b.t = setTimeout(() => b.replaceChildren(), 1500); };
 const NOTE = m => 440 * Math.pow(2, (m - 69) / 12);
-const Ins = {
-  felt: (t, m, d = 1.6, v = .16) => { AU.n({ t, f: NOTE(m), d, v, w: 'triangle', a: .012, lp: 1400, lp2: 300, bus: AU.m, rv: .7 }); AU.n({ t, f: NOTE(m) * 2.001, d: d * .4, v: v * .16, a: .01, bus: AU.m }); },
-  mar: (t, m, v = .15) => { AU.n({ t, f: NOTE(m), d: .42, v, a: .003, bus: AU.m, rv: .6 }); AU.n({ t, f: NOTE(m) * 4, d: .07, v: v * .35, bus: AU.m }); },
-  bass: (t, m, d = .3, v = .3) => { AU.n({ t, f: NOTE(m), d, v, w: 'triangle', lp: 700, bus: AU.m }); AU.n({ t, f: NOTE(m), d: d * .7, v: v * .3, w: 'sawtooth', lp: 420, bus: AU.m }); },
-  lead: (t, m, d = .22, v = .1) => { AU.n({ t, f: NOTE(m), d, v, w: 'sawtooth', lp: 2600, lp2: 900, bus: AU.m, rv: .25 }); AU.n({ t, f: NOTE(m), det: 9, d, v: v * .7, w: 'square', lp: 1800, bus: AU.m }); },
-  pad: (t, ms, d, v = .035) => ms.forEach((m, i) => AU.n({ t, f: NOTE(m), det: i % 2 ? 6 : -6, d, v, w: 'sawtooth', a: .25, lp: 800, bus: AU.m, rv: .4 })),
-  kick: (t, v = .5) => AU.n({ t, f: 130, f2: 44, fd: .09, d: .2, v, bus: AU.m }), sn: (t, v = .2) => { AU.z({ t, f: 1900, q: .7, d: .13, v, bus: AU.m }); AU.n({ t, f: 210, f2: 140, d: .09, v: v * .7, bus: AU.m }); }, hat: (t, v = .06, d = .04) => AU.z({ t, f: 8000, q: 1, d, v, ty: 'highpass', bus: AU.m }), shk: (t, v = .04) => AU.z({ t, f: 5200, q: 1.5, d: .05, v, a: .015, bus: AU.m }), rim: (t, v = .1) => AU.n({ t, f: 1700, d: .03, v, w: 'square', lp: 4000, bus: AU.m }),
-};
-const SONGS = {
-  menu: { bpm: 66, f(s, t) { const C = [[53, 60, 64, 69], [50, 57, 60, 65], [46, 53, 57, 62], [48, 55, 62, 64], [53, 60, 64, 67], [45, 52, 60, 64], [46, 53, 58, 65], [48, 55, 60, 67]], b = (s >> 4) % 8, c = C[b], k = s % 16; if (k === 0) Ins.felt(t, c[0], 3.4, .17); if (k === 4 || k === 10) Ins.felt(t, c[1], 2, .08); if (k === 6) Ins.felt(t, c[2], 2, .09); if (k === 8) Ins.felt(t, c[3], 2.4, .1); const M = { 0: [2, 77], 1: [12, 81], 2: [6, 74, 10, 77], 3: [4, 79, 12, 76], 5: [8, 84, 12, 81], 6: [6, 79, 11, 77], 7: [4, 72] }[b]; if (M && (s >> 7) % 3 !== 2) for (let i = 0; i < M.length; i += 2) if (M[i] === k) Ins.mar(t, M[i + 1], .1); } },
-  kart: { bpm: 144, f(s, t, h) { const R = [45, 45, 41, 43, 45, 48, 41, 40], b = (s >> 4) % 8, r = R[b], k = s % 16, mn = [1, 1, 0, 0, 1, 0, 0, 0][b], T3 = mn ? 3 : 4; if (k % 4 === 0) Ins.kick(t, .42); if (k % 8 === 4) Ins.sn(t, .2); if (k % 2 === 0) Ins.hat(t, k % 4 === 2 ? .07 : .035); if ([0, 3, 6, 8, 11, 14].includes(k)) Ins.bass(t, r - (k === 11 ? -12 : 0) - 0, .16, .3); if ([2, 5, 10, 13].includes(k)) Ins.pad(t, [r + 12, r + 12 + T3, r + 19], .12, .05); const A = [[0, 76, 3, 79, 6, 81, 10, 79, 12, 76], [0, 74, 4, 76, 6, 72, 12, 69], [0, 72, 3, 74, 6, 76, 9, 79, 12, 77], [0, 74, 6, 71, 8, 74, 12, 79], [0, 81, 3, 83, 6, 84, 10, 83, 12, 79], [0, 76, 4, 79, 8, 76, 12, 74], [0, 72, 2, 72, 4, 74, 8, 77, 12, 76], [0, 76, 4, 74, 8, 71, 12, 68]][b]; if ((s >> 7) % 4 !== 1) for (let i = 0; i < A.length; i += 2) if (A[i] === k) Ins.lead(t, A[i + 1], .2, .075); if (h > .5 && k % 2 === 1) Ins.shk(t, .06); } },
-  lounge: { bpm: 104, sw: .33, f(s, t, h) { const W = [[48, 52, 55, 57], [45, 48, 52, 55], [50, 53, 57, 60], [43, 47, 50, 53]], CH = [[64, 67, 71, 74], [60, 64, 67, 72], [65, 69, 72, 76], [65, 69, 71, 76]], b = (s >> 4) % 4, k = s % 16; if (k % 4 === 0) Ins.bass(t, W[b][k >> 2], .34, .22); if (k === 4 || k === 12) Ins.rim(t, .05); if ([0, 4, 7, 8, 12, 15].includes(k)) Ins.hat(t, .025, .06); if (k === 3 || k === 10) CH[b].forEach(m => Ins.felt(t, m, .5, .035)); const L = [[2, 76, 4, 79, 7, 83, 10, 81], [4, 79, 8, 76, 14, 72], [2, 77, 6, 81, 8, 84, 12, 81], [4, 83, 7, 81, 8, 77, 12, 74]][b]; if ((s >> 6) % 3 !== 2) for (let i = 0; i < L.length; i += 2) if (L[i] === k) Ins.mar(t, L[i + 1], .09); if (h > .5 && k % 2 === 0) Ins.shk(t, .05); } },
-  court: { bpm: 118, f(s, t, h) { const R = [50, 55, 48, 53, 46, 52, 45, 45], Q = [[65, 69, 72], [65, 71, 74], [64, 67, 71], [64, 69, 72], [62, 65, 69], [62, 67, 70], [61, 64, 67], [61, 67, 69]], b = (s >> 4) % 8, k = s % 16; if (k === 0 || k === 8) Ins.bass(t, R[b], .3, .22); if (k === 6 || k === 14) Ins.bass(t, R[b] + 7, .18, .16); if ([0, 3, 6, 10, 12].includes(k)) Ins.rim(t, .05); if (k % 2 === 0) Ins.shk(t, k % 4 === 2 ? .035 : .018); if ([0, 5, 8, 11].includes(k)) Q[b].forEach(m => Ins.felt(t, m, .32, .035)); if (h > .3 && k % 4 === 0) Ins.kick(t, .25 * h); const L = [[0, 81, 6, 79, 10, 77], [0, 76, 8, 74], [2, 79, 6, 76, 12, 72], [0, 77], [4, 74, 8, 77, 12, 81], [0, 79, 6, 76], [2, 76, 8, 73], []][b]; if ((s >> 7) % 2 === 0) for (let i = 0; i < L.length; i += 2) if (L[i] === k) Ins.mar(t, L[i + 1], .08); } },
-};
-
-Object.assign(SONGS, {
-  fight: { bpm: 128, f(s, t, h) { const k = s % 16, b = (s >> 4) % 8, r = [38, 38, 41, 36, 38, 38, 43, 45][b]; if ([0, 6, 10].includes(k)) Ins.kick(t, .45); if (k === 4 || k === 12) Ins.sn(t, .22); if (k % 2 === 0) Ins.hat(t, .035); if ([0, 3, 6, 9, 12, 14].includes(k)) Ins.bass(t, r + (k === 9 ? 12 : 0), .15, .28); const L = [[0, 74, 3, 77, 6, 79, 8, 81], [2, 79, 6, 77, 10, 74], [0, 77, 4, 81, 8, 84, 12, 81], [0, 76, 6, 72], [0, 74, 2, 74, 4, 77, 8, 82], [4, 81, 8, 79, 12, 77], [0, 79, 3, 82, 6, 86, 10, 82], [0, 81, 4, 80, 8, 81]][b]; if ((s >> 7) % 3 !== 2) for (let i = 0; i < L.length; i += 2) if (L[i] === k) Ins.lead(t, L[i + 1], .22, .065); if (h > .5 && k % 4 === 2) Ins.pad(t, [r + 24, r + 31], .15, .05); } },
-  carnival: { bpm: 136, f(s, t, h) { const k = s % 12, b = Math.floor(s / 12) % 8, C = [[48, 64, 67], [43, 62, 67], [45, 60, 64], [41, 60, 65], [48, 64, 67], [43, 62, 65], [41, 57, 60], [43, 59, 62]][b]; if (k === 0) { Ins.bass(t, C[0], .2, .3); Ins.kick(t, .3); } if (k === 4 || k === 8) { Ins.pad(t, [C[1], C[2]], .12, .07); Ins.hat(t, .04); } const L = [[0, 79, 4, 76, 8, 79], [0, 83, 6, 79], [0, 81, 4, 84, 8, 81], [0, 77, 6, 81], [0, 79, 2, 81, 4, 83, 8, 84], [0, 83, 6, 74], [0, 77, 4, 76, 8, 74], [0, 71, 6, 74]][b]; for (let i = 0; i < L.length; i += 2) if (L[i] === k) Ins.mar(t, L[i + 1], .13); if (h > .5 && k % 2 === 1) Ins.shk(t, .05); } },
-  pulse: { bpm: 126, f(s, t, h) { const k = s % 16, b = (s >> 4) % 4, r = [40, 36, 43, 38][b]; if (k % 4 === 0) Ins.kick(t, .4); if (k % 4 === 2) Ins.hat(t, .05); if (k % 2 === 1) Ins.bass(t, r, .11, .2); if (k === 4 || k === 12) Ins.sn(t, .1); if (k === 0) Ins.pad(t, [r + 24, r + 31, r + 36], 1.6, .03); const L = [[0, 76, 3, 79, 6, 83, 11, 81], [2, 79, 8, 76], [0, 74, 3, 79, 6, 83, 10, 86], [4, 81, 10, 78]][b]; if ((s >> 6) % 3) for (let i = 0; i < L.length; i += 2) if (L[i] === k) Ins.lead(t, L[i + 1], .3, .045); } },
-  paper: { bpm: 92, f(s, t, h) { const k = s % 16, b = (s >> 4) % 8, C = [[55, 62, 67, 71], [52, 59, 67, 71], [48, 60, 64, 67], [50, 57, 62, 66]][b % 4]; if (k % 4 === 0) Ins.mar(t, C[k >> 2], .11); if (k === 0) Ins.bass(t, C[0] - 12, .4, .14); const L = [[2, 79, 6, 83, 10, 86], [0, 84, 6, 83], [2, 79, 8, 76, 12, 79], [4, 78, 10, 74], [2, 83, 6, 86, 10, 91], [0, 90, 8, 88], [2, 84, 6, 83, 10, 79], [0, 78, 8, 79]][b]; for (let i = 0; i < L.length; i += 2) if (L[i] === k) Ins.felt(t, L[i + 1], .9, .1); if (k % 8 === 4) Ins.rim(t, .04); } },
-  isle: { bpm: 78, f(s, t) { const k = s % 16, b = (s >> 4) % 8, C = [[50, 57, 62, 66], [47, 54, 62, 66], [43, 55, 59, 62], [45, 57, 61, 64]][b % 4]; if (k % 4 === 0) Ins.felt(t, C[k >> 2], 2.4, .09); if (k === 0) Ins.bass(t, C[0] - 12, 1, .1); const L = [[4, 78, 10, 81], [0, 78, 8, 74], [4, 74, 8, 79, 12, 78], [0, 76], [4, 86, 10, 85], [0, 81, 8, 78], [4, 79, 8, 83], [0, 81]][b]; if ((s >> 7) % 2) for (let i = 0; i < L.length; i += 2) if (L[i] === k) Ins.mar(t, L[i + 1], .08); } },
-});
 /* ---------- QR codes (byte mode, medium correction, versions 1-10) ---------- */
 function qr(text) {
   const T = [0, [10, 1, 16], [16, 1, 28], [26, 1, 44], [18, 2, 32], [24, 2, 43], [16, 4, 27], [18, 4, 31], [22, 2, 38, 2, 39], [22, 3, 36, 2, 37], [26, 4, 43, 1, 44]], AL = [0, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
