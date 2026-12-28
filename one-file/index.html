@@ -6,7 +6,7 @@
 <meta name="description" content="Fifteen party games on one screen, with phones as the controllers.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f4f2ed">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DansWii"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DansWii">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -14,7 +14,7 @@
 /* Parlor: daylight, white cards, deep blue-black ink, one accent colour per player. */
 :root{color-scheme:light;--wall:#f4f2ed;--shelf:#e9e5dc;--ink:#1c2130;--quiet:#5a6070;--card:#ffffff;--line:#1b213016;--acc:#dd4420;--a1:#ee5a33;--a2:#d63d18;--ash:#d63d1840;--asel:#fff6f2;--accink:#fff;--sun:#f0b429;--glass:#ffffffeb;--sh:0 1px 2px #1b213012,0 8px 28px #1b21301c;--shs:0 1px 2px #1b213014,0 3px 12px #1b213018;--disp:Gabarito,'Avenir Next Rounded','Arial Rounded MT Bold',system-ui,sans-serif;--read:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--wall)}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--edge,var(--wall))}#bar{display:none;position:fixed;left:0;right:0;top:0;height:12px;z-index:99;pointer-events:none;background:var(--bar,#f4f2ed);-webkit-background-clip:text;background-clip:text}@media (display-mode:standalone){#bar{display:block}}
 body{color:var(--ink);font:17px/1.45 var(--read);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #gl{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
 #ui,#hud,#rings,#touch{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none}#ui,#touch{left:var(--sl);right:var(--sr)}#hud{top:var(--st);left:var(--sl);right:var(--sr);bottom:var(--sb)}#hud>*{--st:0px;--sb:0px;--sl:0px;--sr:0px}#ui>*{pointer-events:auto}#rings{z-index:40}#hud{overflow:hidden}
@@ -318,7 +318,7 @@ body:not(.split) .gf-wind,body:not(.split) .b-pins,body.touch:not(.split) .rk-bo
 /* grid */
 .home[data-lay=grid] .nav,.home[data-lay=grid] .shelf,.home[data-lay=list] .nav{display:none}
 .home[data-lay=grid] .tray{top:calc(max(clamp(10px,2vh,22px),var(--st)) + 72px);grid-template-rows:minmax(0,1fr) auto;gap:clamp(8px,1.4vh,16px)}
-.home[data-lay=grid] .film{order:-1;display:grid;--cw:min(calc((100vw - 170px)/5),calc((100vh - 372px)/3*1.5));grid-template-columns:repeat(5,var(--cw));justify-content:space-evenly;align-content:space-evenly;gap:10px 12px;overflow:auto;margin:0;padding:8px}
+.home[data-lay=grid] .film{order:-1;display:grid;--cw:min(calc((100vw - 170px)/5),calc((100vh - 372px)/3*1.5));--cw:min(calc((100vw - 170px)/5),calc((100dvh - 372px)/3*1.5));grid-template-columns:repeat(5,var(--cw));justify-content:space-evenly;align-content:space-evenly;gap:10px 12px;overflow:auto;margin:0;padding:8px}
 .home[data-lay=grid] .cov{flex:none}.home[data-lay=grid] .trow{border-top:1.5px solid var(--line);padding-top:clamp(8px,1.4vh,14px)}.home[data-lay=grid] .tinfo h1{font-size:clamp(24px,2.7vw,38px)}.home[data-lay=grid] #gdesc{font-size:clamp(14px,1.25vw,17px)}
 @media(max-height:480px){.home[data-lay=grid] .tray{top:62px}.home[data-lay=grid] .film{--cw:calc((100vw - var(--sl) - var(--sr) - 140px)/8);grid-template-columns:repeat(8,var(--cw));gap:7px;padding:6px}.home[data-lay=grid] .cov{flex:none}.home[data-lay=grid] .film .cvn{display:block;font-size:10.5px;letter-spacing:-.02em;overflow:visible}}
 @media(max-aspect-ratio:85/100){.home[data-lay=grid] .tray{top:calc(max(10px,var(--st)) + 62px)}.home[data-lay=grid] .film{grid-template-columns:repeat(3,1fr);align-content:space-evenly;gap:10px 10px;padding:6px 2px}.home[data-lay=grid] #gdesc{display:none}.home[data-lay=grid] #gmeta .chip:not(.botb){display:none}.home[data-lay=grid] .trow{gap:9px}.home[data-lay=grid] .tinfo{grid-template-columns:1fr auto;align-items:center}.home[data-lay=grid] .tinfo h1{font-size:25px}.home[data-lay=grid] .cvn{font-size:12.5px;letter-spacing:-.02em;overflow:visible}}
@@ -377,7 +377,7 @@ body:has(.kits) .snapb,body:has(.gars) .snapb,body:has(.sh-picks) .snapb,body:ha
 /* ---------- add it as an app ---------- */
 #sheet.app>section{width:min(820px,100%)}.appw{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center}.appw>div:last-child{display:grid;gap:14px}.appw p{font-size:17.5px;line-height:1.4}
 .appp{border-radius:30px;padding:9px;background:var(--ink);box-shadow:var(--shs);align-self:stretch;display:grid}.appg{border-radius:22px;background:linear-gradient(165deg,#9cd3f2,#f3dcb0);padding:26px 14px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;align-content:start;justify-items:center}.appg>i{width:44px;height:44px;border-radius:12px;opacity:.55}.appn{display:grid;justify-items:center;gap:4px;width:44px;animation:appin 3.6s cubic-bezier(.2,1.5,.4,1) infinite both}.appn .appi{margin:-7px}.appn b{font:700 11.5px var(--read);white-space:nowrap}@keyframes appin{0%,12%{transform:scale(0) rotate(-14deg)}30%,90%{transform:none;opacity:1}100%{opacity:0}}.appi svg{display:block;filter:drop-shadow(0 4px 9px #2b180a59)}.appd{display:grid;place-items:center;padding:8px}
-.apps{list-style:none;padding:0;margin:0;display:grid;gap:8px}.apps li{display:grid;grid-template-columns:46px 1fr;gap:13px;align-items:center;font-size:17.5px;line-height:1.3}.apps li>i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line),var(--shs);color:#0b6bcb}.apps li>i .ic{width:auto;height:auto;background:none;box-shadow:none}
+.appd .face,.appd canvas,.appd img{border-radius:26px}.apps{list-style:none;padding:0;margin:0;display:grid;gap:8px}.apps li{display:grid;grid-template-columns:46px 1fr;gap:13px;align-items:center;font-size:17.5px;line-height:1.3}.apps li>i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line),var(--shs);color:#0b6bcb}.apps li>i .ic{width:auto;height:auto;background:none;box-shadow:none}
 @media(max-width:620px){.appw{grid-template-columns:1fr;gap:16px}.appp{justify-self:center;width:200px;padding:7px;border-radius:24px 24px 0 0;height:128px;overflow:hidden}.appg{padding:18px 12px;border-radius:18px 18px 0 0}#sheet.app .btnrow .btn{flex:1 1 40%}}@media(max-height:480px){.appw{grid-template-columns:150px 1fr;gap:18px}.appg{padding:18px 8px;gap:10px 8px}.appg>i{width:34px;height:34px}.appn{width:34px}.appn .appi svg{width:46px;height:46px}.apps li{font-size:15.5px;grid-template-columns:36px 1fr}.apps li>i{width:36px;height:36px;border-radius:11px}.appw p{font-size:15px}.appw>div:last-child{gap:9px}}
 
 /* first screen, upright phones: everything fits between the browser's bars */
@@ -401,6 +401,7 @@ body:has(.kits) .snapb,body:has(.gars) .snapb,body:has(.sh-picks) .snapb,body:ha
 </style>
 </head>
 <body>
+<div id="bar" aria-hidden="true"></div>
 <canvas id="gl"></canvas>
 <div id="hud"></div>
 <div id="touch" hidden></div>
@@ -6610,15 +6611,49 @@ const App = {
     }[k];
   },
   /* An app on an iPhone starts with empty storage. The player rides along in the address it is added with, which stays on the phone and is never sent anywhere */
-  pack(room) { const a = JSON.parse(JSON.stringify(Store.me)); let s = '', n = 0; do { if (n === 1) for (const f of Object.values(a.friends || {})) { delete f.l; delete f.h; } if (n === 2) { a.friends = {}; a.stats = {}; } s = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, a, j: room || '', t: Date.now() })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } while (s.length > 7000 && ++n < 3); return s; },
+  pack(room, mv) { const a = JSON.parse(JSON.stringify(Store.me)); let s = '', n = 0; do { if (n === 1) for (const f of Object.values(a.friends || {})) { delete f.l; delete f.h; } if (n === 2) { a.friends = {}; a.stats = {}; } s = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, a, j: room || '', t: Date.now(), ...(mv ? { mv: 1 } : {}) })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } while (s.length > 7000 && ++n < 3); return s; },
   unpack(s) { try { const j = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); return j.v === 1 && typeof j.a?.name === 'string' ? j : null; } catch (e) { return null; } },
   carry(on, room) { if (!isIOS && !window.PARLOR_APP || !Store.me) return; const m = document.querySelector('link[rel=manifest]') || this.mf; if (on) { this.was = location.hash; /* without the manifest the icon keeps the address on screen, player and all */ if (m) { this.mf = m; m.remove(); } try { history.replaceState(null, '', location.pathname + location.search + '#me-' + this.pack(room)); } catch (e) { } } else { if (this.mf && !this.mf.isConnected) document.head.append(this.mf); try { history.replaceState(null, '', location.pathname + location.search + (this.was || '')); } catch (e) { } } },
   /* once per device, then on with whatever they were doing */
   first(f, room) { if (Store.dev.appAsk || !this.kind || UI.tvOnly || this.kind === 'mac') return f(); Store.dev.appAsk = 1; Store.save(); UI.sheetApp(f, room); },
 };
-Object.assign(IC, { share: '<path d="M12 15V3.500M8 7l4-3.800L16 7"/><path d="M8 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-2"/>', addb: '<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>', dots: '<path d="M5.500 12h.01M12 12h.01M18.500 12h.01" stroke-width="3.600"/>', vdots: '<path d="M12 5.500v.01M12 12v.01M12 18.500v.01" stroke-width="3.600"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>' });
+Object.assign(IC, { share: '<path d="M12 15V3.500M8 7l4-3.800L16 7"/><path d="M8 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-2"/>', addb: '<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>', dots: '<path d="M5.500 12h.01M12 12h.01M18.500 12h.01" stroke-width="3.600"/>', vdots: '<path d="M12 5.500v.01M12 12v.01M12 18.500v.01" stroke-width="3.600"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', copy: '<rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/>', web: '<circle cx="12" cy="12" r="8.500"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>', bin: '<path d="M4 6.500h16M9 6.500v-2h6v2M6 6.500l1 13h10l1-13M10 10.500v5.500M14 10.500v5.500"/>' });
 /* the badge: a screen, two shapes and a remote */
 const appIcon = s => { const e = el('span.appi'); e.innerHTML = `<svg viewBox="0 0 180 180" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="appg" x2="0" y2="1"><stop stop-color="#f2683f"/><stop offset="1" stop-color="#d9431f"/></linearGradient></defs><rect width="180" height="180" rx="40" fill="url(#appg)"/><rect x="68" y="112" width="30" height="20" rx="3" fill="#fff"/><rect x="30" y="43" width="120" height="75" rx="15" fill="#fff"/><rect x="39" y="52" width="102" height="57" rx="8" fill="#1c2130"/><circle cx="70" cy="81" r="14.500" fill="#ffd23f"/><path d="m109 65 16 29H93z" fill="#8fd0f0"/><rect x="107" y="100" width="34" height="55" rx="8" fill="#fff"/><circle cx="124" cy="127" r="9" fill="#2fb56a"/></svg>`; return e; };
+/* ---------- the edges of an iPhone home screen app ----------
+   Icons added before 28 December 2026 asked for a see-through status bar. iOS then makes the page one status bar too short and never draws the strip that is left at the bottom.
+   The setting is read only when an icon is added, so an old icon has to be added again. Until then the strip takes the color of whatever is just above it.
+   Icons added since start under a solid status bar, which takes its color from #bar. */
+const Edge = {
+  get app() { return !!window.PARLOR_IOSAPP || isIOS && !!navigator.standalone; },
+  get gap() { const s = [screen.width, screen.height].sort((a, b) => a - b), g = s[innerHeight > innerWidth ? 1 : 0] - innerHeight; return this.app && g > 15 && g < 100 ? g : 0; },
+  get old() { const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st')) || 0; return innerHeight > innerWidth && s > 15 && Math.abs(this.gap - s) < 5; },
+  /* the color showing at one edge of the page */
+  at(top) {
+    const rgb = s => { const m = /rgba?\(([\d.]+), ?([\d.]+), ?([\d.]+)(?:, ?([\d.]+))?\)/g, L = [...s.matchAll(m)].filter(q => +(q[4] ?? 1) > .7); return L.length ? L[top ? 0 : L.length - 1].slice(1, 4).map(Number) : null; };
+    for (const e of document.elementsFromPoint(innerWidth / 2, top ? 14 : innerHeight - 2)) {
+      if (e.id === 'gl') { if (R.off) return null; const c = this.cv ||= Object.assign(document.createElement('canvas'), { width: 8, height: 1 }), x = c.getContext('2d', { willReadFrequently: true }), g = $('#gl'); x.drawImage(g, g.width * .3, top ? 0 : g.height - 3, g.width * .4, 3, 0, 0, 8, 1); const d = x.getImageData(0, 0, 8, 1).data, s = [0, 0, 0]; for (let i = 0; i < 32; i++) if (i % 4 < 3) s[i % 4] += d[i] / 8; return s; }
+      const s = getComputedStyle(e), c = rgb(s.backgroundImage) || rgb(s.backgroundColor); if (c && e !== document.body && e !== document.documentElement) return c;
+    } return null;
+  },
+  tick(t) {
+    if (t < this.next) return; this.next = t + (UI.playing ? 2500 : 500); const g = this.gap, tall = innerHeight > innerWidth; if (tall) this.was = this.old; const D = document.documentElement.style;
+    if (g && (this.was || !tall)) this.set(D, '--edge', this.at(!this.was)); if (!this.was && tall) { let c = this.at(true); if (c) { const Y = (c[0] * .3 + c[1] * .59 + c[2] * .11) / 255, k = Math.max(1, .48 / Math.max(Y, .04)); /* light enough to read the clock on */ this.set(D, '--bar', c.map(v => Math.min(235, v * k + (k > 1 ? 8 : 0)))); } }
+  },
+  set(D, k, c) { const o = this[k]; if (!c || o && c.every((v, i) => Math.abs(v - o[i]) < 7)) return; this[k] = c; D.setProperty(k, `rgb(${c.map(Math.round).join(',')})`); }, next: 0,
+};
+/* an old icon: copy the player, add the icon again from the browser */
+UI.sheetFix = function () {
+  const link = location.href.split('#')[0] + (Store.me ? '#me-' + App.pack('', 1) : ''), b = el('button.btn.pri', { 'data-f': 'main', onclick: () => { AU.play('click'); const ok = () => { b.textContent = 'Copied. Now open Safari'; }, no = () => { const i = el('input', { value: link, readonly: '', 'aria-label': 'Your link' }); b.replaceWith(i); i.select(); }; try { navigator.clipboard.writeText(link).then(ok, no); } catch (e) { no(); } } }, 'Copy my link');
+  return this.sheet('app', 'Fill the whole screen', [el('p', 'iPhone leaves a blank strip under this icon because of a setting it was added with. Adding it again fixes that.'),
+    el('ol.apps', [['copy', ['Tap ', el('b', 'Copy my link'), '. Your player and friends are in it']], ['web', ['Open ', el('b', 'Safari'), ', paste it in the address bar and go']], ['addb', ['Follow the steps there to add ', el('b', SITE), ' again']], ['bin', ['Delete the old icon']]].map(s => el('li', el('i', icon(s[0], 24)), el('span', s[1])))),
+    el('p.quiet', 'Photos in Memories stay with the old icon, so save any you want to keep first.'), el('div.btnrow', b, el('button.btn', { 'data-f': 'back', onclick: () => { AU.play('click'); this.shut(); } }, 'Not now'))]);
+};
+/* that link, opened in the browser */
+UI.sheetBring = function (q) {
+  const a = Store.clean(q, String(q.id || uid()).replace(/[^a-z0-9]/g, '').slice(0, 24) || uid()), yes = () => { AU.play('win'); Store.d.acc[a.id] = a; Store.d.cur = a.id; Store.dev.appAsk = 1; Store.save(); this.me(); this.start(); this.sheetApp(); };
+  return this.sheet('app', `Bring ${a.name} here?`, [el('div.appd', face(a)), el('p', `Carry on as ${a.name} in this browser, then add ${SITE} to your home screen.`), el('div.btnrow', el('button.btn.pri', { 'data-f': 'main', onclick: yes }, `Yes, bring ${a.name}`), el('button.btn', { 'data-f': 'back', onclick: () => { AU.play('click'); this.shut(); } }, 'Not now'))]);
+};
 UI.sheetApp = function (done, room) {
   const k = App.kind, end = () => { App.carry(false); this.shut(); done?.(); }; if (!k) { this.toast(App.on ? 'You’re already using the app' : 'This browser can’t add it as an app. Try Safari on an iPhone, or Chrome.'); return done?.(); }
   const S = App.steps(k), tiles = ['#7fb7e6', '#f0b35a', '#84c98a', '#c79be0', '#ef8f8f', '#7fd0cb', '#b7bdc9'], pic = el('div.appp', { 'aria-hidden': 'true' }, el('div.appg', tiles.slice(0, 4).map(c => el('i', { style: `background:${c}` })), el('span.appn', appIcon(58), el('b', SITE)), tiles.slice(4).map(c => el('i', { style: `background:${c}` }))));
@@ -6631,12 +6666,13 @@ UI.sheetApp = function (done, room) {
 {
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); App.ev = e; $('.getapp')?.removeAttribute('hidden'); }); addEventListener('appinstalled', () => { App.ev = null; Store.dev.appAsk = 1; Store.save(); });
   const n0 = UI.need.bind(UI); UI.need = function (f) { const room = /^#join-([a-z0-9]{5})$/i.exec(location.hash)?.[1]; n0(() => App.first(f, room)); };
-  const s0 = UI.start.bind(UI); UI.start = function () { s0(); const t = $('#ui .stray'); if (!t || App.on || inClaude() && !window.PARLOR_APP) return; let q = t.querySelector('.quick'); if (!q) t.append(q = el('div.quick')); q.append(el('button.btn.sm.getapp', { 'data-f': 1, hidden: !App.kind, onclick: () => { AU.play('click'); this.sheetApp(); } }, icon('addb', 20), 'Get the app')); };
+  const s0 = UI.start.bind(UI); UI.start = function () { s0(); if (Edge.old && !Store.dev.fixAsk) setTimeout(() => { if (this.scr === 'start' && !$('#sheet')) { Store.dev.fixAsk = 1; Store.save(); this.sheetFix(); } }, 900); const t = $('#ui .stray'); if (!t || App.on || inClaude() && !window.PARLOR_APP) return; let q = t.querySelector('.quick'); if (!q) t.append(q = el('div.quick')); q.append(el('button.btn.sm.getapp', { 'data-f': 1, hidden: !App.kind, onclick: () => { AU.play('click'); this.sheetApp(); } }, icon('addb', 20), 'Get the app')); };
   /* the first start of a freshly added app: bring the player in, and go back to the room they were joining */
-  const r0 = UI.route.bind(UI); UI.route = function () { const m = /^#me-([\w-]{20,9000})$/.exec(location.hash); if (!m) return r0(); const j = App.unpack(m[1]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } Store.dev.appAsk = 1; if (!j || !(App.on || window.PARLOR_APP)) return false; if (!Object.values(Store.d.acc).some(a => !a.tv)) { const a = Store.clean(j.a, String(j.a.id || uid()).replace(/[^a-z0-9]/g, '').slice(0, 24) || uid()); Store.d.acc[a.id] = a; Store.d.cur = a.id; Store.save(); this.me(); } if (Date.now() - j.t < 36e5 * 3 && cleanCode(j.j).length === 5 && Store.dev.lastJoin !== j.t) { Store.dev.lastJoin = j.t; Store.save(); this.need(() => Phone.open(cleanCode(j.j))); return true; } return false; };
-  const st = UI.sheetSettings.bind(UI); UI.sheetSettings = function (b) { st(b); const q = $('#sheet .setq'); if (q && App.kind) q.append(el('button.btn.sm', { 'data-f': 1, onclick: () => this.sheetApp() }, icon('addb', 20), 'Get the app')); };
+  const r0 = UI.route.bind(UI); UI.route = function () { const m = /^#me-([\w-]{20,9000})$/.exec(location.hash); if (!m) return r0(); const j = App.unpack(m[1]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } if (j?.mv && !App.on) { setTimeout(() => this.sheetBring(j.a), 500); return false; } Store.dev.appAsk = 1; if (!j || !(App.on || window.PARLOR_APP)) return false; if (!Object.values(Store.d.acc).some(a => !a.tv)) { const a = Store.clean(j.a, String(j.a.id || uid()).replace(/[^a-z0-9]/g, '').slice(0, 24) || uid()); Store.d.acc[a.id] = a; Store.d.cur = a.id; Store.save(); this.me(); } if (Date.now() - j.t < 36e5 * 3 && cleanCode(j.j).length === 5 && Store.dev.lastJoin !== j.t) { Store.dev.lastJoin = j.t; Store.save(); this.need(() => Phone.open(cleanCode(j.j))); return true; } return false; };
+  const st = UI.sheetSettings.bind(UI); UI.sheetSettings = function (b) { st(b); const q = $('#sheet .setq'); if (q && App.kind) q.append(el('button.btn.sm', { 'data-f': 1, onclick: () => this.sheetApp() }, icon('addb', 20), 'Get the app')); if (q && Edge.old) q.append(el('button.btn.sm', { 'data-f': 1, onclick: () => this.sheetFix() }, icon('addb', 20), 'Remove the blank strip')); };
   /* keep a copy of the site on the device, so that it opens quickly and works with no internet */
   if (!inClaude() && 'serviceWorker' in navigator && (location.protocol === 'https:' || window.PARLOR_SW) && document.querySelector('link[rel=manifest]')) addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { }); });
+  if (Edge.app) { const f0 = UI.frame.bind(UI); UI.frame = function (t) { f0(t); try { Edge.tick(t); } catch (e) { } }; }
 }
 </script>
 <script>UI.boot();</script>
