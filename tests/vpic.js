@@ -1,0 +1,7 @@
+// looks at the landscapes on their own: node vpic.js alpine,beach  -> /tmp/vi.jpg
+const {open}=require('./pw');const {execFileSync}=require('child_process');(async()=>{const L=(process.argv[2]||'alpine,beach,canyon,jungle,city,town,farm,snow').split(',');const o=await open({w:760,h:400});const p=await o.mk();await p.evaluate(()=>{Store.make({name:'Dan'});UI.me();UI.home();Store.dev.quality='mid';UI.qual();R.off=true});let n=0;for(const k of L){await p.evaluate(s=>{window.OO=s?JSON.parse(s):{}},process.env.O||'');const t=await p.evaluate(k=>{R.track=[];const a=performance.now();window.VV=Vista.make(k,24,0,{floor:1,...(window.OO||{})});return[k,Math.round(performance.now()-a),VV.mesh.n/3|0,VV.veg.length]},k);console.log(t.join(' '));for(const [e,g] of [[[0,3,16],[0,3.5,-20]],[[-10,9,-6],[20,3,20]]]){await p.evaluate(([k,e,g])=>{const D=UI.frame;window.RQ||=window.requestAnimationFrame;window.requestAnimationFrame=()=>0;document.querySelector('#ui').style.display='none';document.querySelector('#hud').style.display='none';R.resize();R.time+=.1;R.begin();VV.draw(1);R.view({x:0,y:0,w:R.w,h:R.h,eye:e,target:g,fov:46,near:.1,far:900,env:{...SKY.day,...Vista.env(k),shadowR:20},focus:[0,0,0]});R.end()},[k,e,g]);await p.screenshot({path:`/tmp/vi${n++}.png`,timeout:90000})}}
+execFileSync('python3',['-c',`
+import cv2,numpy as np
+a=[cv2.imread(f'/tmp/vi{i}.png') for i in range(${n})]
+while len(a)%4: a.append(np.zeros_like(a[0]))
+cv2.imwrite('/tmp/vi.jpg',np.vstack([np.hstack(a[i:i+4]) for i in range(0,len(a),4)]),[1,84])`]);process.exit(0)})()

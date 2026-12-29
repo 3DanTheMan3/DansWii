@@ -413,3 +413,5 @@ body:not(.touch) #touch .c-stick2,body:not(.touch) #touch .c-fire2{display:none}
 .touch.ingame:has(.pz-top) #hud .tip{top:calc(max(12px,var(--st)) + 58px);bottom:auto}
 @media(max-aspect-ratio:1/1){.touch.ingame .br-pl{flex-wrap:wrap}.touch.ingame:not(.split) .fc-rad{left:14px;transform:none;top:calc(max(12px,var(--st)) + 50px)}.touch.ingame .bx-bars{top:calc(max(12px,var(--st)) + 2px);padding:0 88px 0 12px;gap:6px}.touch.ingame .bx-bars .bx-b{flex:1 1 0;width:auto;min-width:0;padding:5px 7px 7px}.touch.ingame .bx-bars .bx-b span{font-size:13px;gap:5px;white-space:nowrap;overflow:hidden}.touch.ingame:has(.pz-top) #hud .tip{top:calc(max(12px,var(--st)) + 120px)}}
 .touch.ingame .bx-bars .scm{flex:none;width:auto;min-width:max-content}
+
+.t-rally:empty{display:none}
