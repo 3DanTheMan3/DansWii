@@ -415,3 +415,13 @@ body:not(.touch) #touch .c-stick2,body:not(.touch) #touch .c-fire2{display:none}
 .touch.ingame .bx-bars .scm{flex:none;width:auto;min-width:max-content}
 
 .t-rally:empty{display:none}
+
+/* Death Match: pause sits under the clock, away from the attack buttons. The camera is in the pause menu */
+.touch.ingame:has(.f-top) .pauseb{top:calc(max(12px,var(--st)) + 64px)!important;bottom:auto!important;right:auto!important;left:calc(50% - 26px)!important;width:52px;height:52px}.touch.ingame:has(.f-top) .snapb{display:none}
+.touch.ingame .bx-bars .bx-b span b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.touch.ingame .f-combo{margin-top:10px}
+
+.nogl{background:#efe8da}.nogl #gl,.nogl .edit .spin,.nogl .ehint{display:none}.nogl .choices.one{grid-template-columns:1fr}.nogl .l2{font-size:15px!important;margin-top:8px}
+/* messages on a phone in use as a controller stay below its top bar, so the way out is never covered */
+.is-phone #toasts{top:calc(max(8px,var(--st)) + 62px)}
+.nogl .stray{display:grid;gap:12px;height:auto}.nogl .stray .choice{width:100%;margin:0}
