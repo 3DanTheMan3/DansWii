@@ -61,7 +61,7 @@ Object.assign(SONGS, {
     A: { ch: 'F#m | D | A | E | F#m | D | Bm | C#7', mel: 'C#5.3 F#5.3 A5.2 C#6.3 B5.3 A5.2 | A5.6 F#5.2 D5.8 | E5.3 A5.3 C#6.2 E6.3 C#6.3 A5.2 | B5.6 G#5.2 E5.8 | F#5.3 A5.3 C#6.2 F#6.3 E6.3 C#6.2 | D6.6 A5.2 F#5.8 | B5.3 D6.3 F#5.2 B5.4 D6.4 | C#6.6 G#5.2 F5.4 G#5.4' },
     B: { ch: 'D | E | F#m | F#m | D | E | A | C#7', mel: 'F#5.8 A5.8 | G#5.8 B5.8 | A5.12 G#5.2 F#5.2 | C#6.12 r.4 | D6.8 A5.8 | E6.8 B5.8 | C#6.6 B5.2 A5.8 | G#5.6 B5.2 C#6.4 r.4' } },
     dr: { dke: ['X...X...X...X...', .56], dcl: ['....X.......X...', .28, .2], dho: ['..x...x...x...x.', .12, 0, .25], dh: ['x.xxx.xxx.xxx.xx', .09, 0, -.25] }, hot: { dsh: ['xoxoxoxoxoxoxoxo', .14] }, bass: ['sub', '..r.r.r...r.r.8.', .62, 2], band: [['led', '0213021302130213', .17, { st: 1, p: .35, rv: .4 }], ['str', 'x...............', .24, { rv: .5 }], ['ep', 'x..x..x.........', .2, { p: -.3 }]], lead: [['led', .42, { turns: [0, 1, 3] }], ['flt', .5, { turns: [2, 3] }], ['glo', .24, { turns: [2], up: 1 }], ['led', .24, { hot: 1, h: 1, p: .3 }]] }),
-  /* Paper Town: Co-op Puzzle */
+  /* Little Machines: Co-op Puzzle */
   paper: song({ mx: [1.61, 2.55, 4.84, 2.98], bpm: 100, sw: .08, form: 'AABA', mid: 64, P: {
     A: { ch: 'G | Em | C | D | G | Em | Am D | G', mel: 'B4.2 D5.2 G5.4 F#5.2 D5.2 B4.4 | G4.2 B4.2 E5.4 D5.2 B4.2 G4.4 | C5.2 E5.2 G5.4 A5.2 G5.2 E5.4 | F#5.2 A5.2 D5.4 r.4 D5.2 C5.2 | B4.2 D5.2 G5.4 B5.2 A5.2 G5.4 | E5.2 G5.2 B5.4 G5.2 E5.2 B4.4 | C5.2 E5.2 A5.4 F#5.2 D5.2 F#5.4 | G5.8 r.8' },
     B: { ch: 'Em | B7 | C | G | Am | Em | A7 | D7', mel: 'E5.4 G5.2 B5.2 E6.8 | D#6.4 B5.2 A5.2 F#5.8 | E5.4 G5.2 C6.2 E6.4 D6.4 | B5.6 G5.2 D5.8 | C6.4 A5.2 E5.2 C5.4 E5.4 | B5.4 G5.2 E5.2 B4.8 | C#5.2 E5.2 G5.2 A5.2 C#6.4 A5.4 | D6.4 C6.2 A5.2 F#5.4 r.4' } },

@@ -169,7 +169,7 @@ const PLACE = {
   fighter: { sp: 'out', ev: [['crackle', .1, .3, 1.4]] },
   brawl: { sp: 'out', ev: [['bell', .02, 6, 17, 'far']] },
   rocket: { sp: 'arena', as: { bounce: 'dribble', bump: 'thud' } },
-  puzzle: { sp: 'room', ev: [['tick', .035, 1, 1], ['paper', .03, 4, 12]] },
+  puzzle: { sp: 'out', ev: [['bird', .045, 3, 10]] },
   hoops: { sp: 'gym', as: { horn: 'buzzer', box: 'board', squeak: 'shoe', hitbig: 'slam', hit: 'thud', clash: 'slap', gutter: 'back' } },
   golf: { sp: 'out', ev: [['bird', .07, 2, 7]], as: { hitbig: 'wood', hit: 'putt', pin: 'flag', paper: 'sand', land: 'turf' } },
   swords: { sp: 'out', ev: [['gull', .03, 6, 16]], as: { clash: 'foamx', block: 'foam', hit: 'foamh', hitbig: 'foamb', boom: 'drum' } },
