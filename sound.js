@@ -176,7 +176,7 @@ const PLACE = {
   boxing: { sp: 'hall', as: { hit: 'glove', hitbig: 'gloveb', bell: 'ringbell', block: 'guard', drop: 'wood' } },
   soccer: { sp: 'arena', as: { hit: 'thud', pin: 'post', drop: 'wood', land: 'turf', box: 'thud', gutter: 'swipe' } },
   traps: { sp: 'hall', ev: [['gate', .03, 14, 32, 'far']], as: { crack: 'wood' } },
-  ragdoll: { sp: 'gym', as: { squeak: 'rubber' } },
+  ragdoll: { sp: 'out', ev: [['gull', .025, 7, 18]], as: { squeak: 'rubber' } },
   shooter: { sp: 'hall', ev: [['tick', .02, 1, 1]] },
 };
 const ECHO = { room: [.7, 5200, .3, 5], gym: [1.7, 3800, .34, 9], hall: [1.5, 3000, .3, 7], arena: [2.6, 2600, .34, 12], out: [.9, 2400, .16, 3] };
