@@ -31,7 +31,7 @@ class Sense {
   }
   /* turning swings: rackets, blades, clubs, wrists */
   swings(t, dt, w, D) {
-    const tip = Math.hypot(w[0], w[2]), v = [-w[2] * D, 0, w[0] * D], vr = V.dot(v, this.r), vu = V.dot(v, this.u), vf = V.dot(v, this.f), vl = V.len(v) || 1; this.hist.push([t, tip, w[1], vu / vl, vr / vl, this.yaw]); if (this.hist.length > 90) this.hist.shift(); const was = this.tip; this.tip = tip;
+    const tip = Math.hypot(w[0], w[2]), v = [-w[2] * D, 0, w[0] * D], vr = V.dot(v, this.r), vu = V.dot(v, this.u), vf = V.dot(v, this.f), vl = V.len(v) || 1; this.hist.push([t, tip, w[1], vu / vl, vr / vl, this.yaw, vf / vl, dt]); if (this.hist.length > 150) this.hist.shift(); const was = this.tip; this.tip = tip;
     const on = Math.max(170, this.ref * .2), need = Math.max(250, this.ref * (this.want === 'blade' ? .46 : .42)) / Math.sqrt(this.sens), q = this.q; if (!this.st) { if (tip > on && t > this.cool) { this.st = 1; this.q = { t0: t, pk: tip, tp: t, s: [0, 0, 0], tw: 0, sm: 0, done: 0 }; this.q.s = [vr * tip * dt, vu * tip * dt, vf * tip * dt]; } return; }
     const dot = vr * q.s[0] + vu * q.s[1] + vf * q.s[2]; if (dot < 0 && tip < q.pk * .8 && V.len(q.s) > 0 || q.done && tip < q.pk * .3) { /* it changed direction, as when a wind-up turns into the real swing */ if (tip < on) { this.near(q, t); this.st = 0; return; } this.near(q, t); Object.assign(q, { t0: t, pk: tip, tp: t, s: [0, 0, 0], tw: 0, sm: 0, done: 0 }); }
     if (tip < on * .6) { this.near(q, t); this.st = 0; return; } if (q.done) return; if (tip > q.pk) { q.pk = tip; q.tp = t; } const h = tip * dt; q.s[0] += vr * h; q.s[1] += vu * h; q.s[2] += vf * h; q.tw += w[1] * dt;
@@ -43,6 +43,11 @@ class Sense {
   near(q, t) { if (q.done || q.pk < this.ref * .24 || this.fok && q.s[2] < 0) return; if (t - (this.nt || -1e9) > 700) { this.nt = t; this.ref = clamp(this.ref * .93, 480, 1800); } }
   /* which way the arm really travelled at its fastest, -1 left to 1 right. A person's own habit of swinging a little across is learned and taken out */
   path(at) { const H = this.hist.filter(h => Math.abs(h[0] - at) < 60); if (!H.length) return 0; const a = H.reduce((s, h) => s + h[4] * h[1], 0) / H.reduce((s, h) => s + h[1], 1e-6), o = this.off ??= 0; this.off = clamp(o + (a - o) * (this.offN = (this.offN || 0) + 1) ** -.7 * .6, -.6, .6); return clamp((a - (this.offN < 2 ? a * .5 : o)) * 1.7, -1, 1); }
+  /* a golf stroke since t0: split into back and forward at each pause or turn, ignoring small wobbles. Only the last, forward part counts. go: it has just passed the ball */
+  stroke(t0, now, putt) {
+    const L = []; let c = null; for (const h of this.hist) { if (h[0] < t0) continue; const tip = h[1], v = [h[4], h[3], h[6]], lo = putt ? 5 : 45; if (c && (tip < c.pk * .2 || tip < lo || c.s[0] * v[0] + c.s[1] * v[1] + c.s[2] * v[2] < 0 && tip < c.pk * .5)) c = null; if (tip < lo) continue; if (!c) L.push(c = { pk: 0, at: h[0], a: 0, s: [0, 0, 0], ro: 0, n: 0 }); c.a += tip * h[7]; for (let k = 0; k < 3; k++) c.s[k] += v[k] * tip * h[7]; c.ro += h[2]; c.n++; if (tip > c.pk) { c.pk = tip; c.at = h[0]; } c.end = h[0]; c.tip = tip; }
+    const B = L.filter(q => q.a > (putt ? 2.5 : 18)), f = B[B.length - 1], b = B[B.length - 2]; if (!f) return null; const turn = b && f.s[0] * b.s[0] + f.s[1] * b.s[1] + f.s[2] * b.s[2] < 0; return { pk: f.pk, at: f.at, ro: f.ro / f.n, go: !!turn && f.a > b.a * .3 && f.pk > (putt ? 16 : 190) && (f.tip < f.pk * .8 || now - f.end > 30) && now - f.at > 25 };
+  }
   power(pk) { return clamp((.1 + .9 * (pk - this.ref * .3) / (this.ref * .95)) * this.sens, .08, 1); }
   /* straight pushes: jabs, hooks, uppercuts, and a thrust with a blade. These hardly turn the phone, so they are read from how fast the hand is moving */
   pushes(t, dt) {

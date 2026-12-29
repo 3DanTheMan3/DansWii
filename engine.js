@@ -167,11 +167,12 @@ class Geo {
   add(g, m, color = '#ffffff', emis) {
     m = m || M.id();
     const X = [m[0], m[1], m[2]], Y = [m[4], m[5], m[6]], Z = [m[8], m[9], m[10]], cx = V.cross(Y, Z), cy = V.cross(Z, X), cz = V.cross(X, Y), neg = V.dot(X, cx) < 0;
-    const sg = neg ? -1 : 1, P = g.p, N = g.n, U = g.u, k = P.length / 3;
+    const sg = neg ? -1 : 1, P = g.p, N = g.n, U = g.u, k = P.length / 3; const fnc = typeof color === 'function', cs = fnc ? [] : null; let one = 0;
+    /* a colour that changes across a shape keeps one material: fading from one material number to the next would pass through every material in between and draw thin dark lines */ if (fnc) { const n = {}; for (let i = 0; i < k; i++) { const c = cs[i] = color(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], U[i * 2], U[i * 2 + 1]), q = SURF[c] || 0; n[q] = (n[q] || 0) + 1; } let b = -1; for (const q in n) if (n[q] > b) { b = n[q]; one = +q; } }
     for (let i = 0; i < k; i++) {
       const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], a = N[i * 3] * sg, b = N[i * 3 + 1] * sg, d = N[i * 3 + 2] * sg;
       let nx = cx[0] * a + cy[0] * b + cz[0] * d, ny = cx[1] * a + cy[1] * b + cz[1] * d, nz = cx[2] * a + cy[2] * b + cz[2] * d; const l = Math.hypot(nx, ny, nz) || 1;
-      const c1 = typeof color === 'function' ? color(x, y, z, U[i * 2], U[i * 2 + 1]) : color, cc = col(c1), em = emis === undefined || emis === 0 ? SURF[c1] || 0 : emis;
+      const c1 = fnc ? cs[i] : color, cc = col(c1), em = emis === undefined || emis === 0 ? fnc ? one : SURF[c1] || 0 : emis;
       this.v.push(m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14], nx / l, ny / l, nz / l, cc[0], cc[1], cc[2], em, U[i * 2], U[i * 2 + 1]);
     }
     for (let i = 0; i < g.i.length; i += 3) neg ? this.ix.push(g.i[i] + this.n, g.i[i + 2] + this.n, g.i[i + 1] + this.n) : this.ix.push(g.i[i] + this.n, g.i[i + 1] + this.n, g.i[i + 2] + this.n);

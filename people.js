@@ -170,7 +170,10 @@ const People = {
   },
 
   /* who: {color, look}. Returns world matrices of the hands, head and torso. pose.sit: hip height is a seat, taken as given. pose.gl / gr: 1 loose, 2 tight grip */
+  /* Poses call the main hand hr and draw it on +x, which is a person's left. So right-handers, which is everyone who did not choose left, are drawn from the mirror image of the pose. opt.mir turns it off or on for poses that are tied to the world. hr always comes back as the main hand. */
+  flip(p) { const f = v => v && [-v[0], v[1], v[2]], q = { ...p, hl: f(p.hr), hr: f(p.hl), el: f(p.er), er: f(p.el), fl: f(p.fr), fr: f(p.fl), gl: p.gr, gr: p.gl }; for (const k of ['x', 'yaw', 'twist', 'lean', 'tilt', 'turn']) if (q[k]) q[k] = -q[k]; return q; },
   draw(who, m, p = {}, opt = {}) {
+    const mir = opt.mir ?? who.hand !== 'L'; if (mir) p = this.flip(p);
     const l = this.look(who), C = who.color, only = opt.only, hide = opt.hide, al = opt.alpha, ht = [.93, .965, 1, 1.035, 1.07][l.ht]; if (ht !== 1) m = M.s(m, ht); const pxs = opt.lod !== undefined ? (opt.lod ? 1 : 999) : R.px([m[12], m[13] + .7, m[14]], V.len([m[0], m[1], m[2]]) * 1.5); who.lo = pxs < (who.lo ? 620 : 540) ? 1 : 0; this.lo = who.lo; const h0 = p.hip ?? .46, hipY = (p.sit ? h0 : .715 + (h0 - .46) * (h0 < .46 ? 2.3 : 1)) + (p.bob || 0), sq = p.sq || 0;
     const mt = who.mt ||= {}, mat = (k, t, r) => { const o = mt[k + (hide ?? '') + '|' + (only ?? '')] ||= {}; o.tint = t; o.rough = r; o.hide = hide; o.only = only; if (p.flash) o.emis = p.flash; else delete o.emis; if (al !== undefined) { o.alpha = al; o.write = true; } else delete o.alpha; return o; }, W = '#ffffff', wm = mat('w', W, .7), ns = mat('n', W, .7); ns.noShadow = true;
     let T = M.t(m, p.x || 0, hipY, p.z || 0); T = M.ry(T, p.turn || 0); if (p.leanZ) T = M.rx(T, p.leanZ); if (p.lean) T = M.rz(T, p.lean); T = M.ry(T, p.twist || 0); const TS = sq ? M.s(T, 1 + sq * .5, 1 - sq, 1 + sq * .5) : T;
@@ -183,7 +186,7 @@ const People = {
       const hp = [s * .074, -.035, 0], ft = (R1 ? p.fr : p.fl) || [s * .1, 0, 0], hj = M.pt(T, hp), fw = M.pt(m, [ft[0] + (p.x || 0), ft[1] + .085, ft[2] + (p.z || 0)]), kn = this.ik(hj, fw, .312 * U, .312 * U, M.dir(m, [s * .16 + Math.sin(p.turn || 0) * .8, 0, 1])); R.draw(LB.th, M.seg(hj, kn[0], U), wm); R.draw(LB.ca, M.seg(kn[0], kn[1], U), wm);
       const F = M.rx(M.ry(M.t(m, ft[0] + (p.x || 0), ft[1], ft[2] + (p.z || 0)), (p.turn || 0) * .6 + s * .12), p.toe || 0); if (V.dist(kn[1], fw) > .02 * U) { F[12] = kn[1][0]; F[13] = kn[1][1] - .085 * U; F[14] = kn[1][2]; } R.draw(this.shoeM(l), R1 ? F : M.s(F, -1, 1, 1), wm);
     }
-    this.lo = 0; return out;
+    this.lo = 0; if (mir) [out.hl, out.hr] = [out.hr, out.hl]; return out;
   },
   ik(s, h, a, b, pole) { const v = V.sub(h, s); let d = V.len(v) || 1e-3; const n = V.mul(v, 1 / d), mx = (a + b) * .999; if (d > mx) { d = mx; h = V.mad(s, n, d); } if (d < Math.abs(a - b) + .02) d = Math.abs(a - b) + .02; const x = (a * a - b * b + d * d) / (2 * d), y = Math.sqrt(Math.max(0, a * a - x * x)); let q = V.sub(pole, V.mul(n, V.dot(pole, n))); q = V.norm(q); return [V.mad(V.mad(s, n, x), q, y), h]; },
   /* ready-made poses */

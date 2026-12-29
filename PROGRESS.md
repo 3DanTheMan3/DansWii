@@ -8,7 +8,7 @@
 | 7–9 | Death Match, Platform Brawl (fight as yourself with 27 special moves and four styles to choose from, against 11 computer people who each have their own look, name and moves), Rocket Soccer | done |
 | 10–12 | Co-op Puzzle (50 levels, 6 party games, level maker), Basketball, Golf | done |
 | 13–15 | Sword Fighting, Boxing, Soccer | done |
-| 16–18 | Trap Builder (40 pieces, 8 painted places, eight animal runners of our own plus eight pieces of luggage, map maker), Ragdoll Brawl (8 places, 5 modes), Arena Shooter (6 museums, 8 modes) | done |
+| 16–18 | Trap Builder (40 pieces, 8 plain, easy-to-read places, one piece each a round, finger placing with a close camera, walls you can climb, eight animal runners of our own plus eight pieces of luggage, map maker), Ragdoll Brawl (8 places, 5 modes), Arena Shooter (6 museums, 8 modes) | done |
 | Look | A new home screen in a sunlit parlor with a model for every game, real portraits of every player, cover pictures taken inside the games, redrawn menus and phone controllers, softer shadows, reflections, real water, brick, timber and tile, and richer places in every 3D game | done |
 | Sound | A tune for each game and the menus, new effects, cheers and the odd sound in the distance, with no steady background noise, engine and ball sounds, an announcer, and sounds from the phone's own speaker | done |
 | Friends | Saved friends, codes and QR squares, a built-in scanner, requests that wait until the other person is back, invitations | done |
@@ -18,12 +18,18 @@
 | Home | Four layouts, nine color palettes (one follows the player's own color) and thirteen backgrounds: five versions of the room, seven plain ones, or a photo that stays on the device | done |
 | Sideways lock | On a phone: the lock in the top bar, the pause menu or Settings keeps the picture sideways however the phone tilts. An iPhone gives web apps no such lock, so the page turns itself back. Not used while the phone is a controller or shown on a TV. Checked on a simulated phone, not yet on a real one | done |
 | iPhone app | The picture fills the whole screen, clock area included. iOS opens such apps one status bar too short, and stretches them once the page is as tall as the screen. Icons added on the evening of 28 December 2026 have a solid bar at the top until they are added again, and the app shows how, with the player carried over. Checked on a simulated iPhone screen, not yet on a real one | done |
+| Fixes of 28 December | Bigger top buttons in every game; right-handers hold things in the right hand and left-handers in the left, everywhere; golf's ball always drawn on top of the grass, calmer golf swings, white sand; a real arm movement needed to shoot in Basketball while motion is on; two sticks in Arena Shooter, on the screen and on phones used as controllers, and shooting by itself at a rival in the middle of the sights on phones; no more pins hanging in the air in Bowling; Trap Builder's Ferris wheel drawn where its seats really are; Kart Racing's shortcuts joined to the road with walls at their sides, no folded walls in tight bends, clearer roads | done |
 | Motion | Rebuilt: reads which way is up, right and towards the TV, so a swing means the same however the phone is held; punches and thrusts are read from the hand's speed; wind-ups are ignored | done |
 | One phone and a TV | Three guided steps, a quieter home screen, controls that work without looking, a mark under each thumb, a picture that stays steady in a swing and fills phones with a notch | done |
 | App | Steps for each browser on the first visit, one-tap adding where offered, the player carried over on iPhone, opens with no internet | done |
 | Extra | Tutorials before each game, one phone and a TV, joining over any network, live picture for far friends | done |
 
 ## Checked by automatic tests in a computer browser
+- Top buttons: tapped around every button in all 15 games, both ways up. 58 spots missed before, none now.
+- Kart Racing: 16 races with eight computer drivers, a careless driver on each track, and 96 runs through the shortcuts weaving from side to side. Nobody fell through, got lost or left the road.
+- Bowling: 260 throws. No pin rests above the floor. The hanging pins were reflections of pins in the pit.
+- Trap Builder: whole matches by computer players on all eight places. This caught a crash at the end of a match before it went live.
+- Arena Shooter's right stick: about 18 degrees a second for a small push and 195 at the rim, and both thumbs work at once.
 - Every mode of every game with 1 and 8 players: 140 runs with random buttons, no errors. With bots turned off, 66 runs with 2 and 3 people; one crash in Basketball with two people was found and fixed.
 - Every mode played to its results screen with one person and with three. Found and fixed: grabbing the sack crashed Platform Brawl's distance mode, a landed sack was counted again and again until it crashed, a sword duel that ran out of time crashed, and tied teammates were all given a win.
 - Motion: 23 kinds of movement, four times each, made by a simulated phone and reported the way each browser does it. On iPhone and Android style readings 92 of 92 were read correctly (6 to 8 of 92 before), about 0 ms after the fastest point of the swing (about 40 before). Steering followed within half a degree (6 degrees off and 0.12 s behind before). A real arm has not tried it yet.
