@@ -23,6 +23,10 @@
 | Co-op Puzzle, new world and crew | The paper lanterns and the shop are gone. Eight little robots (Rivet, Dot, Ohm, Crank, Socket, Widget, Gimbal and Tumbler) carry a power cell through ten real places, Green Meadow to Lighthouse Point, and light a beacon at the end of every level. All fifty levels keep their layouts, saved progress and level codes; names, machines, party games, badges, sounds, cover and home shelf are new. The level maker can now choose the place. The view is closer, so the robots are bigger on screen. |
 | Ragdoll Brawl, new places and new holds | Eight new places (Sailboat Pier, Rope Bridge, Canyon Railway, Windmill Deck, Tipping Iceberg, Rooftops, Clock Tower, Cable Car), a beach court for silly soccer and a lawn for the moves. Taking hold of somebody no longer flings anyone: before, standing still and holding a person could throw both of you 59 meters; now nobody moves more than half a meter. A lifted person lies across both hands, a hand that holds passes through the person it holds, contacts stop people instead of firing them apart, and nobody can go faster than a run, a jump, a hit or a throw allows. Holding Grab near somebody turns you to them, takes the last step and bends down if they are on the floor. |
 | Full check of 29 December | Crowds, props and shadows drawn with far fewer triangles (Soccer 2.2 million a picture down to 0.8, Tennis 1.2 to 0.25, Rocket Soccer 1.6 to 0.57, Basketball's yard 0.57 to 0.25). Automatic picture quality rewritten: it no longer bounces up and down, and Low Power Mode on an iPhone no longer makes the picture blurry for nothing. Landscapes reworked: snowy peaks, stepped cliffs, trees with trunks, smooth leaf edges, calmer water, a real theater, a daytime skyline at Rooftop Pool. A browser without 3D can still be a controller. A slip inside a game skips a moment instead of freezing it. Fixed: a crash in Ragdoll Brawl's computer players, a giant shape on the Comb over hairstyle, Arena Shooter starts that faced a wall, Pause beside the attack button in Death Match, a hint covering the pieces in Trap Builder, lap counters under the buttons with eight players, a Full screen button that did nothing on iPhones, vibration that ignored its setting, old wording, and British spellings | done |
+| Finer models (29 December) | Every 3D shape in all 15 games and on the home shelf is built with more detail: rounder curves, rounded edges on boxes, smooth bends in pipes, turned shapes that flow, two to three times as many twigs on trees near the camera, and real trees beside the kart tracks. A slow phone gets the lighter shapes on its own | done |
+| Real surfaces (29 December) | 24 materials with color, bump, roughness and shade maps (wood, cloth, denim, knit, leather, brushed metal, rubber, stone, plaster, concrete, clay, marble, asphalt, sand, snow, soil, grass, corrugated steel, skin, velvet, leaves, hair, bark, fine grain), painted by the graphics chip when a place needs them, so nothing is downloaded. Bricks, boards, tiles and slabs each show another piece of the material | done |
+| Light and color (29 December) | A color look for each place, sunbeams and lamp beams in the air, light patches from windows, shadows from distant trees and buildings, and motion blur with a switch in Settings (off with Less movement) | done |
+| Smarter computer players (29 December) | The Recast and Detour library finds the walking routes in Arena Shooter, Ragdoll Brawl and Platform Brawl. Shooter players flank, spread out, use cover and walk around each other; ragdoll workers cross planks, jump gaps and push from the inside; Soccer players weave through a crowd with the same library. Trap Builder keeps its own planner, which already tests real jumps | done |
 | Motion | Rebuilt: reads which way is up, right and towards the TV, so a swing means the same however the phone is held; punches and thrusts are read from the hand's speed; wind-ups are ignored | done |
 | One phone and a TV | Three guided steps, a quieter home screen, controls that work without looking, a mark under each thumb, a picture that stays steady in a swing and fills phones with a notch | done |
 | App | Steps for each browser on the first visit, one-tap adding where offered, the player carried over on iPhone, opens with no internet | done |
@@ -67,6 +71,8 @@
 - Joining: two browser pages through a stand-in relay and a stand-in meeting service.
 - All 15 tutorials.
 
+- Finer models, surfaces, light and routes: all 140 combinations of game, mode and 1 or 8 players without an error, every place photographed before and after, 71 games played to the end by computer players without a problem. In 48 shooter matches between the new and the old way of finding routes the wins were 25 to 21, so the new players move better but are not much harder to beat. Ragdoll workers fell off the Rooftops by themselves 3 times in 6 rounds (6 before).
+
 ## Not checked, because it needs real things
 - Real phones and their motion sensors, real TVs, Chromecast, AirPlay.
 - Adding the app on a real iPhone or Android phone, and whether the player carries over there.
@@ -74,7 +80,7 @@
 - Scanning with a real camera.
 - How long the public relays really keep a waiting friend request.
 - The live PeerJS service and public relays from a real mobile network.
-- Frame rate and battery on real phones. The work per picture was measured and cut, but no phone has been timed.
+- Frame rate and battery on real phones, above all with the new surfaces and light: the picture steps down by itself when a phone cannot keep up. The work per picture was measured and cut, but no phone has been timed.
 
 ## Not built from the plan
 - Moving the shared screen to another device in the middle of a session.

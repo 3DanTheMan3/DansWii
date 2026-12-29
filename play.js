@@ -31,9 +31,9 @@ class Play {
 /* sky presets, all bright */
 const SKY = {
   day: { sun: [.45, .8, .5], sunC: '#fff3dc', sunI: 2.35, sky: ['#2f86dc', '#d0e9f6', '#a9b8a0'], amb: ['#c4dcf5', '#b0ab98'], ambI: .85, clouds: .9, fog: ['#d3e8f3', 80, .003], env: .7 },
-  gold: { sun: [-.6, .55, .5], sunC: '#ffe6bd', sunI: 2.4, sky: ['#4a94dc', '#fdeccf', '#bfa98c'], amb: ['#cfdff2', '#cfae90'], ambI: .88, clouds: .9, fog: ['#fae8cf', 80, .003], env: .8 },
-  snow: { sun: [.5, .6, .45], sunC: '#fff7ea', sunI: 2, sky: ['#4a9de2', '#e2f2f8', '#cfdde8'], amb: ['#d6eaf8', '#bccad8'], ambI: .92, clouds: .8, fog: ['#e2f0f6', 70, .0035], env: .8 },
-  hall: { sun: [.35, .95, .4], sunC: '#fff4e4', sunI: 1.9, sky: ['#eaf0f5', '#f7f8f8', '#c9b79e'], amb: ['#f2f5fa', '#c9b09a'], ambI: .95, env: .6 },
+  gold: { sun: [-.6, .55, .5], sunC: '#ffe6bd', sunI: 2.4, sky: ['#4a94dc', '#fdeccf', '#bfa98c'], amb: ['#cfdff2', '#cfae90'], ambI: .88, clouds: .9, fog: ['#fae8cf', 80, .003], env: .8, look: 'golden' },
+  snow: { sun: [.5, .6, .45], sunC: '#fff7ea', sunI: 2, sky: ['#4a9de2', '#e2f2f8', '#cfdde8'], amb: ['#d6eaf8', '#bccad8'], ambI: .92, clouds: .8, fog: ['#e2f0f6', 70, .0035], env: .8, look: 'snow' },
+  hall: { sun: [.35, .95, .4], sunC: '#fff4e4', sunI: 1.9, sky: ['#eaf0f5', '#f7f8f8', '#c9b79e'], amb: ['#f2f5fa', '#c9b09a'], ambI: .95, env: .6, look: 'hall' },
 };
 /* props shared by several games */
 const TUTS_LATE = {};
