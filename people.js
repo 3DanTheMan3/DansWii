@@ -4,7 +4,7 @@
 const mixC = (a, b, t) => { a = col(a); b = col(b); t = clamp(t, 0, 1); return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; };
 /* how far a headphone band has to rise to clear each tall hairstyle */
 const HUP = { 9: .06, 16: .03, 17: .035, 19: .045, 23: .04, 24: .04, 25: .04, 31: .025, 34: .02, 32: .02 };
-const S_ = { metal: -1, rubber: -2, paint: -3, wood: -4, cloth: -5, leather: -6, leaf: -7, grass: -8, stone: -9, skin: -10, hair: -11, brushed: -12, plastic: -13, road: -14, sand: -15, glass: -16, snow: -17, denim: -18, knit: -19, polish: -20, marble: -21, velvet: -22, wall: -23, planks: -24, china: -25, brick: -26, tiles: -27 };
+const S_ = { metal: -1, rubber: -2, paint: -3, wood: -4, cloth: -5, leather: -6, leaf: -7, grass: -8, stone: -9, skin: -10, hair: -11, brushed: -12, plastic: -13, road: -14, sand: -15, glass: -16, snow: -17, denim: -18, knit: -19, polish: -20, marble: -21, velvet: -22, wall: -23, planks: -24, china: -25, brick: -26, tiles: -27, steel: -30, concrete: -31, roof: -32, cobble: -33, ashlar: -34, dirt: -35 };
 
 /* ---------- head sculpting ---------- */
 const FACES = [[.1, .11, .128, 0], [.02, .121, .12, 0], [-.1, .113, .122, 0], [.06, .102, .14, 0], [.26, .118, .127, 0]]; // taper towards the chin, half width, half height
