@@ -46,6 +46,9 @@ Press **Layout** on the home screen. **Colors** changes the buttons and the room
 - **Past games:** **Memories** also keeps the last 120 games and the running score with each friend.
 - All of this is stored in the browser. Clearing its site data deletes it, and Safari can clear it after a week of not visiting unless the site is on your Home Screen. **Settings > Back up** makes a code that carries players, friends and scores to another device. Photos are not part of it.
 
+## Secrets
+There are hidden things in every game and on the home screen. Nothing on the site says where. What has been found is listed under **Trophies**.
+
 ## How phones connect
 Two roads are used at once, and the faster one wins:
 1. A direct line from phone to screen, introduced by the free PeerJS service.

@@ -436,3 +436,4 @@ body:not(.touch) #touch .c-stick2,body:not(.touch) #touch .c-fire2{display:none}
 
 .pauseb,.snapb{transition:transform .16s,opacity .35s}.split.idle:not(.touch) .pauseb:not(:focus-visible),.split.idle:not(.touch) .snapb:not(:focus-visible){opacity:0}
 @container (max-width:380px){.k-who{top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translateX(-50%);max-width:44cqw;font-size:12px!important}}
+.sest{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:linear-gradient(160deg,#fff3cd,#ffd977);color:#a86a08}.sest.sm{width:42px;height:42px;border-radius:50%}
