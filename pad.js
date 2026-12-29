@@ -43,8 +43,8 @@ const Motion = {
    Builds one of the layouts inside a box and keeps `s`, the state that is sent to the screen. */
 class Ctl {
   constructor(box, over) { this.box = box; this.over = over; this.b = 0; this.k = BTN.map(() => 0); this.x = 0; this.y = 0; this.st = 0; this.w = [0, 0, 0, 0, 0, 0]; this.pt = [.5, .5, 0]; this.lk = [0, 0]; this.def = null; this.key = ''; this.tch = new Map(); this.on = () => { }; }
-  press(n, d) { const i = BTN.indexOf(n), m = 1 << i; if (d && !(this.b & m)) { this.b |= m; this.k[i] = this.k[i] + 1 & 63; if (!this.over) { navigator.vibrate?.(8); AU.play('hover'); } this.on(); } else if (!d && this.b & m) { this.b &= ~m; this.on(); } }
-  swing(g, kind) { this.w = [this.w[0] + 1 & 255, kind, +g.p.toFixed(3), +g.d.toFixed(3), +(g.v ?? 1).toFixed(3), +(g.c || 0).toFixed(3)]; if (!this.over) { navigator.vibrate?.(18); AU.play('whoosh', 0, .5); } this.on(); }
+  press(n, d) { const i = BTN.indexOf(n), m = 1 << i; if (d && !(this.b & m)) { this.b |= m; this.k[i] = this.k[i] + 1 & 63; if (!this.over) { buzz(8); AU.play('hover'); } this.on(); } else if (!d && this.b & m) { this.b &= ~m; this.on(); } }
+  swing(g, kind) { this.w = [this.w[0] + 1 & 255, kind, +g.p.toFixed(3), +g.d.toFixed(3), +(g.v ?? 1).toFixed(3), +(g.c || 0).toFixed(3)]; if (!this.over) { buzz(18); AU.play('whoosh', 0, .5); } this.on(); }
   clear() { this.b = 0; this.x = this.y = this.st = 0; this.ax = this.ay = 0; this.tch.clear(); }
   /* only rebuilds when the kind of layout changes; labels update in place */
   set(def) {
@@ -131,7 +131,7 @@ class Pad {
   swing() { return this.sw.shift(); }
   flush() { this.hits = {}; this.sw = []; this.dl = [0, 0]; }
   drag() { const d = this.dl; this.dl = [0, 0]; return d; }
-  buzz(p) { this.bz = (this.bz + 1) % 1000; this.bp = p || 1; if (this.kind === 'local' && Store.me?.vib) navigator.vibrate?.(p === 3 ? [40, 30, 80] : p === 2 ? 45 : 16); }
+  buzz(p) { this.bz = (this.bz + 1) % 1000; this.bp = p || 1; if (this.kind === 'local' && Store.me?.vib) buzz(p === 3 ? [40, 30, 80] : p === 2 ? 45 : 16); }
   set(def) { this.def = def; }
 }
 /* Player at the screen itself: touch layer, keyboard and any plugged-in gamepad, merged. */
@@ -209,7 +209,7 @@ const Phone = {
   /* fifteen friendly seconds: rest, point, one comfortable swing. Power is then scaled to that swing. */
   setup(done) {
     this.phase = 'setup'; const steps = [['Hold still', 'Rest the phone in your hand for a moment.'], ['Point at the big screen', 'This becomes the middle.'], ['Make one comfortable swing', 'As hard as you’d like to swing all evening. Hold on tight.']]; let i = 0, t0 = performance.now(), pk = 0; const m = el('i.meter', el('i')), show = () => this.view(this.bar('Quick setup'), el('div.ph-mid', el('h1', steps[i][0]), el('p', steps[i][1]), m, i === 1 ? el('button.btn.pri.wide', { onclick: next }, 'Pointing at it') : null, el('button.btn', { onclick: end }, 'Skip'))), end = () => { clearInterval(iv); done(); }, next = () => { if (i === 1) Motion.center(); i++; t0 = performance.now(); pk = 0; AU.play('point'); if (i > 2) { return end(); } show(); };
-    const iv = setInterval(() => { const w = Motion.w, tip = Math.hypot(w[0], w[2]), t = (performance.now() - t0) / 1000; if (i === 0) { if (V.len(w) > 25) t0 = performance.now(); m.firstChild.style.width = clamp(t / 1.5, 0, 1) * 100 + '%'; if (t > 1.5) next(); } else if (i === 2) { pk = Math.max(pk, tip); m.firstChild.style.width = clamp(pk / 1400, 0, 1) * 100 + '%'; if (pk > 320 && tip < pk * .3) { Store.me.cal = clamp(Math.round(pk), 420, 1800); Store.me.cv = 2; Motion.tune(); Store.save(); navigator.vibrate?.(40); next(); } } }, 30); show();
+    const iv = setInterval(() => { const w = Motion.w, tip = Math.hypot(w[0], w[2]), t = (performance.now() - t0) / 1000; if (i === 0) { if (V.len(w) > 25) t0 = performance.now(); m.firstChild.style.width = clamp(t / 1.5, 0, 1) * 100 + '%'; if (t > 1.5) next(); } else if (i === 2) { pk = Math.max(pk, tip); m.firstChild.style.width = clamp(pk / 1400, 0, 1) * 100 + '%'; if (pk > 320 && tip < pk * .3) { Store.me.cal = clamp(Math.round(pk), 420, 1800); Store.me.cv = 2; Motion.tune(); Store.save(); buzz(40); next(); } } }, 30); show();
   },
   /* live readings, for checking a phone */
   check() {
@@ -219,7 +219,7 @@ const Phone = {
   },
   play() {
     this.phase = 'play'; AU.song = null; AU.scene('phone'); navigator.wakeLock?.request('screen').then(w => this.wl = w).catch(() => { }); const box = el('div'); this.ctl = new Ctl(box, false); this.link.set({ rd: 1, ...this.ctl.msg() }); this.sent = ''; const dot = el('span.sig', { title: 'Connection' });
-    $('#phone').replaceChildren(el('div.ph.ph-play', { style: `--c:${Store.me.color}` }, el('header.ph-bar', el('button.ibtn', { onclick: () => this.leave(), 'aria-label': 'Leave the room' }, icon('back')), el('b', Store.me.name), dot, el('button.ibtn.frb', { 'data-dot': '', onclick: () => { AU.play('click'); UI.sheetFriends(); }, 'aria-label': 'Friends' }, icon('friends')), el('button.ibtn.cam', { onclick: () => { this.ctl.press('snap', 1); this.ctl.press('snap', 0); this.ctl.on(); AU.play('shutter'); navigator.vibrate?.(20); }, 'aria-label': 'Take a photo of the game' }, icon('camera')), el('button.ibtn', { onclick: () => { this.ctl.press('menu', 1); this.ctl.press('menu', 0); this.ctl.on(); }, 'aria-label': 'Pause' }, icon('pause'))), box)); this.ctl.key = ''; this.apply();
+    $('#phone').replaceChildren(el('div.ph.ph-play', { style: `--c:${Store.me.color}` }, el('header.ph-bar', el('button.ibtn', { onclick: () => this.leave(), 'aria-label': 'Leave the room' }, icon('back')), el('b', Store.me.name), dot, el('button.ibtn.frb', { 'data-dot': '', onclick: () => { AU.play('click'); UI.sheetFriends(); }, 'aria-label': 'Friends' }, icon('friends')), el('button.ibtn.cam', { onclick: () => { this.ctl.press('snap', 1); this.ctl.press('snap', 0); this.ctl.on(); AU.play('shutter'); buzz(20); }, 'aria-label': 'Take a photo of the game' }, icon('camera')), el('button.ibtn', { onclick: () => { this.ctl.press('menu', 1); this.ctl.press('menu', 0); this.ctl.on(); }, 'aria-label': 'Pause' }, icon('pause'))), box)); this.ctl.key = ''; this.apply();
     const flush = f => { const m = this.ctl.msg(), j = JSON.stringify(m); if (j !== this.sent || f) { this.sent = j; this.link?.set(m, f); } }; this.ctl.on = () => flush(true); let lr = 0; Motion.onread = () => { const n = performance.now(); if (this.phase !== 'play' || n - lr < 12) return; lr = n; this.ctl.poll(); flush(); }; clearInterval(this.iv); this.iv = setInterval(() => { this.ctl.poll(); flush(); dot.className = 'sig ' + (this.link?.status || ''); }, 24);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && this.phase === 'play') navigator.wakeLock?.request('screen').catch(() => { }); });
   },
@@ -227,7 +227,7 @@ const Phone = {
   beep(q) { const T = { racket: ['tap', 'racket', 'racketgood'], bowl: ['tap', 'pin', 'crack'], club: ['tap', 'iron', 'drive'], blade: ['tap', 'foam', 'foamb'], box: ['tap', 'glove', 'gloveb'], hoop: ['tap', 'rim', 'swish'], wheel: ['coin', 'boost', 'crash'], pad: ['click', 'hitlight', 'hit'] }[this.ctl?.def?.k]; const n = T ? T[clamp((q | 0) - 1, 0, 2)] : q === 3 ? 'point' : 'click'; AU.play(n === 'tap' ? 'click' : n, 0, T ? .8 : .6); },
   apply() {
     if (this.phase !== 'play' || !this.host) return; const me = this.host.to?.[this.sid]; if (!me) return this.ctl.set({ k: 'wait', big: 'You’re next in line', sub: 'The room is full. You’ll join in when a place opens.' }); if (me.d && typeof me.d === 'object') { this.ctl.set(me.d); $('#phone .ph')?.classList.toggle('idle', ['menu', 'wait', 'lobby'].includes(me.d.k)); }
-    if (this.bz !== null && me.z !== this.bz) { if (Store.me.vib) navigator.vibrate?.(me.q === 3 ? [40, 30, 90] : me.q === 2 ? 50 : 20); this.beep(me.q); const b = $('#phone .ph'); b?.classList.remove('flash'); void b?.offsetWidth; b?.classList.add('flash'); } this.bz = me.z;
+    if (this.bz !== null && me.z !== this.bz) { if (Store.me.vib) buzz(me.q === 3 ? [40, 30, 90] : me.q === 2 ? 50 : 20); this.beep(me.q); const b = $('#phone .ph'); b?.classList.remove('flash'); void b?.offsetWidth; b?.classList.add('flash'); } this.bz = me.z;
     if (typeof me.a === 'string' && me.a !== this.aw) { this.aw = me.a; const [, k, g, v] = me.a.split('|'), G = GAMES[g]; if (k === 'k') { Store.me.kit = cleanKit(g); Store.save(); } if (G && k === 'g') { const q = Store.me.stats[g] ||= { plays: 0, wins: 0 }; q.plays++; if (v === '1') q.wins++; Store.save(); } else if (G && k === 'b') { const d = G.badges.find(x => x[0] === v); if (d && !Store.me.badges[g + '.' + v]) { Store.me.badges[g + '.' + v] = Date.now(); Store.save(); AU.play('badge'); UI.toast('New medal: ' + d[1], null, null, 'cup'); } } }
   },
 };

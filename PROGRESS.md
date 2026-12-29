@@ -20,12 +20,19 @@
 | iPhone app | The picture fills the whole screen, clock area included. iOS opens such apps one status bar too short, and stretches them once the page is as tall as the screen. Icons added on the evening of 28 December 2026 have a solid bar at the top until they are added again, and the app shows how, with the player carried over. Checked on a simulated iPhone screen, not yet on a real one | done |
 | Fixes of 28 December | Bigger top buttons in every game; right-handers hold things in the right hand and left-handers in the left, everywhere; golf's ball always drawn on top of the grass, calmer golf swings, white sand; a real arm movement needed to shoot in Basketball while motion is on; two sticks in Arena Shooter, on the screen and on phones used as controllers, and shooting by itself at a rival in the middle of the sights on phones; no more pins hanging in the air in Bowling; Trap Builder's Ferris wheel drawn where its seats really are; Kart Racing's shortcuts joined to the road with walls at their sides, no folded walls in tight bends, clearer roads | done |
 | New courses and places | Golf: nine new holes in three settings (parkland, seaside links, red-rock desert). Arena Shooter: six new places. Trap Builder: eight. Platform Brawl: eight new arenas (Waterfall Ruins, Cargo Ship, Canyon Bridge, Ski Lift, Castle Wall, Runaway Train, Skyscraper Site, Tide Pier). Sword Fighting: six. Death Match: six new and one kept. Tennis: five new settings and the hall. Basketball: four new open-air courts, the gym with a proper roof, and the yard. Rocket Soccer: six domes with stands. Soccer: seven kinds of ground, which can be picked. Boxing: five open-air rings and the depot. Ragdoll Brawl: six places with new surroundings. Kart Racing keeps its tracks, with the faults fixed. Bowling and Co-op Puzzle keep the places they had | done |
+| Full check of 29 December | Crowds, props and shadows drawn with far fewer triangles (Soccer 2.2 million a picture down to 0.8, Tennis 1.2 to 0.25, Rocket Soccer 1.6 to 0.57, Basketball's yard 0.57 to 0.25). Automatic picture quality rewritten: it no longer bounces up and down, and Low Power Mode on an iPhone no longer makes the picture blurry for nothing. Landscapes reworked: snowy peaks, stepped cliffs, trees with trunks, smooth leaf edges, calmer water, a real theater, a daytime skyline at Rooftop Pool. A browser without 3D can still be a controller. A slip inside a game skips a moment instead of freezing it. Fixed: a crash in Ragdoll Brawl's computer players, a giant shape on the Comb over hairstyle, Arena Shooter starts that faced a wall, Pause beside the attack button in Death Match, a hint covering the pieces in Trap Builder, lap counters under the buttons with eight players, a Full screen button that did nothing on iPhones, vibration that ignored its setting, old wording, and British spellings | done |
 | Motion | Rebuilt: reads which way is up, right and towards the TV, so a swing means the same however the phone is held; punches and thrusts are read from the hand's speed; wind-ups are ignored | done |
 | One phone and a TV | Three guided steps, a quieter home screen, controls that work without looking, a mark under each thumb, a picture that stays steady in a swing and fills phones with a notch | done |
 | App | Steps for each browser on the first visit, one-tap adding where offered, the player carried over on iPhone, opens with no internet | done |
 | Extra | Tutorials before each game, one phone and a TV, joining over any network, live picture for far friends | done |
 
 ## Checked by automatic tests in a computer browser
+- Long unattended play: 133 games with random modes, places, options and one to four people, about 14 hours of game time (nearly half of it in Trap Builder), no errors. Before that, a two-minute free-for-all in Ragdoll Brawl could crash.
+- Every button on every menu, game page and pause menu pressed on an upright phone, a small phone, a sideways phone and a TV, and checked for being covered, off the page, too small or dead.
+- Every game with eight people on one screen, looked at in pictures.
+- The automatic picture quality against eight pretend phones, slow to fast, including one held to 30 pictures a second.
+- All 36 hairstyles and every hat, top and beard, in the full and the light version.
+- The live site opened in Chrome on a real Mac with an M4 chip: it starts with no errors. Tennis took 8 to 12 thousandths of a second a picture at iPhone size there, before the crowds were made lighter.
 - Every place in every game (more than 80) built, played for two seconds and drawn on a phone-sized screen with no errors, and looked at in pictures. This showed trees standing between the camera and the fight on upright phones, which are gone now.
 - Top buttons: tapped around every button in all 15 games, both ways up. 58 spots missed before, none now.
 - Kart Racing: 16 races with eight computer drivers, a careless driver on each track, and 96 runs through the shortcuts weaving from side to side. Nobody fell through, got lost or left the road.
@@ -63,7 +70,7 @@
 - Scanning with a real camera.
 - How long the public relays really keep a waiting friend request.
 - The live PeerJS service and public relays from a real mobile network.
-- Frame rate and battery on real phones.
+- Frame rate and battery on real phones. The work per picture was measured and cut, but no phone has been timed.
 
 ## Not built from the plan
 - Moving the shared screen to another device in the middle of a session.

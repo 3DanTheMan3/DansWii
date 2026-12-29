@@ -421,7 +421,18 @@ body:not(.touch) #touch .c-stick2,body:not(.touch) #touch .c-fire2{display:none}
 .touch.ingame .bx-bars .bx-b span b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .touch.ingame .f-combo{margin-top:10px}
 
-.nogl{background:#efe8da}.nogl #gl,.nogl .edit .spin,.nogl .ehint{display:none}.nogl .choices.one{grid-template-columns:1fr}.nogl .l2{font-size:15px!important;margin-top:8px}
+.nogl{background:#efe8da}.nogl #gl,.nogl .edit .spin,.nogl .ehint{display:none}.nogl .choices.just1{grid-template-columns:1fr}.nogl .l2{font-size:15px!important;margin-top:8px}
 /* messages on a phone in use as a controller stay below its top bar, so the way out is never covered */
 .is-phone #toasts{top:calc(max(8px,var(--st)) + 62px)}
 .nogl .stray{display:grid;gap:12px;height:auto}.nogl .stray .choice{width:100%;margin:0}
+.nogl .lead{display:block!important}.nogl .l2{margin-top:6px}
+.cyc button{flex:none}.cyc b{min-width:min(118px,24vw);flex:1 1 auto}.opt>span{min-width:0}.seg button{min-width:38px}
+
+/* eight names do not fit along the bottom of a narrow phone; the layout has its own button in Settings */
+@media(max-width:430px) and (max-aspect-ratio:1/1){.home .dock .dk-lay{display:none}.home .dock .dk{padding-left:0;padding-right:0;flex:1 1 0;min-width:0}.home .dock .dk span{font-size:10.5px;letter-spacing:-.02em}}
+.srow:has(>.sw){flex-wrap:nowrap}.srow:has(>.sw)>div{min-width:0}
+/* six to eight fighters: names on top, lives beside them, the number underneath */
+.br-pl:has(.br-p:nth-child(6)) .br-p b{font-size:clamp(18px,1.75vw,28px);margin-top:2px}.br-pl:has(.br-p:nth-child(6)) .br-p small{font-size:clamp(10.5px,.95vw,13px);line-height:1.2;max-width:none;padding-right:26px}.br-pl:has(.br-p:nth-child(6)) .br-p i{position:absolute;right:9px;top:7px;font-size:10px;letter-spacing:0}.br-pl:has(.br-p:nth-child(6)) .br-p>div{flex:1 1 0;min-width:0}
+
+.pauseb,.snapb{transition:transform .16s,opacity .35s}.split.idle:not(.touch) .pauseb:not(:focus-visible),.split.idle:not(.touch) .snapb:not(:focus-visible){opacity:0}
+@container (max-width:380px){.k-who{top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translateX(-50%);max-width:44cqw;font-size:12px!important}}

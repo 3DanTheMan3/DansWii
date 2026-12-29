@@ -69,7 +69,7 @@ Object.assign(Friends, {
   },
   joinIn(id) { const f = Store.me.friends[id]; if (!f?.inv) return; UI.shut(); UI.mode === 'phone' ? Phone.join(f.inv.c) : Phone.open(f.inv.c); },
   /* a new request rings straight away in a menu, and waits politely during a game */
-  bell(id) { const f = Store.me.friends[id]; if (!f) return; if (UI.playing && UI.mode === 'screen') { (this.later ||= new Set()).add(id); return; } AU.play('mail'); navigator.vibrate?.([30, 40, 30]); UI.friendCard(id); },
+  bell(id) { const f = Store.me.friends[id]; if (!f) return; if (UI.playing && UI.mode === 'screen') { (this.later ||= new Set()).add(id); return; } AU.play('mail'); buzz([30, 40, 30]); UI.friendCard(id); },
   ring() { const L = [...this.later || []]; this.later = null; for (const id of L) if (fst(Store.me.friends[id] || { s: 0 }) === 3) { this.bell(id); break; } },
   changed() { UI.badgeDot(); if ($('#sheet.friends')) UI.sheetFriends(); },
   /* requests that could not be sent, or have not been answered for a while, go out again */

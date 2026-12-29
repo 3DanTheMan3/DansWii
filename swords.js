@@ -11,12 +11,12 @@ function sliceGeo(G, N, cap) {
 }
 /* name, landscape, how it is laid out */
 const SWT = {
-  falls: ['Jungle falls', 'jungle', { r: 15, y: -1, pond: 6, water: -1.5, falls: { a: -.42, w: 1.15, r: 21, h: 13, n: [[.5, 5.4], [.33, 2.2], [.655, 1.7]] } }],
-  lake: ['Mountain lake', 'alpine', { r: 9, y: -.8, water: -1.5 }],
-  canyon: ['Red canyon', 'canyon', { r: 15, y: -.8, pond: 7, water: -1.5, cliffs: .62, wc: '#3f8f8c' }],
-  bay: ['Old harbor', 'town', { r: 21, y: -.5, pond: .6, water: -1.5, rows: 3, wc: '#2f7f98' }],
-  snow: ['Frozen falls', 'snow', { r: 14, y: -1, pond: 6, water: -1.5, wc: '#4f93a8', falls: { a: -.4, w: 1, r: 20, h: 11, n: [[.44, 3.6], [.62, 1.8]] } }],
-  roof: ['City rooftops', 'city', { r: 15, y: -26, rows: 3, tall: 1.05 }],
+  falls: ['Jungle Falls', 'jungle', { r: 15, y: -1, pond: 6, water: -1.5, falls: { a: -.42, w: 1.15, r: 21, h: 13, n: [[.5, 5.4], [.33, 2.2], [.655, 1.7]] } }],
+  lake: ['Mountain Lake', 'alpine', { r: 9, y: -.8, water: -1.5 }],
+  canyon: ['Red Canyon', 'canyon', { r: 15, y: -.8, pond: 7, water: -1.5, cliffs: .62, wc: '#3f8f8c' }],
+  bay: ['Old Harbor', 'town', { r: 21, y: -.5, pond: .6, water: -1.5, rows: 3, wc: '#2f7f98' }],
+  snow: ['Frozen Falls', 'snow', { r: 14, y: -1, pond: 6, water: -1.5, wc: '#4f93a8', falls: { a: -.4, w: 1, r: 20, h: 11, n: [[.44, 3.6], [.62, 1.8]] } }],
+  roof: ['City Rooftops', 'city', { r: 15, y: -26, rows: 3, tall: 1.05 }],
 };
 const EKIND = [['Shield bearer', 1, 'flat', 1.1], ['Twin blades', 1, 'none', .72], ['Long pole', 1, 'tall', 1.2], ['Dancer', 1, 'swap', .85], ['Juggler', 1, 'none', .95], ['Bell ringer', 2, 'flat', 1.15], ['Heavy guard', 3, 'tall', 1.4], ['Mirror fighter', 2, 'copy', 1]];
 const GSTAGE = [['Beach steps', [[0], [2, 0]]], ['Fishing market', [[0, 4], [1], [2, 0]]], ['Rope bridge', [[2], [1, 3], [5]]], ['Bamboo garden', [[3, 3], [0, 1, 4], [5]]], ['The Lantern Captain', [[0, 2], ['cap']]], ['Drum tower', [[5, 0], [1, 1], [6]]], ['Silk hall', [[3, 1], [7], [2, 4, 3]]], ['Waterfall path', [[6], [1, 3, 1], [7, 5]]], ['Night rooftops', [[1, 1, 3], [6, 2], [7, 7]]], ['The Silk Magician', [[7, 3], [6, 1], ['mag']]]];

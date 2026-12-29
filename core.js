@@ -50,6 +50,8 @@ const cleanLook = l => {
 /* how the hairstyles are grouped in the player editor */
 const HAIRG = [['Short', [0, 5, 14, 15, 20, 22, 6, 16, 17, 18, 19, 23, 2, 35, 10, 33]], ['Curls, twists and braids', [24, 4, 9, 25, 26, 27, 11]], ['Medium and long', [21, 29, 28, 31, 32, 30, 34, 1, 3, 8, 12, 7]], ['No hair', [13]]];
 const randomLook = () => { const o = { v: 2 }; for (const k in LOOK) o[k] = Math.random() * LOOK[k].length | 0; if (Math.random() < .42) o.hair = pick([1, 3, 4, 7, 8, 9, 11, 12, 26]); if (Math.random() < .6) o.hat = 0; if (Math.random() < .65) o.specs = 0; if (Math.random() < .6 || [1, 3, 7, 8, 11].includes(o.hair)) o.beard = 0; if (Math.random() < .6) o.mark = 0; if (Math.random() < .85) o.hc = Math.random() * 5 | 0; return o; };
+/* a short shake, for phones that can and people who want it */
+const buzz = p => { if (Store.me?.vib !== false) navigator.vibrate?.(p); };
 const Store = {
   d: null, mem: {},
   load() { try { this.d = JSON.parse(localStorage.getItem('parlor.v1')); } catch (e) { } if (!this.d || this.d.v !== 1) this.d = { v: 1, cur: null, acc: {}, dev: {} }; this.d.dev = { music: .6, sfx: .9, quality: 'auto', view: 'auto', theme: 'auto', motionReduce: false, recent: [], hideHost: false, ...this.d.dev }; },
