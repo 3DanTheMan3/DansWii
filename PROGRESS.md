@@ -26,7 +26,7 @@
 | Extra | Tutorials before each game, one phone and a TV, joining over any network, live picture for far friends | done |
 
 ## Checked by automatic tests in a computer browser
-- Every place in every game (94 of them) built, played and drawn on a phone-sized screen with no errors, and looked at in pictures. This showed trees standing between the camera and the fight on upright phones, which are gone now.
+- Every place in every game (more than 80) built, played for two seconds and drawn on a phone-sized screen with no errors, and looked at in pictures. This showed trees standing between the camera and the fight on upright phones, which are gone now.
 - Top buttons: tapped around every button in all 15 games, both ways up. 58 spots missed before, none now.
 - Kart Racing: 16 races with eight computer drivers, a careless driver on each track, and 96 runs through the shortcuts weaving from side to side. Nobody fell through, got lost or left the road.
 - Golf: four computer golfers played all nine holes and finished each around par (3.3 strokes on par 4s, 4.5 on par 5s).
