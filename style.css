@@ -491,3 +491,11 @@ body:not(.touch) #touch .c-stick2,body:not(.touch) #touch .c-fire2{display:none}
 @media(max-aspect-ratio:1/1){.places{padding-left:calc(12px + var(--sl));padding-right:calc(12px + var(--sr));padding-bottom:0}}
 @media(max-height:480px){.plgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
 @media(max-height:480px){.quick .btn{min-height:44px;padding:4px 15px}}
+
+/* an item is ready: the button turns gold and shows what it is */
+.c-item.has{background:linear-gradient(#fff4cf,#ffd257);box-shadow:inset 0 0 0 3px #fff,0 4px 12px #0003}
+.c-item.has svg{overflow:visible;filter:drop-shadow(0 1px 1.5px #3a2a10aa)}
+.solo .c-item.has i,.solo .c-item.has svg{height:66px;width:66px;margin:0 auto}
+.over .c-item.has{background:linear-gradient(#fff4cf,#ffd257);box-shadow:inset 0 0 0 3px #fff,0 3px 10px #0003}
+/* the stars you picked up stand beside the item, not on top of your place */
+body.touch .vw:not(.split) .k-sp{left:calc(3cqw + clamp(58px,17cqmin,120px) + 26px);top:calc(max(3cqh,10px) + 14px)}

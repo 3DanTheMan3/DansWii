@@ -71,7 +71,8 @@ const Parlor = {
     if (this.sn > 0 && UI.scr === 'home') { this.sn -= dt; for (let i = 0; i < 3; i++) FX.add([rnd(-.62, .62), rnd(.85, 1.05), rnd(-.3, .4)], [rnd(-.06, .06), rnd(-.2, -.1), rnd(-.05, .05)], { life: 5, s: rnd(.006, .013), c: '#ffffff', k: 2, floor: .14, d: .2 }); }
   },
   /* shaking a model from side to side */
-  shake: { n: 0 }, drag(e) { const q = this.shake; if (!q.on) return; const d = e.clientX - q.x; if (Math.abs(d) < 22 || Math.sign(d) === q.d) { if (Math.sign(d) === q.d) q.x = e.clientX; return; } q.d = Math.sign(d); q.x = e.clientX; q.n++; this.tw = q.d * .12; AU.play('whoosh', 0, .3); if (q.n >= 7) { q.on = 0; this.sn = 9; AU.play('coin'); Eggs.find('h.snow', null, [0, .9, 0]); Quip.say('Somebody’s tiny weekend just got canceled.'); this.no = R.time; } },
+  shake: { n: 0 }, drag(e) { const q = this.shake; if (!q.on) return; const d = e.clientX - q.x; if (Math.abs(d) < 22 || Math.sign(d) === q.d) { if (Math.sign(d) === q.d) q.x = e.clientX; return; } q.d = Math.sign(d); q.x = e.clientX; q.n++; this.tw = q.d * .12; AU.play('whoosh', 0, .3); if (q.n >= 7) { q.on = 0; this.snow(); this.no = R.time; } },
+  snow() { this.sn = 9; AU.play('coin'); Eggs.find('h.snow', null, [0, .9, 0]); Quip.say('Somebody’s tiny weekend just got canceled.'); },
 };
 {
   const r0 = Menu.room.bind(Menu); Menu.room = function (k) { r0(k); const dt = clamp(R.time - (Parlor.lt ?? R.time), 0, .05); Parlor.lt = R.time; Parlor.draw(dt); if (UI.scr === 'home' || Wires.off || Wires.f) Wires.draw(dt); };
