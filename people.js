@@ -29,7 +29,22 @@ const People = {
   shade: (h, k) => k < 0 ? mixHex(h, '#14161c', -k) : mixHex(h, '#ffffff', k),
   /* skin that is a little redder in its folds than in the open */
   flesh(S, o) { const a = .42 + .58 * o; return [S[0] * Math.pow(a, .75), S[1] * Math.pow(a, 1.1), S[2] * Math.pow(a, 1.25), S_.skin]; },
-  look(who) { if (who._l !== who.look) { who._l = who.look; who.lk = cleanLook(who.look); who.l2 = null; } return who.lk; },
+  /* No part of a body gets from one place to another in no time. When a game suddenly asks for a different pose, the difference is taken up and let go over about a tenth of a second. Movement that is already under way passes through untouched, however fast. Drawn again in the same picture (split screen), it gives the same answer */
+  reach(p, st, now, dt, cut) {
+    if (st.jt !== now) { st.j0 = cut || st.js !== !!p.sit ? null : st.j1; st.jt = now; st.jd = dt; } const a = st.j0, d = Math.min(st.jd, .05), q = { ...p }, b = st.j1 = {}; st.js = !!p.sit;
+    for (const [k, v, z, lin] of this.SPD) {
+      const t = p[k] ?? z, o = a && a[k]; if (t === undefined) continue; const mx = v * d;
+      if (Array.isArray(t)) {
+        const n = b[k] = { r: t, s: null, o: null }; if (!o || !(d > 0)) { if (o) { n.s = o.s; n.o = o.o; } } else { const s = [t[0] - o.r[0], t[1] - o.r[1], t[2] - o.r[2]], l = Math.hypot(...s), e = o.s; let f = o.o; if (l > mx && (!e || Math.hypot(s[0] - e[0], s[1] - e[1], s[2] - e[2]) > l * .6)) { f = [(f ? f[0] : 0) - s[0], (f ? f[1] : 0) - s[1], (f ? f[2] : 0) - s[2]]; if (e && Math.hypot(...e) < mx) { f[0] += e[0]; f[1] += e[1]; f[2] += e[2]; } } n.s = s; if (f) { const g = Math.exp(-17 * d); f = [f[0] * g, f[1] * g, f[2] * g]; n.o = Math.hypot(...f) < .004 ? null : f; } }
+        if (n.o) { const r = t.slice(); r[0] += n.o[0]; r[1] += n.o[1]; r[2] += n.o[2]; q[k] = r; }
+      } else {
+        const n = b[k] = { r: t, s: 0, o: 0 }; if (o) { n.s = o.s; n.o = o.o; if (d > 0) { const s = lin ? t - o.r : angDiff(o.r, t); if (Math.abs(s) > mx && Math.abs(s - o.s) > Math.abs(s) * .6) n.o -= s; if (!lin) n.o = angDiff(0, n.o); n.s = s; n.o *= Math.exp(-15 * d); if (Math.abs(n.o) < .004) n.o = 0; } } if (n.o) q[k] = t + n.o;
+      }
+    }
+    return q;
+  },
+  SPD: [['hl', 8], ['hr', 8], ['fl', 8], ['fr', 8], ['twist', 9, 0], ['lean', 7, 0], ['leanZ', 7, 0], ['turn', 11, 0], ['nod', 8, 0], ['yaw', 9, 0], ['hipT', 8, 0], ['tilt', 8, 0], ['hipR', 6, 0], ['hip', 2.5, .46, 1], ['x', 4, 0, 1], ['z', 4, 0, 1], ['bob', 5, 0, 1], ['hipS', 3, 0, 1]],
+  look(who) { if (!who.lk || who._l !== who.look) { who._l = who.look; who.lk = cleanLook(who.look); who.l2 = null; } return who.lk; },
   /* a statue is the same person in pale stone, so that one color can go over all of it */
   stone(who, l) { return who.l2 ||= { ...l, skin: 0, hc: 8, bc: 5, sc: 0, mark: 0, kit: 0 }; },
 
@@ -181,9 +196,9 @@ const People = {
   mood(p) { const m = p.mouth; return [m === 'open' ? 1 : p.jaw || 0, m === 'flat' ? -.35 : 1, p.brow || 0]; },
   draw(who, m, p = {}, opt = {}) {
     const mir = opt.mir ?? who.hand !== 'L'; if (mir) p = this.flip(p); const G = Rig;
-    let l = this.look(who), C = who.color; const fn = l.gf ? FIN[l.gf] : null, only = opt.only, hide = opt.hide, al = opt.alpha ?? fn?.al, l0 = l; if (fn?.all) { l = this.stone(who, l); C = l0.gf === 7 ? '#ffffff' : this.shade(C, .5); } const ht = [.93, .965, 1, 1.035, 1.07][l.ht]; if (ht !== 1) m = M.s(m, ht); const U = V.len([m[0], m[1], m[2]]), pxs = opt.lod !== undefined ? (opt.lod ? 1 : 999) : R.px([m[12], m[13] + .7, m[14]], U * 1.5); who.lo = pxs < (who.lo ? 330 : 280) ? 1 : 0; this.lo = who.lo; const h0 = p.hip ?? .46, hipY = (p.sit ? h0 : .715 + (h0 - .46) * (h0 < .46 ? 2.3 : 1)) + (p.bob || 0), sq = p.sq || 0;
+    let l = this.look(who), C = who.color; const fn = l.gf ? FIN[l.gf] : null, only = opt.only, hide = opt.hide, al = opt.alpha ?? fn?.al, l0 = l; if (fn?.all) { l = this.stone(who, l); C = l0.gf === 7 ? '#ffffff' : this.shade(C, .5); } const ht = [.93, .965, 1, 1.035, 1.07][l.ht]; if (ht !== 1) m = M.s(m, ht); const U = V.len([m[0], m[1], m[2]]), pxs = opt.lod !== undefined ? (opt.lod ? 1 : 999) : R.px([m[12], m[13] + .7, m[14]], U * 1.5); who.lo = pxs < (who.lo ? 330 : 280) ? 1 : 0; this.lo = who.lo; 
     /* things ease from one state to the next. The first picture of someone starts where it should be */
-    const now = R.time, age = who.ft === undefined || !who.an || who.an.o !== who ? 9 : now - who.ft, cut = age > .5 || age < 0, dt = clamp(age, 0, .1), ph = who.ph ??= rnd(9), ease = (a, b, k) => cut || a === undefined ? b : a + (b - a) * (1 - Math.exp(-k * dt)); who.ft = now; if (!who.an || who.an.o !== who) { who.an = { o: who }; } const st = who.an; if (!opt.calm) p = Live.work(who, p, m, st, age > .5 ? 0 : dt, cut, U);
+    const now = R.time, age = who.ft === undefined || !who.an || who.an.o !== who ? 9 : now - who.ft, cut = age > .5 || age < 0, dt = clamp(age, 0, .1), ph = who.ph ??= rnd(9), ease = (a, b, k) => cut || a === undefined ? b : a + (b - a) * (1 - Math.exp(-k * dt)); who.ft = now; if (!who.an || who.an.o !== who) { who.an = { o: who }; } const st = who.an; if (!opt.calm) p = Live.work(who, p, m, st, age > .5 ? 0 : dt, cut, U); if (!opt.calm && !p.raw) p = this.reach(p, st, now, dt, cut); /* only now, so that landings and hand-overs reach the hips too */ const h0 = p.hip ?? .46, hipY = (p.sit ? h0 : .715 + (h0 - .46) * (h0 < .46 ? 2.3 : 1)) + (p.bob || 0), sq = p.sq || 0;
     const mt = who.mt ||= {}, W = '#ffffff', mat = (k, t, r) => { const o = mt[k + (hide ?? '') + '|' + (only ?? '')] ||= {}; o.tint = t; o.rough = r; o.hide = hide; o.only = only; if (p.flash) o.emis = p.flash; else delete o.emis; if (fn?.all) { o.tint = t === W ? fn.tint : mixHex(t, fn.tint, .8); Object.assign(o, fn.m, p.flash ? { emis: p.flash } : null); } if (al !== undefined) { o.alpha = al; o.write = true; } else delete o.alpha; return o; }, wm = mat('w', W, .7), ns = mat('n', W, .7); ns.noShadow = true; if (fn?.all) { ns.tint = mixHex('#ffffff', fn.tint, .55); delete ns.surf; }
     const [slot, at] = R.bone(), F0 = R.bones.f, put = (b, w) => { const o = at + b * 12; for (let i = 0; i < 3; i++) { F0[o + i * 4] = w[i]; F0[o + i * 4 + 1] = w[i + 4]; F0[o + i * 4 + 2] = w[i + 8]; F0[o + i * 4 + 3] = w[i + 12]; } }, body = (t, r) => { const o = { tint: fn?.all ? fn.tint : t, rough: r, hide, only, sk: slot, ...(fn?.m && (fn.all || t === W) ? fn.m : null) }; if (p.flash) o.emis = p.flash; if (al !== undefined) { o.alpha = al; o.write = true; } return o; };
     /* trunk: the chest leans and turns as asked. The hips follow part of the way, so the back bends in between */
