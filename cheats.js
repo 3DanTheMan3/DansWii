@@ -3,7 +3,7 @@
    everything that is earned is open, the computer cannot hurt anyone who plays on this screen, and nothing that happens is written down. */
 const Cheat = {
   /* two switches: win (nothing hurts you) and all (everything is open). Real progress is never touched, so switching off puts everybody back where they were */
-  get win() { return !!Store.dev?.cheat?.w; }, get all() { return !!Store.dev?.cheat?.a; }, get on() { return this.win || this.all; }, get known() { return Eggs.has('h.wires'); },
+  /* never when friends play from their own screens */ get fair() { return typeof Net !== 'undefined' && Net.on; }, get win() { return !!Store.dev?.cheat?.w && !this.fair; }, get all() { return !!Store.dev?.cheat?.a && !this.fair; }, get on() { return this.win || this.all; }, get known() { return Eggs.has('h.wires'); },
   /* somebody real against the computer: that is when the cheating helps. Two people against each other still play fair */
   safe(b, a) { b = b?.w || b?.p || b?.who || b; a = a?.w || a?.p || a?.who || a; return this.win && b && !b.cpu && (!a || a === b || a.cpu || a.foe); },
   ping(p, only) { if (R.time < (this.pt || 0) && R.time > (this.pt || 0) - 1) return; this.pt = R.time + .35; AU.play('clash', 0, .35); FX.burst(p, 10, 2.6, { life: .4, s: .05, cs: ['#ffd45e', '#fff3cf'], k: 1, add: 1, only }); },

@@ -56,8 +56,8 @@ const Gear = {
   news(id, was, now, twas, tnow) { const L = []; for (const [i, [n, k]] of this.slots(id).entries()) this.items(id, k).forEach((it, v) => { if (v && it[1] > was && it[1] <= now) L.push({ id, slot: i, v, n: it[0], kind: n }); }); for (const [k, n] of [['gh', 'Headgear'], ['gb', 'Back'], ['gf', 'Finish'], ['gt', 'Trail']]) GITEMS[k]().forEach((it, v) => { if (v && it[1] > twas && it[1] <= tnow) L.push({ me: k, v, n: it[0], kind: n }); }); return L; },
   next(id, n) { let b = null; for (const [i, [, k]] of this.slots(id).entries()) for (const it of this.items(id, k)) if (it[1] > n && (!b || it[1] < b[1])) b = it; return b; },
   /* the stars somebody has in a game, wherever their account lives, and what they have on */
-  has(who, id) { return who?.pad?.kind === 'local' ? this.stars(Store.me, id) : People.look(who).xp?.[id] | 0; },
-  set(who, id) { const n = this.has(who, id); return this.slots(id).map(([, k], i) => { const v = this.get(who, id, i), L = this.items(id, k); if (id === 'kart' && !i && !People.look(who).cu?.kart && who.pad?.kind === 'local') { const o = CARL.findIndex(q => q[0] === (Store.dev.car | 0)); if (o > 0 && this.open(L[o], n)) return o; } return this.open(L[v], n) ? v : 0; }); },
+  has(who, id) { return who?.pad?.kind === 'local' && !Net.on ? this.stars(Store.me, id) : People.look(who).xp?.[id] | 0; },
+  set(who, id) { const n = this.has(who, id); return this.slots(id).map(([, k], i) => { const v = this.get(who, id, i), L = this.items(id, k); if (id === 'kart' && !i && !People.look(who).cu?.kart && who.pad?.kind === 'local' && !Net.on) { const o = CARL.findIndex(q => q[0] === (Store.dev.car | 0)); if (o > 0 && this.open(L[o], n)) return o; } return this.open(L[v], n) ? v : 0; }); },
   /* how many stars are still missing */
   short: (it, n) => Math.max(0, it[1] - n),
   /* remember a choice made in a game: here for the person at this screen, on the phone for everybody else */

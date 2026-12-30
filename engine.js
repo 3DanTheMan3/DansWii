@@ -9,6 +9,8 @@ const angDiff = (a, b) => { let d = (b - a) % TAU; if (d > PI) d -= TAU; if (d <
 const dampAng = (a, b, k, dt) => a + angDiff(a, b) * (1 - Math.exp(-k * dt));
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const pick = a => a[Math.random() * a.length | 0];
+/* shuffles a list, the same way in every browser. Sorting by chance does not: each browser sorts in its own order */
+Object.defineProperty(Array.prototype, 'mixed', { value() { for (let i = this.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0, t = this[i]; this[i] = this[j]; this[j] = t; } return this; } });
 const seeded = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const easeOut = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
 const easeBack = t => { t = clamp(t, 0, 1) - 1; return 1 + 2.7 * t * t * t + 1.7 * t * t; };
@@ -558,7 +560,7 @@ const R = {
   },
   /* draw one camera view. v: {x,y,w,h (css px), eye, target, up, fov (deg, vertical), near, far, env, focus, id, fx} */
   view(v) {
-    this.boneUp(); const gl = this.gl, E = v.env, d = this.dpr, W = Math.max(1, Math.round(v.w * d)), H = Math.max(1, Math.round(v.h * d)), X = Math.round(v.x * d), Y = this.canvas.height - Math.round(v.y * d) - H, asp = W / H;
+    if (Net.on && Net.skip(v)) return; this.boneUp(); const gl = this.gl, E = v.env, d = this.dpr, W = Math.max(1, Math.round(v.w * d)), H = Math.max(1, Math.round(v.h * d)), X = Math.round(v.x * d), Y = this.canvas.height - Math.round(v.y * d) - H, asp = W / H;
     let fov = v.fov * PI / 180; if (v.minH) { const need = 2 * Math.atan(Math.tan(v.minH * PI / 360) / asp); fov = Math.max(fov, need); }
     const Vm = M.look(v.eye, v.target, v.up), Pm = M.persp(fov, asp, v.near || .1, v.far || 600), VP = M.mul(Pm, Vm); v.vp = VP; v.fovR = fov; if (!v.small) (this.seen.f !== this.fr ? this.seen = Object.assign([], { f: this.fr }) : this.seen).push({ VP, x: v.x, y: v.y, w: v.w, h: v.h, eye: v.eye }); const vk = (v.id ?? '') + ':' + this.views, pv = this.pv[vk]; { const w = [-Vm[2], -Vm[6], -Vm[10]]; this.pv[vk] = { VP, eye: v.eye.slice(), w, f: this.fr }; v.pv = this.fbo && !v.small && this.blur > 0 && (v.blur ?? 1) > 0 && pv && pv.f === this.fr - 1 && V.dist(pv.eye, v.eye) < 2.6 && V.dot(pv.w, w) > .97 ? pv.VP : null; } this.cams.push([v.eye, H / 2 / Math.tan(fov / 2)]);
     const sun = V.norm(E.sun), list = this.q, tl = this.tq;

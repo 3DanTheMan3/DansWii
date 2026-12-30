@@ -171,7 +171,7 @@ var gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(TAU * M
 const HSPOTS5 = [[-6.3, .6], [-5, 5.2], [0, 7.5], [5, 5.2], [6.3, .6]];
 Object.assign(HoopGame.prototype, {
   start3() {
-    this.teams(this.o.sides === 'co'); const kits = HTEAM.slice().sort(() => Math.random() - .5); this.kn = [kits[0], kits[1]]; this.pts = [0, 0]; this.clock = (this.o.len ?? 5) * 60; this.sc = 12; this.b = new HBall({ fl: this.fl }); this.b.st = 'held'; this.fouls = this.o.fouls || 0;
+    this.teams(this.o.sides === 'co'); const kits = HTEAM.slice().mixed(); this.kn = [kits[0], kits[1]]; this.pts = [0, 0]; this.clock = (this.o.len ?? 5) * 60; this.sc = 12; this.b = new HBall({ fl: this.fl }); this.b.st = 'held'; this.fouls = this.o.fouls || 0;
     this.team.forEach((T, t) => T.forEach((p, i) => { Object.assign(p, { t, k: i, x: 0, z: 0, y: 0, vx: 0, vz: 0, vy: 0, h: 0, stam: 1, ds: p.hand === 'L' ? 1 : -1, dph: 0, cool: 0, mv: 0, sb: 0, drv: 0, stl: 0, slow: 0, jc: 0, hands: 0, th: rnd(.3), spot: i, man: i, rt: 0, st1: p.human ? { m: 0, n: 0, run: 0, best: 0 } : null, pts: 0, ast: 0, blk: 0, stls: 0, reb: 0, kit: { ...p, color: this.tc[t], look: { ...p.look, cloth: this.tc[t] } } }); }));
     this.solo3 = this.team.map(T => T.filter(p => p.human).length === 1); this.team.forEach((T, t) => { if (this.solo3[t]) { const h = T.find(p => p.human); T.hum = h; T.act = h; } }); this.scE = this.ui(el('div.hp-sc', '12')); this.poss = Math.random() < .5 ? 0 : 1; this.st = 'jump'; this.defs(); this.check(this.poss, 1); this.say(`${this.kn[0][0]} v ${this.kn[1][0]}`, 'First to 21', 2);
   },

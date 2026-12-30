@@ -153,7 +153,7 @@ function tbStep(r, inp, F, W, ev) {
   for (const s of F.seg) for (const oy of [.36, .62]) { const dx = s.bx - s.ax, dy = s.by - s.ay, k = clamp(((r.x - s.ax) * dx + (r.y + oy - s.ay) * dy) / (dx * dx + dy * dy), 0, 1), px = s.ax + dx * k, py = s.ay + dy * k, nx = r.x - px, ny = r.y + oy - py, l = Math.hypot(nx, ny) || .001, R = .36 + s.r; if (l < R) { const ux = nx / l, uy = ny / l, sx = -s.om * (py - s.cy), sy = s.om * (px - s.cx); r.x += ux * (R - l); r.y += uy * (R - l); if (uy > .55) { if (r.vy <= sy + 3) { r.vy = 0; r.gr = 1; r.jd = 0; r.sx = sx; r.sy = Math.max(sy, -9); r.coy = 0; if (!was) ev?.('land', s.p, -5); } } else if (uy < -.5) r.vy = Math.min(r.vy, sy); else r.vx = Math.abs(sx) > Math.abs(r.vx) ? sx : r.vx * .8; } }
   r.wl = r.gr ? 0 : slick ? 0 : wall || (r.wl && r.wt < 5 ? r.wl : 0); r.wt = wall ? 0 : (r.wt || 0) + 1; r.wc = wall ? 0 : r.wt; if (r.x < HW) { r.x = HW; r.vx = Math.max(0, r.vx); } if (r.x > W.map.W - HW) { r.x = W.map.W - HW; r.vx = Math.min(0, r.vx); }
   r.cr = cr ? r.cr + 1 : 0; if (r.cr > 5) return { crush: 1, p: null }; if (r.y < -1.5) return { fall: 1 }; return kills();
-  function kills() { const a = r.x - .28, b = r.x + .28, c = r.y + .06, d = r.y + HH - .08; for (const k of F.kl) { if (k.r) { const X = clamp(k.x, a, b), Y = clamp(k.y, c, d); if ((X - k.x) ** 2 + (Y - k.y) ** 2 < k.r * k.r) return { k, p: k.p }; } else if (a < k.x + k.w && b > k.x && c < k.y + k.h && d > k.y) return { k, p: k.p }; } return null; }
+  function kills() { const a = r.x - .28, b = r.x + .28, c = r.y + .06, d = r.y + HH - .08; for (const k of F.kl) { if (k.r) { const X = clamp(k.x, a, b), Y = clamp(k.y, c, d); if (Math.pow(X - k.x, 2) + Math.pow(Y - k.y, 2) < k.r * k.r) return { k, p: k.p }; } else if (a < k.x + k.w && b > k.x && c < k.y + k.h && d > k.y) return { k, p: k.p }; } return null; }
 }
 /* Can this piece go here? Returns '' or the reason it can't. */
 function tbCan(W, p, over) {
@@ -175,9 +175,9 @@ class TPlan {
   pop() { const H = this.H, t = H[0], a = H.pop(); if (H.length) { let i = 0; for (; ;) { let c = i * 2 + 1; if (c >= H.length) break; if (c + 1 < H.length && H[c + 1].f < H[c].f) c++; if (H[c].f >= a.f) break; H[i] = H[c]; i = c; } H[i] = a; } return t; }
   key(r, n) { return (r.x * 2 | 0) + ',' + (r.y * 2 | 0) + ',' + (r.vx > 4 ? 2 : r.vx < -4 ? 0 : 1) + ',' + (r.gr ? 9 : r.vy > 9 ? 3 : r.vy > 2 ? 2 : r.vy > -8 ? 1 : 0) + ',' + (n / 24 | 0) + (r.wl ? 'w' : ''); }
   run(ms) {
-    const T = performance.now(), W = this.W, G = W.map.G, N = 8; while (!this.done) {
+    /* together every device has to think equally far, so then it counts ideas instead of time */ const cap = Net.on && ms ? this.ex + Math.ceil(ms * 14) : 0, T = cap ? 0 : performance.now(), W = this.W, G = W.map.G, N = 8; while (!this.done) {
       if (!this.H.length || this.ex >= this.max) { this.done = 1; this.ok = false; break; } const a = this.pop(); this.ex++; for (const ix of [1, -1, 0]) for (const j of [0, 1]) { if (j && !a.r.gr && !a.r.wl && !a.r.jh && !a.r.hang && !(a.r.coy < 5 && !a.r.jd)) continue; const r = { ...a.r }; let n = a.n, bad = 0; const jp = j && !a.r.jh; for (let i = 0; i < N; i++) { const F = W.at(n++); if (tbStep(r, [ix, jp && i === 0 ? 1 : 0, j, 1], F, W)) { bad = 1; break; } if (Math.abs(r.x - G[0]) < .6 && r.y > G[1] - .3 && r.y < G[1] + 2) { this.done = 1; this.ok = true; this.best = { r, n, p: a, a: [ix, jp, j], c: i + 1 }; return true; } } if (bad || n - this.n0 > 1700) continue; const k = this.key(r, n); if (this.seen.has(k)) continue; this.seen.add(k); const b = { r, n, p: a, a: [ix, jp, j], c: N, g: a.g + N * TDT * 9 * .35 }; b.h = this.h(r); if (b.h < this.best.h - .01 && (r.gr || b.h < this.best.h - 2)) this.best = b; this.push(b); }
-      if (ms && performance.now() - T > ms) break;
+      if (cap ? this.ex >= cap : ms && performance.now() - T > ms) break;
     } return this.done;
   }
   /* the inputs, one per tick, and where the runner should be */

@@ -94,7 +94,7 @@ const Mason = {
   /* one computer player with a piece in hand. Returns 1 when it lets go */
   place(g, p, dt) {
     p.bt -= dt; const h = p.h, k = h.k, lv = g.lvl, sc = g.scout; if (!sc) return 0; if (p.bt > 0) return 0;
-    const go = (q, sp) => { const [w, s] = tbSize(k, q.r); h.r = q.r; h.m = q.m; const dx = g.X(q.x + w / 2) / R.w - p.cx, dy = g.Y(q.y + s / 2) / R.h - p.cy, l = Math.hypot(dx, dy), v = (.32 + lv * .08) * sp * dt * Math.min(1, .25 + l * 6); if (l > .004) { p.cx += dx / l * Math.min(v, l); p.cy += dy / l * Math.min(v, l); return 0; } return 1; };
+    const go = (q, sp) => { const [w, s] = tbSize(k, q.r); h.r = q.r; h.m = q.m; const dx = g.sX(q.x + w / 2) / g.SW - p.cx, dy = g.sY(q.y + s / 2) / g.SH - p.cy, l = Math.hypot(dx, dy), v = (.32 + lv * .08) * sp * dt * Math.min(1, .25 + l * 6); if (l > .004) { p.cx += dx / l * Math.min(v, l); p.cy += dy / l * Math.min(v, l); return 0; } return 1; };
     if (p.goal) { if (!go(p.goal, 1)) return 0; p.bw = (p.bw || 0) + dt; if (p.bw < .3) return 0; p.bw = 0; p.lastG = p.goal; p.goal = null; p.tr = 0; p.bt = rnd(.3, .8); return 1; }
     if (p.cand) return this.weigh(g, p, dt, go);
     /* think of places */ if ((p.tr = p.tr || 0) > 7) { p.tr = 0; g.held(p); return 0; } const help = !sc.ok && this.HELP.has(k), A = this.read(g); let L, mode = 'trap'; if (k === 'eraser') { L = this.blast(g); mode = 'any'; } else if (k === 'copy' || k === 'move') { L = this.grab(g); mode = 'any'; if (!L.length) { g.held(p); return 0; } } else if (k === 'portal') { L = this.doors(g, h.first); mode = h.first ? sc.ok ? 'trap' : 'help' : 'any'; } else if (help) { L = this.steps(g, k); mode = 'help'; }

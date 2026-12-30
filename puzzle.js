@@ -46,7 +46,7 @@ const PARTY_PZ = [['skip', 'Jump rope', 'Everyone jumps together', 1], ['parcel'
 const PZ_AT = { skip: 0, parcel: 1, mill: 5, fold: 7, grab: 6, shelf: 9 };
 
 class PuzzleGame extends Play {
-  constructor(c) { super(c); this.solo = this.P.length === 1 && c.mode !== 'party'; this.P.forEach((p, i) => { p.i = i; }); this.tries = 0; this.fails = 0; this.L = []; this.ch = c.mode === 'story' ? c.o.ch : 0; this.lv = 0; this.pg = PARTY_PZ.find(p => p[0] === c.o.game) || PARTY_PZ[0]; this.env = SKY.day; this.models(); AU.tune('paper'); this.tTot = 0; if (c.mode === 'party') { this.pz = c.o.game; this.pgStart(); } else if (c.mode === 'build') this.builder(); else { if (c.mode === 'story') this.lv = clamp(Store.dev['pz' + this.ch] ?? 0, 0, 4); this.load(); } }
+  constructor(c) { super(c); this.solo = this.P.length === 1 && c.mode !== 'party'; this.P.forEach((p, i) => { p.i = i; }); this.tries = 0; this.fails = 0; this.L = []; this.ch = c.mode === 'story' ? c.o.ch : 0; this.lv = 0; this.pg = PARTY_PZ.find(p => p[0] === c.o.game) || PARTY_PZ[0]; this.env = SKY.day; this.models(); AU.tune('paper'); this.tTot = 0; if (c.mode === 'party') { this.pz = c.o.game; this.pgStart(); } else if (c.mode === 'build') this.builder(); else { if (c.mode === 'story') this.lv = clamp(Net.dev('pz' + this.ch) ?? 0, 0, 4); this.load(); } }
   defs() { const A = this.act; this.setAll(h => ({ k: 'pad', A: this.shared ? (h.role?.includes('j') ? 'Jump' : 'Hop') : 'Jump', ...(A ? { B: A } : {}), ...(this.solo && this.L.length > 1 ? { Y: 'Swap' } : {}), ...(this.clueFor?.(h) || {}) })); }
   /* ---- building blocks ---- */
   solid(x, y, w, h, o = {}) { const s = { x, y, w, h, ...o }; this.S.push(s); return s; }

@@ -5,6 +5,7 @@ Everything on the site was made for it: code, 3D models, characters, courses, ma
 - Fonts: Gabarito and Atkinson Hyperlegible, from Google Fonts (SIL Open Font License).
 - Walking routes: Recast Navigation (Recast and Detour), copyright (c) 2009 Mikko Mononen, zlib License. `navwasm.js` holds it compiled from its unchanged source; the small interface around it is in `tools/recast`. Its license: this software is provided 'as-is', without any express or implied warranty; the authors are not liable for damages arising from its use; it may be used for any purpose, commercial included, altered and redistributed freely, as long as its origin is not misrepresented, altered versions are marked as such, and this notice stays in source distributions.
 - Direct connections: PeerJS 1.5.4 (MIT License), loaded from jsDelivr only when the site is used outside Claude.
+- Shared maths (`det.js`): written after the methods and constants of fdlibm, copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved. "Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is preserved."
 - Message relays: the public test brokers run by EMQX, HiveMQ and Eclipse Mosquitto.
 - The announcer is the speaking voice already on the player's own device.
 
