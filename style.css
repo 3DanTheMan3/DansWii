@@ -13,7 +13,7 @@ h1,h2,h3,b.big{font-family:var(--disp);line-height:1.08;font-weight:700;letter-s
 .ic{display:inline-grid;place-items:center;flex:none}.quiet,small{color:var(--quiet)}small{font-size:14px}
 .em{font-style:normal;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c);font-size:21px;line-height:1;flex:none;box-shadow:inset 0 0 0 2px #fff6}
 #load{position:fixed;top:0;right:0;bottom:0;left:0;display:grid;place-content:center;text-align:center;background:var(--wall);gap:6px;z-index:90;padding:24px}#load b{font:900 56px var(--disp)}
-.btn:active,.ibtn:active,.dk:active{transform:scale(.96)}
+.btn:active,.ibtn:active,.dk:active,button.down:not(.nav):not(.dio){transform:scale(.96)}.nav.down{transform:scale(.92)}button.down{filter:brightness(.97)}
 :focus-visible,.hov{outline:3px solid var(--ink);outline-offset:3px}.btn.hov,.dk.hov,.choice.hov{transform:translateY(-2px) scale(1.02)}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ibtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--card);box-shadow:var(--sh);transition:transform .16s;flex:none}
@@ -26,7 +26,7 @@ input#pname,.code-in,#hex{border:0;box-shadow:0 0 0 2px var(--line);background:v
 .wrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.wheel{width:200px;height:200px;touch-action:none}
 dl.help{display:grid;gap:10px}dl.help dt{font:700 17px var(--disp)}dl.help dd{margin:0;color:var(--quiet)}textarea{width:100%;border:0;border-radius:14px;padding:12px;background:var(--wall);box-shadow:inset 0 0 0 1.5px var(--line);font-size:16px}
 /* toasts and pointers */
-#toasts{position:fixed;left:0;right:0;top:max(14px,var(--st));display:grid;justify-items:center;gap:8px;pointer-events:none;z-index:60}.toast{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;animation:up .24s;pointer-events:auto;max-width:92vw}.toast button{color:#ffd27a;font-weight:700;min-height:32px}.toast.out{opacity:0;transition:opacity .4s}
+#toasts{position:fixed;left:0;right:0;top:max(14px,var(--st));display:grid;justify-items:center;gap:8px;pointer-events:none;z-index:60}.toast{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;animation:up .24s;pointer-events:none;max-width:92vw}.toast button,.toast a{pointer-events:auto}.toast button{color:#ffd27a;font-weight:700;min-height:32px}.toast.out{opacity:0;transition:opacity .4s}
 .ring{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 32%,#fffc);box-shadow:0 0 0 5px var(--c),0 6px 18px #0005;will-change:transform}
 /* in game */
 .pauseb{position:absolute;right:14px;top:max(12px,var(--st));z-index:5;background:#fffd;color:var(--ink);width:46px;height:46px}
@@ -472,3 +472,22 @@ body:not(.touch) #touch .c-stick2,body:not(.touch) #touch .c-fire2{display:none}
 .tskip{position:absolute!important;right:max(14px,var(--sr));top:calc(max(14px,var(--st)) + 62px);z-index:4;min-height:48px;padding:6px 20px;font-size:17px;background:#fff;box-shadow:0 3px 14px #2b180a33}@media(max-aspect-ratio:1/1){.tskip{right:auto;left:50%;transform:translateX(-50%);top:calc(max(16px,var(--st)) + 176px)}}@media(min-aspect-ratio:1/1){.touch.ingame .tskip{top:calc(max(18px,calc(var(--st) + 4px)) + 76px);right:max(18px,var(--sr))}}/* one button at a time: the camera waits until the lesson is over */body:has(.tskip) .snapb{display:none!important}@media(max-aspect-ratio:1/1){body:has(.tskip) .over .c-look2{top:30%}}
 /* a sideways phone has no room for more than two faces beside the buttons */@media(max-height:480px) and (max-width:960px) and (min-aspect-ratio:1/1){#room{gap:8px}.home .folk .em:nth-child(n+3){display:none}.home .folk{position:relative}.home .folk:not([data-n=""])::after{content:'+' attr(data-n);position:absolute;right:-3px;bottom:-2px;min-width:22px;height:20px;padding:0 5px;border-radius:99px;background:var(--ink);color:#fff;font:800 12px/20px var(--disp);text-align:center}}
 /* sideways phones: only what fits, each button wide enough for a thumb. Layout and Help are in Settings */@media(max-height:480px) and (min-aspect-ratio:1/1){.home .top{gap:10px}.home .dock{flex:none}.home .dock .dk{min-width:46px;min-height:46px;padding:0 6px;justify-content:center}.home .dock .dk-lay,.home .dock .dk-help{display:none}.home .roomc,.home .folk,.home .brand{flex:none}}
+
+/* ---- easy to press ---- */
+/* the garage and the move cards: big arrows, and the title beside the card, never on it */
+.krs{gap:2px}.kr{min-height:46px;grid-template-columns:28px 1fr 46px minmax(96px,auto) 46px;gap:2px}.kr button{width:46px;height:46px;border-radius:14px}
+@media(max-height:480px){.kr{min-height:42px}.kr button{width:48px;height:42px}.kits .bars{grid-template-columns:1fr 1fr;gap:3px 14px}.kits .garb .btn{min-height:44px}}
+@media(min-aspect-ratio:105/100){body:has(.kits .gar:only-child) .gb{left:0;right:auto;width:calc(100% - min(430px,46vw) - 84px);padding:0 10px!important;font-size:clamp(22px,3.5vw,56px)!important}}
+@media(max-aspect-ratio:85/100){.gb{top:10px;font-size:clamp(26px,8.6vw,44px)!important}}
+/* a pill is lower than a finger is wide, so the finger gets more than the eye sees */
+.botb{position:relative}.botb::before{content:'';position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px}.seg button{min-width:46px}.edit .seg button,.tabs button{min-width:46px}
+.home[data-lay=big] .cov{width:22px;height:34px}.home[data-lay=big] .film{gap:1px;padding:0}
+.btn.sm{min-height:44px}@media(max-height:480px){.home[data-lay=list] .cov{min-height:45px}#sheet .btn{min-height:44px}}
+/* the pause sheet: room between the buttons, and the way out set apart */
+.pause .col{display:grid;gap:10px}.pause .col .btn{min-height:50px}.pause .col .btn:last-of-type{margin-top:6px}
+@media(max-height:480px){.pause .col{grid-template-columns:1fr 1fr}.pause .col .btn.pri{grid-column:1/-1}.pause .col .btn:last-of-type{margin-top:0;grid-column:1/-1}}
+/* the map screen reaches from edge to edge of the glass, behind the camera bump too */
+.places{left:calc(-1*var(--sl));right:calc(-1*var(--sr));padding-left:calc(clamp(12px,2.4vw,36px) + var(--sl));padding-right:calc(clamp(12px,2.4vw,36px) + var(--sr))}
+@media(max-aspect-ratio:1/1){.places{padding-left:calc(12px + var(--sl));padding-right:calc(12px + var(--sr));padding-bottom:0}}
+@media(max-height:480px){.plgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+@media(max-height:480px){.quick .btn{min-height:44px;padding:4px 15px}}

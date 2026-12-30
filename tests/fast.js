@@ -1,0 +1,5 @@
+// quick taps in a row must all count, once each: node fast.js w h
+const {open}=require('./pw');(async()=>{const w=+process.argv[2]||393,h=+process.argv[3]||852;const o=await open({w,h,touch:true});const p=await o.mk();
+await p.evaluate(()=>{Store.make({name:'Dan',color:'#3867d6'});UI.me();UI.home();Store.dev.quality='low';UI.qual()});await p.waitForTimeout(2000);await p.evaluate(()=>UI.sheetSettings());await p.waitForTimeout(500);
+const r=await p.evaluate(()=>{const b=el('button.btn','Test');window.window.KK=0;window.LOG=[];b.onclick=()=>{KK++;LOG.push(['c',Math.round(performance.now())])};for(const t of ['touchstart','touchend'])b.addEventListener(t,()=>LOG.push([t,Math.round(performance.now())]));$('#sheet .sbody').prepend(b);const q=b.getBoundingClientRect();return[q.left+20,q.top+20]});
+for(const gap of [400,250,120,60]){await p.evaluate(()=>{window.KK=0;LOG=[]});for(let i=0;i<10;i++){await p.touchscreen.tap(r[0],r[1]);await p.waitForTimeout(gap)}await p.waitForTimeout(400);const q=await p.evaluate(()=>[KK,LOG]);console.log(q[0]===10?'ok  ':'FAIL','gap',gap,'counted',q[0],q[0]===10?'':JSON.stringify(q[1].slice(0,24)))}process.exit(0)})()
