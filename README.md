@@ -49,7 +49,7 @@ Press **Layout** on the home screen. **Colors** changes the buttons and the room
 ## Maps, stars and gear
 - Every game with more than one place opens a screen with a picture of each before it starts.
 - Each game finished gives 1 star in that game, a win gives 2. Stars open gear for it: cars, wheels and extras for Kart Racing and Rocket Soccer, balls, rackets, clubs, gloves, blades, blasters, shirts and outfits for the others. Change it in the garage or locker on the game's page.
-- Stars from all games together open headgear, back gear, finishes and trails for your character (**Edit player > Upgrades**). Gear changes looks, never strength or speed.
+- Stars from all games together open headgear, back gear, finishes and trails for your character (**Edit player > Upgrades**). In Kart Racing each car and set of wheels gives a little of one thing for a little of another, and none is the best. All other gear only changes looks.
 - **Trap Builder** works differently: four animals are there from the start, and one more waits in a package on each of its 16 maps. Maps open as you reach the gate.
 
 ## Secrets
