@@ -32,7 +32,7 @@ const Net = {
   },
   /* a button drawn by a game. At home it simply works. Together, the press goes round to everybody and happens in the same moment for all. h: whose button it is, null for anyone's */
   acts: new Map(),
-  tap(h, key, f) { if (!this.on) return e => { e.stopPropagation(); f(); }; this.acts.set(key, { f, h: h ? h.pad : null }); return e => { e.stopPropagation(); if (!h || h.pad === Local.pad) this.act(key); }; },
+  tap(h, key, f) { if (!this.on) return e => { e.stopPropagation(); f(); }; this.acts.set(key, { f, h: h ? h.pad : null }); return e => { e.stopPropagation(); if (h && h.pad !== Local.pad) return; /* the answer takes a moment to come back, so a second tap on Ready would undo the first */ if (/^r\d|^skip/.test(key)) { const t = performance.now(); if (this.tk === key && t - this.tt < 1500) return; this.tk = key; this.tt = t; e.currentTarget?.classList.add('sent'); } this.act(key); }; },
   act(a, v) { this.out.push(v === undefined ? { a } : { a, v }); },
   /* the same as pressing a button of the controller */
   key(k) { Local.ctl.press(k, 1); Local.ctl.press(k, 0); },
@@ -63,6 +63,9 @@ Object.assign(Net, {
   os() { return [...Room.pads.values()].filter(p => p.os && p.live); },
   /* building and typing in codes happen on one screen, so they are not offered while a friend is on another */
   fits(id, m) { return !this.with() || !({ traps: ['make', 'code'], puzzle: ['build'] }[id] || []).includes(m); },
+  /* whose card belongs on this screen? A friend with a screen of their own has theirs over there. And who is everybody still waiting for? */
+  here(h) { return !this.on || h.pad === Local.pad || h.pad.kind === 'phone' && !h.pad.os; },
+  still(L, h) { const W = L.filter(q => q !== h && !q.rdy && q.pad.live).map(q => q.name); return W.length > 2 ? 'the others' : W.join(' and '); },
   /* is somebody with their own screen here? */ with() { return !!this.party || UI.mode === 'screen' && this.os().some(p => p.ready); },
   busy() { return this.on || !!this.tail; }, holds(q) { return this.on && this.host && this.pads.includes(q); }, hears(p) { return !this.on || !p || p === Local.pad; },
   /* ---- numbers on the way: only what changed ---- */
@@ -73,7 +76,7 @@ Object.assign(Net, {
   /* one event of a moment: [who, what changed, values], [who, 'a', button, value], [who, 'l', here or not], ['f'] everybody lets go */
   event(e) {
     if (e[0] === 'c') { if (!this.host && e[1] !== this.sum() && !this.dr) { this.dr = 1; console.warn('out of step at', this.f); this.send('d'); } return; } if (e[0] === 'f') { this.pads.forEach((p, i) => { p.feed(this.obj(this.cur[i])); p.flush(); }); return; } const i = e[0], p = this.pads[i]; if (!p) return;
-    if (e[1] === 'a') return void Sim.run(() => { const f = this.acts.get(String(e[2])); if (!f) console.warn('unknown button', this.d?.id, e[2]); else if (f.h === null || f.h === p) f.f(e[3], p); }); if (e[1] === 'l') { p.live = !!e[2]; return; }
+    if (e[1] === 'a') return void Sim.run(() => { if (p === Local.pad && this.tk === String(e[2])) this.tk = ''; const f = this.acts.get(String(e[2])); if (!f) console.warn('unknown button', this.d?.id, e[2]); else if (f.h === null || f.h === p) f.f(e[3], p); }); if (e[1] === 'l') { p.live = !!e[2]; return; }
     if (typeof e[1] === 'object') { p.feed(e[1]); return; } const c = this.cur[i]; let n = 2; for (let k = 0; k < 12; k++) if (e[1] & 1 << k) c[k] = e[n++]; p.feed(this.obj(c));
   },
   obj: c => ({ b: c[0], k: c[1], t: c[2], w: c[3], j: [c[4], c[5]], q: [c[6], c[7]], m: c[8], p: [c[9], c[10], c[11]] }), zero: () => [0, BTN.map(() => 0).join('.'), 0, '0,0,0,0,0,0', 0, 0, 0, 0, 0, 500, 500, 0],

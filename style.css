@@ -515,3 +515,5 @@ body.touch .vw:not(.split) .k-sp{left:calc(3cqw + clamp(58px,17cqmin,120px) + 26
 #netw{position:fixed;left:50%;top:calc(var(--st) + 14px);transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;padding:10px 18px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;box-shadow:0 6px 24px #0003;pointer-events:none;white-space:nowrap}
 #netw i{width:16px;height:16px;border-radius:50%;border:3px solid #1b213022;border-top-color:var(--acc);animation:spin1 .8s linear infinite}@keyframes spin1{to{transform:rotate(360deg)}}
 #sheet.nj .dots{margin:10px auto 4px}.far1 h2{margin:0 0 2px;font-size:19px}
+
+.btn.sent{opacity:.6;transition:opacity .15s}
