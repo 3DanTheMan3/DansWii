@@ -24,14 +24,44 @@ const TMAPS = [
   { name: 'Cable Cars', W: 40, H: 22, S: [3, 13], G: [36.5, 13], ground: [[0, 0, 8, 13], [32, 0, 8, 13]], note: 'Two cabins cross every 8 seconds. You can stand on them', cabins: [8.4, 27.6, 10.6] },
   { name: 'Harbor', W: 38, H: 20, S: [3, 9], G: [34.5, 10], ground: [[0, 0, 8, 9], [31, 0, 7, 10], [13.5, 0, 3, 7], [22.5, 0, 3, 7.5]], note: 'A wave rises every 12 seconds', wave: 1 },
   { name: 'The Moon', W: 40, H: 25, S: [4, 5], G: [36, 16], ground: [[0, 0, 9, 5], [32, 0, 8, 16], [15, 7.5, 5, 1], [24, 11.5, 4, 1]], note: 'Gravity is much weaker', grav: .6 },
+  { name: 'Old Windmill', W: 40, H: 25, S: [4, 6], G: [36, 13], ground: [[0, 0, 9, 6], [33, 0, 7, 12.6], [29.5, 12, 10.5, 1], [18, 0, 5, 3.5]], ft: [{ t: 'sail', x: 20.5, y: 13, r: 6.2, n: 4, w: 2.6, per: 17 }], note: 'Ride the sails. They go round all day' },
+  { name: 'Big Top', W: 40, H: 24, S: [3.5, 5], G: [36.5, 14], ground: [[0, 0, 7.5, 5], [33.5, 0, 6.5, 13.6], [30, 13, 10, 1], [11, 0, 3, 2, 3], [21.5, 0, 3, 2, 3]], ft: [{ t: 'swing', x: 19, y: 23, l: 11.5, a: .5, per: 5.2, w: 3, ph: 0 }], note: 'Bounce on the drums and catch the trapeze' },
+  { name: 'Hot Springs', W: 40, H: 25, S: [3.5, 6], G: [36.5, 15], ground: [[0, 0, 7.5, 6], [33, 0, 7, 14.6], [30.5, 14, 9.5, 1], [13, 0, 5, 3], [22, 0, 4.5, 4.5]], ft: [{ t: 'jet', x: 14.5, y: 3, w: 2, h: 7.5, per: 5, on: 2.2, ph: 0 }, { t: 'jet', x: 23.2, y: 4.5, w: 2, h: 7, per: 5, on: 2.2, ph: .5 }], note: 'The springs blow every 5 seconds. Stand on one and fly' },
+  { name: 'Night Train', W: 42, H: 22, S: [3.5, 9], G: [38.5, 11], ground: [[0, 0, 7.5, 9], [35, 0, 7, 10.6], [31.5, 10, 10.5, 1], [7.5, 0, 27.5, .5]], ft: [{ t: 'train', y: .5, h: 2.4, len: 6.5, gap: 4, v: 5 }], note: 'Ride the roofs, and never stand on the rails' },
+  { name: 'Moonlit Manor', W: 40, H: 25, S: [3.5, 7], G: [36.5, 15], ground: [[0, 0, 7.5, 7], [33.5, 0, 6.5, 14.6], [30.5, 14, 9.5, 1], [17, 0, 4.5, 8]], ft: [{ t: 'ghost', x: 10, y: 7.5, w: 3.5, per: 6, g: 0 }, { t: 'ghost', x: 13, y: 12, w: 3, per: 6, g: .5 }, { t: 'ghost', x: 23, y: 11, w: 3, per: 6, g: 0 }], note: 'Some floors are only there half of the time' },
+  { name: 'Coral Reef', W: 42, H: 25, S: [4, 6], G: [38, 14], grav: .5, ground: [[0, 0, 9, 6], [35, 0, 7, 13.6], [30.5, 13, 11.5, 1], [9, 0, 26, 1]], ft: [{ t: 'jet', x: 14, y: 1, w: 2.4, h: 6.5, per: 6, on: 6, ph: 0, sea: 1 }, { t: 'jet', x: 24, y: 1, w: 2.4, h: 5, per: 6, on: 3, ph: .3, sea: 1 }, { t: 'pins', y: 1, x0: 10, x1: 34.5, d: 1.3 }], note: 'Everything floats down here. Stay off the urchins' },
+  { name: 'Clock Tower', W: 32, H: 30, S: [4, 4], G: [27.5, 24], ground: [[0, 0, 8.5, 4], [25.5, 0, 6.5, 23.6], [22, 23, 10, 1], [0, 17, 4, 1]], ft: [{ t: 'swing', x: 14.5, y: 29.5, l: 17, a: .42, per: 7, w: 3.6, ph: 0, big: 1 }, { t: 'tick', w: 3, per: 2, P: [[9.5, 4], [9.5, 7.5], [9.5, 11], [9.5, 7.5]] }, { t: 'tick', w: 3, per: 2, P: [[17, 15], [17, 18], [14, 18], [14, 15]] }], note: 'The floors move on every second tick' },
+  { name: 'Volcano', W: 34, H: 32, S: [4, 6], G: [29.5, 25], ground: [[0, 0, 9, 6], [27, 0, 7, 24.6], [23.5, 24, 10.5, 1], [13.5, 8.5, 4.5, 1], [5, 13.5, 5, 1], [14, 18.5, 5, 1]], ft: [{ t: 'lava', y0: -.4, y1: 20, t0: 10, v: .4 }], note: 'The lava rises. Keep climbing' },
 ];
+/* the order they open in, and how many bells each one needs. A bell rings each time somebody reaches the gate, and once for every match played to the end */
+const TORD = [0, 8, 2, 1, 3, 9, 6, 10, 4, 11, 5, 12, 13, 14, 7, 15], TNEED = [0, 0, 0, 2, 4, 7, 10, 14, 18, 23, 28, 34, 40, 47, 54, 62];
+/* the package on each map: where it hangs, and which runner is inside */
+const TPACK = [[17.5, 10.5, 4], [15.5, 13.5, 14], [15.5, 14, 6], [25, 10.5, 7], [21.5, 20, 12], [20, 4, 20], [24, 13, 19], [17.5, 20, 13], [20.5, 21.5, 18], [9.5, 13.5, 5], [15.5, 16.5, 21], [21, 10.5, 11], [14.5, 17.5, 10], [15.2, 16, 9], [1.6, 18.1, 8], [20.3, 13, 15]];
+/* parts of a map that move by themselves. They depend on the clock alone, like the pieces */
+const tbTick = (q, t) => { const n = q.P.length, k = Math.floor(t / q.per), a = q.P[k % n], b = q.P[(k + 1) % n], u = smooth(0, .4, t - k * q.per); return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)]; };
+const tbJet = (q, t) => { const c = ((t / q.per + q.ph) % 1) * q.per; return { c, on: q.on >= q.per || c < q.on, w: q.per - c < .8 }; };
+const tbGhost = (q, t) => { const c = (t / q.per + q.g) % 1; return c < .55 ? 1 : 0; };
+const tbLava = (q, t) => Math.min(q.y1, q.y0 + Math.max(0, t - q.t0) * q.v);
+const tbSwing = (q, t) => { const a = q.a * Math.sin(TAU * t / q.per + q.ph); return [q.x + Math.sin(a) * q.l, q.y - Math.cos(a) * q.l, a]; };
+const tbSail = (q, t, i) => { const a = TAU * t / q.per + i * TAU / q.n; return [q.x + Math.cos(a) * q.r, q.y + Math.sin(a) * q.r, a]; };
+const tbCars = (q, W, t) => { const L = q.len + q.gap, n = Math.ceil((W + 24) / L); return Array.from({ length: n }, (_, i) => (i * L + q.v * t) % (n * L) - 14); };
+const TFEAT = {
+  sail(W, F, q, t, n) { for (let i = 0; i < q.n; i++) { const [x, y] = tbSail(q, t, i); W.S(F, n + i, x - q.w / 2, y - .4, q.w, .4); } },
+  swing(W, F, q, t, n) { const [x, y] = tbSwing(q, t); W.S(F, n, x - q.w / 2, y - .4, q.w, .4); W.every(F, t, q.per / 2, q.per / 4, () => W.snd(q.big ? 'clunk' : 'whoosh', F, .25)); },
+  tick(W, F, q, t, n) { const [x, y] = tbTick(q, t); W.S(F, n, x, y - .5, q.w, .5); W.every(F, t, q.per, 0, () => W.snd('click', F, .4)); },
+  jet(W, F, q, t) { const j = tbJet(q, t); if (j.on) W.zn.push({ z: 'wind', x: q.x, y: q.y, w: q.w, h: q.h, fx: 0, fy: 1, p: F }); if (q.on < q.per) W.every(F, t, q.per, q.ph * q.per, () => W.snd(q.sea ? 'bubble' : 'whoosh', F, .5)); },
+  ghost(W, F, q, t, n) { if (tbGhost(q, t)) W.S(F, n, q.x, q.y - .5, q.w, .5); },
+  train(W, F, q, t, n) { tbCars(q, W.map.W, t).forEach((x, i) => { W.S(F, n + i, x, q.y, q.len, q.h); W.K(F, x + q.len - .06, q.y + .2, .3, q.h - .7, { why: 'train' }); }); W.every(F, t, 9, 5, () => W.snd('horn', F, .25)); },
+  lava(W, F, q, t) { const y = W.lv = tbLava(q, t); W.K(F, -5, -9, W.map.W + 10, y + 8.85, { why: 'lava' }); },
+  pins(W, F, q) { for (let x = q.x0; x <= q.x1; x += q.d) W.C(F, x, q.y + .3, .42, { why: 'urchin' }); },
+};
 const tbSize = (k, r) => { const q = TB[k], s = r % 2; return s ? [q[2], q[1]] : [q[1], q[2]]; };
 const tbHit = (a, b, e = .01) => a[0] < b[0] + b[2] - e && a[0] + a[2] > b[0] + e && a[1] < b[1] + b[3] - e && a[1] + a[3] > b[1] + e;
 const tbWave = t => { const c = t % 12; return c < 7 ? -.6 : c < 9 ? lerp(-.6, 5, smooth(0, 1, (c - 7) / 2)) : c < 10 ? 5 : lerp(5, -.6, smooth(0, 1, (c - 10) / 2)); };
 class TWorld {
   constructor(map, pieces, round = 0, ghost) { this.map = map; this.P = pieces; this.round = round; this.ghost = ghost; this.grav = map.grav || 1; this.ev = null; this.reset(); }
   reset() {
-    this.t = 0; this.n = 0; this.shots = []; this.snaps = []; const st = this.fix = []; this.map.ground.forEach((g, i) => { /* a block with a hidden room in it is really three blocks around a hole */ const r = this.map.rooms?.find(r => r.g === i), put = (x, y, w, h) => st.push({ x, y, w, h, vx: 0, vy: 0, slick: g[4] === 1, belt: g[4] === 2 ? 1.5 : 0, g: 1 }); if (!r) return put(g[0], g[1], g[2], g[3]); put(g[0], g[1], g[2], r.y - g[1]); put(g[0], r.y + r.h, g[2], g[1] + g[3] - r.y - r.h); /* a small ledge outside, to land on and to hop back out from */ put(r.side < 0 ? r.x - .8 : r.x + r.w, r.y - .24, .8, .24); r.side < 0 ? put(r.x + r.w, r.y, g[0] + g[2] - r.x - r.w, r.h) : put(g[0], r.y, r.x - g[0], r.h); });
+    this.t = 0; this.n = 0; this.shots = []; this.snaps = []; const st = this.fix = []; this.map.ground.forEach((g, i) => { /* a block with a hidden room in it is really three blocks around a hole */ const r = this.map.rooms?.find(r => r.g === i), put = (x, y, w, h) => st.push({ x, y, w, h, vx: 0, vy: 0, slick: g[4] === 1, belt: g[4] === 2 ? 1.5 : 0, ...(g[4] === 3 ? { sp: 0 } : {}), g: 1 }); if (!r) return put(g[0], g[1], g[2], g[3]); put(g[0], g[1], g[2], r.y - g[1]); put(g[0], r.y + r.h, g[2], g[1] + g[3] - r.y - r.h); /* a small ledge outside, to land on and to hop back out from */ put(r.side < 0 ? r.x - .8 : r.x + r.w, r.y - .24, .8, .24); r.side < 0 ? put(r.x + r.w, r.y, g[0] + g[2] - r.x - r.w, r.h) : put(g[0], r.y, r.x - g[0], r.h); });
     if (this.map.vines) for (const x of [13.2, 24.2]) st.push({ x, y: 3, w: .6, h: Math.min(18, 1 + this.round), vx: 0, vy: 0, vine: 1, g: 1 });
     this.P.forEach((p, i) => { p.i = i;[p.w, p.h] = tbSize(p.k, p.r); p.cx = p.x + p.w / 2; p.cy = p.y + p.h / 2; p.f = TROT[p.r]; p.s = p.m ? -1 : 1; p.ox = p.oy = 0; p.d = {}; p.q = {}; p.car = null; p.ph = (i * .37) % 1; if (p.k === 'tag') p.d = { x: p.cx, y: p.y, on: null }; });
     /* glue ties up to three neighbors to one moving piece */
@@ -83,7 +113,7 @@ class TWorld {
   tag(p) { const d = p.d; if (d.on || d.home) return; if (d.fall) { d.vy = (d.vy || 0) - 30 * TDT; d.y += d.vy * TDT; const s = this.near([d.x - .3, d.y, .6, .6], p).find(s => tbHit([d.x - .3, d.y, .6, .6], [s.x, s.y, s.w, s.h])); if (s) { d.y = s.y + s.h; d.fall = 0; d.vy = 0; } if (d.y < .5) { d.x = p.cx; d.y = p.y; d.fall = 0; d.vy = 0; } } this.zn.push({ z: 'tag', x: d.x - .5, y: d.y, w: 1, h: 1, p }); }
   /* the map's own surprises */
   feat(t) {
-    const m = this.map, F = this.fp ||= { q: {}, map: 1 }; if (m.wind && t % 10 > 7) this.zn.push({ z: 'gust', x: 0, y: 0, w: m.W, h: m.H + 9, p: F }); if (m.cabins) for (let i = 0; i < 2; i++) { const u = (t / 8 + i) % 2, k = u < 1 ? u : 2 - u; this.S(F, i, lerp(m.cabins[0], m.cabins[1], smooth(0, 1, k)), m.cabins[2] + i * .6, 4, .5, { cab: i }); }
+    const m = this.map, F = this.fp ||= { q: {}, map: 1 }; if (m.ft) m.ft.forEach((q, i) => TFEAT[q.t](this, F, q, t, i * 10)); if (m.wind && t % 10 > 7) this.zn.push({ z: 'gust', x: 0, y: 0, w: m.W, h: m.H + 9, p: F }); if (m.cabins) for (let i = 0; i < 2; i++) { const u = (t / 8 + i) % 2, k = u < 1 ? u : 2 - u; this.S(F, i, lerp(m.cabins[0], m.cabins[1], smooth(0, 1, k)), m.cabins[2] + i * .6, 4, .5, { cab: i }); }
     if (m.wave) { const y = tbWave(t); this.wy = y; if (y > -.5) this.K(F, -5, -5, m.W + 10, 5 + y - .15, { wave: 1 }); } if (m.tunnel) { const c = t % 15, x = 58 - (c - 12) * 24; if (Math.abs(c - 11) < TDT / 2) this.snd('horn', F, .6); this.tx = c > 12 ? x : null; if (c > 12) this.K(F, x, 4.1, 1.6, 2.4, { sign: 1 }); }
   }
   safe(r) { const m = this.map, S = [m.S[0] - 2, m.S[1], 4, 4], G = [m.G[0] - 2, m.G[1], 4, 4]; return tbHit(r, S) || tbHit(r, G); }
@@ -127,7 +157,7 @@ function tbStep(r, inp, F, W, ev) {
 }
 /* Can this piece go here? Returns '' or the reason it can't. */
 function tbCan(W, p, over) {
-  const m = W.map, [w, h] = tbSize(p.k, p.r), R = [p.x, p.y, w, h], q = TB[p.k][5] || {}; if (p.x < 0 || p.y < 0 || p.x + w > m.W || p.y + h > m.H) return 'That is outside the map'; if (q.tool) { if (p.k === 'eraser') return ''; return W.P.some(o => !o.gone && tbHit([p.x + .3, p.y + .3, .4, .4], [o.x, o.y, o.w, o.h])) ? '' : 'Point at a piece first'; } if (tbHit(R, [m.S[0] - 2, m.S[1], 4, 4]) || tbHit(R, [m.G[0] - 2, m.G[1], 4, 4])) return 'Keep the start and the gate clear'; if (q.air && p.k !== 'tag') return '';
+  const m = W.map, [w, h] = tbSize(p.k, p.r), R = [p.x, p.y, w, h], q = TB[p.k][5] || {}; if (p.x < 0 || p.y < 0 || p.x + w > m.W || p.y + h > m.H) return 'That is outside the map'; if (q.tool) { if (p.k === 'eraser') return ''; return W.P.some(o => !o.gone && tbHit([p.x + .3, p.y + .3, .4, .4], [o.x, o.y, o.w, o.h])) ? '' : 'Point at a piece first'; } if (tbHit(R, [m.S[0] - 2, m.S[1], 4, 4]) || tbHit(R, [m.G[0] - 2, m.G[1], 4, 4])) return 'Keep the start and the gate clear'; if (m.pack && !q.air && tbHit(R, [m.pack[0] - .7, m.pack[1] - .1, 1.4, 1.4])) return 'Leave room for the package'; if (q.air && p.k !== 'tag') return '';
   if (m.ground.some(g => tbHit(R, g))) return 'That is solid ground'; for (const o of W.P) if (!o.gone && o !== over && !TB[o.k][5]?.air) { if (tbHit(R, [o.x, o.y, o.w, o.h])) return 'Something is there already'; if (o.bx !== undefined && tbHit(R, [o.bx, o.by, 1, 2])) return 'Something is there already'; } return '';
 }
 /* Is there any open space joining start and gate? Only permanent, unmoving blocks count, so a "no" is certain. Also gives each tile its distance to the gate. */

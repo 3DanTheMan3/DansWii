@@ -1,0 +1,1 @@
+const {open}=require('./pw');(async()=>{const o=await open({w:+process.argv[2],h:+process.argv[3],touch:process.argv[4]==='touch'});const p=await o.mk();await p.evaluate(()=>{Store.make({name:'Dan',color:'#3867d6'});UI.me();UI.home()});await p.waitForTimeout(4000);await p.screenshot({path:`/tmp/home_${process.argv[2]}.jpg`,type:'jpeg',quality:86});process.exit(0)})()

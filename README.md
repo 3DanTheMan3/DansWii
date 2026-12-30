@@ -46,6 +46,12 @@ Press **Layout** on the home screen. **Colors** changes the buttons and the room
 - **Past games:** **Memories** also keeps the last 120 games and the running score with each friend.
 - All of this is stored in the browser. Clearing its site data deletes it, and Safari can clear it after a week of not visiting unless the site is on your Home Screen. **Settings > Back up** makes a code that carries players, friends and scores to another device. Photos are not part of it.
 
+## Maps, stars and gear
+- Every game with more than one place opens a screen with a picture of each before it starts.
+- Each game finished gives 1 star in that game, a win gives 2. Stars open gear for it: cars, wheels and extras for Kart Racing and Rocket Soccer, balls, rackets, clubs, gloves, blades, blasters, shirts and outfits for the others. Change it in the garage or locker on the game's page.
+- Stars from all games together open headgear, back gear, finishes and trails for your character (**Edit player > Upgrades**). Gear changes looks, never strength or speed.
+- **Trap Builder** works differently: four animals are there from the start, and one more waits in a package on each of its 16 maps. Maps open as you reach the gate.
+
 ## Secrets
 There are hidden things in every game and on the home screen. Nothing on the site says where. What has been found is listed under **Trophies**.
 
@@ -65,4 +71,4 @@ Anything in this file is public, so only use accounts made for this.
 Players, friends, scores and settings stay in the browser that made them. No sign-up and no tracking. A room code lets anyone who has it join, so share it only with people you want in.
 
 ## Tests
-With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/tvmode.js` (TV screen and bots), `node tests/onetv.js` (one phone and a TV), `node tests/app.js` and `node tests/offline.js` (the app), `node tests/finish.js` (every mode to the end), `node tests/clock.js` (every clock runs out), `node tests/leak.js` (memory), `node tests/motion.js` and `node tests/motion2.js` (movement), `node tests/looks.js` (palettes and backgrounds), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.
+With Node and Playwright: `node tests/names.js`, `node tests/snd.js` (tunes), `node tests/fx.js` (effects), `node tests/social.js` (friends, photos, history), `node tests/tvmode.js` (TV screen and bots), `node tests/onetv.js` (one phone and a TV), `node tests/app.js` and `node tests/offline.js` (the app), `node tests/finish.js` (every mode to the end), `node tests/clock.js` (every clock runs out), `node tests/leak.js` (memory), `node tests/motion.js` and `node tests/motion2.js` (movement), `node tests/looks.js` (palettes and backgrounds), `node tests/brkit.js` and `node tests/brbal.js` (special moves), `node tests/trworld.js`, `node tests/trpairs.js`, `node tests/ragcore.js 30`, `node tests/shmap.js`, `node tests/smoke.js`, `node tests/tut.js`, `node tests/skippic.js 852x393` (the Skip tutorial button), `node tests/cover.js` (buttons under other things), `node tests/holes.js` (textures), `node tests/cheat.js`, `node tests/placeshot.js`, `node tests/join.js`, `node tests/relay.js`, `node tests/far.js`.

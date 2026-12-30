@@ -1,0 +1,9 @@
+// pictures of Trap Builder maps as they look in a match: node trgal.js maps out [state]
+const {open}=require('./pw');const {execFileSync}=require('child_process');(async()=>{const maps=(process.argv[2]||'8,9,10,11,12,13,14,15').split(',').map(Number),out=process.argv[3]||'/tmp/m.jpg',mode=process.argv[4]||'all';const o=await open({w:960,h:600});const p=await o.mk();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log('LOG',m.text().slice(0,300)));
+await p.evaluate(()=>{Store.make({name:'Dan',color:'#3867d6'});UI.me();UI.home();Store.dev.quality='high';UI.qual();R.off=true;UI.localOn=true;window.SHOT=()=>{while(Face.q.size)Face.shoot();R.off=false;const rq=window.requestAnimationFrame;window.requestAnimationFrame=()=>0;UI.last=performance.now()-16;UI.frame(performance.now());R.off=true;window.requestAnimationFrame=rq}});const F=[];
+for(const m of maps){await p.evaluate(([m,mode])=>{Store.d.trap={a:mode==='pack'?{}:{},n:999};UI.play('traps',{...UI.optsFor('traps'),map:m,cpu:3});const g=UI.game;g.o.time=90;for(let i=0;i<120*60&&!(g.st==='run'&&g.t>(+mode||3));i++){if(i%60===0)Local.pad.hits.A=1;g.step(1/120)}if(isNaN(+mode)){for(let i=0;i<120;i++){g.frame(1/60)}g.frame=function(){const m=this.map,s=Math.min(R.w/(m.W+1),(R.h-0)/(m.H+2));this.vw={x:m.W/2,y:m.H/2+.6,s}}}document.querySelectorAll('.tb-log,.strip,.pauseb,#tip').forEach(e=>e.style.visibility='hidden')},[m,mode]);await p.evaluate(()=>SHOT());await p.waitForTimeout(150);const f=`/tmp/tg${m}.png`;await p.screenshot({path:f});F.push(f)}
+execFileSync('python3',['-c',`
+import cv2,numpy as np,sys
+F=sys.argv[2:];a=[cv2.resize(cv2.imread(f),(768,480),interpolation=cv2.INTER_AREA) for f in F]
+while len(a)%2:a.append(np.zeros_like(a[0]))
+cv2.imwrite(sys.argv[1],np.vstack([np.hstack(a[i:i+2]) for i in range(0,len(a),2)]),[1,86])`,out,...F]);console.log("made");process.exit(0)})()

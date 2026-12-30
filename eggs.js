@@ -72,7 +72,7 @@ const Eggs = {
   place() { const f = EHIDE[this.on], g = UI.game; if (!f || !g) return; const L = f(g); if (!L) return; const k = JSON.stringify(L.map(q => q[1])); if (k === this.key) return; this.key = k; this.pets = L.map(([k, p, ry, act, s], i) => ({ k, p, ry, act, sc: s || 1, i, t: 9, id: this.on + '.' + k })); },
   /* once a picture, before the game draws itself */
   draw(dt) {
-    if (!this.on || !UI.game) return; const g = UI.game; this.w += dt; if (this.w > .05) { try { EWATCH[this.on]?.(g, this.s, this.w); if (this.on !== 'traps') this.place(); this.near(g); } catch (e) { if (window.PARLOR_NET) console.error('egg ' + this.on + ' ' + e.message); } this.w = 0; }
+    if (!this.on || !UI.game || UI.game instanceof Tutor) return; const g = UI.game; this.w += dt; if (this.w > .05) { try { EWATCH[this.on]?.(g, this.s, this.w); if (this.on !== 'traps') this.place(); this.near(g); } catch (e) { if (window.PARLOR_NET) console.error('egg ' + this.on + ' ' + e.message); } this.w = 0; }
     for (const q of this.pets) this.pet(q, dt); this.stepWalk(dt);
   },
   pet(q, dt) { q.t += dt; const cat = q.k === 'cat', glad = q.t < 4, a = glad ? cat ? q.t < 2.6 ? 'stretch' : 'sit' : q.t < 2.6 ? 'bow' : 'sit' : q.act, t = glad ? cat ? q.t * 1.6 : q.t : R.time + q.i * 3.7; if (q.was !== a) { q.from = q.was; q.was = a; q.m = 0; } q.m = Math.min(1, (q.m || 0) + dt * 3.4); Pets.draw(q.k, M.at(q.p[0], q.p[1], q.p[2], q.ry, q.sc), a, t, { from: q.from, mix: q.from ? q.m : 1, glad }); if (glad && Math.random() < dt * 5) FX.add([q.p[0] + rnd(-.15, .15), q.p[1] + .4 * q.sc, q.p[2] + rnd(-.15, .15)], [rnd(-.1, .1), .7, 0], { life: 1.1, s: .05 * q.sc, s1: .1 * q.sc, c: '#ff7f9e', a: .9 }); },
