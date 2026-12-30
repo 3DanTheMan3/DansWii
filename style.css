@@ -499,3 +499,13 @@ body:not(.touch) #touch .c-stick2,body:not(.touch) #touch .c-fire2{display:none}
 .over .c-item.has{background:linear-gradient(#fff4cf,#ffd257);box-shadow:inset 0 0 0 3px #fff,0 3px 10px #0003}
 /* the stars you picked up stand beside the item, not on top of your place */
 body.touch .vw:not(.split) .k-sp{left:calc(3cqw + clamp(58px,17cqmin,120px) + 26px);top:calc(max(3cqh,10px) + 14px)}
+
+/* the phone as controller: Back, Recenter, Motion and Home share one row */
+.solo .c-small{gap:8px}.solo .c-small .c-pill{min-width:0;padding:0 4px;font-size:clamp(13px,4vw,17px)}
+.c-mot{align-content:center;gap:1px}.c-mot small{font-size:13px;font-weight:600;color:var(--quiet)}
+.c-mot[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--c,var(--acc)),0 4px 14px #1b213018}.c-mot[aria-pressed=true] small{color:var(--ink)}
+.c-track small{color:var(--quiet);font-size:15px}
+.solo.ctl-menu .c-main{flex:none;aspect-ratio:1;height:auto}
+@media(max-width:359px){.solo.ctl-menu .c-main{width:104px;font-size:20px}}
+/* held sideways: the pad on one side, the buttons on the other, and the row below stays on the screen */
+@media(orientation:landscape) and (max-height:560px){.solo.ctl-menu{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;gap:12px 18px;padding:10px calc(16px + var(--sr)) calc(12px + var(--sb)) calc(16px + var(--sl))}.solo.ctl-menu .c-small{grid-area:2/1/3/3}.solo.ctl-menu.lefty{grid-template-columns:auto minmax(0,1fr)}.solo.ctl-menu.lefty .c-track{grid-area:1/2}}
