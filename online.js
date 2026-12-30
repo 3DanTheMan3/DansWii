@@ -73,12 +73,12 @@ Object.assign(Net, {
   /* one event of a moment: [who, what changed, values], [who, 'a', button, value], [who, 'l', here or not], ['f'] everybody lets go */
   event(e) {
     if (e[0] === 'c') { if (!this.host && e[1] !== this.sum() && !this.dr) { this.dr = 1; console.warn('out of step at', this.f); this.send('d'); } return; } if (e[0] === 'f') { this.pads.forEach((p, i) => { p.feed(this.obj(this.cur[i])); p.flush(); }); return; } const i = e[0], p = this.pads[i]; if (!p) return;
-    if (e[1] === 'a') return void Sim.run(() => { const f = this.acts.get(String(e[2])); if (f && (f.h === null || f.h === p)) f.f(e[3], p); }); if (e[1] === 'l') { p.live = !!e[2]; return; }
+    if (e[1] === 'a') return void Sim.run(() => { const f = this.acts.get(String(e[2])); if (!f) console.warn('unknown button', this.d?.id, e[2]); else if (f.h === null || f.h === p) f.f(e[3], p); }); if (e[1] === 'l') { p.live = !!e[2]; return; }
     if (typeof e[1] === 'object') { p.feed(e[1]); return; } const c = this.cur[i]; let n = 2; for (let k = 0; k < 12; k++) if (e[1] & 1 << k) c[k] = e[n++]; p.feed(this.obj(c));
   },
   obj: c => ({ b: c[0], k: c[1], t: c[2], w: c[3], j: [c[4], c[5]], q: [c[6], c[7]], m: c[8], p: [c[9], c[10], c[11]] }), zero: () => [0, BTN.map(() => 0).join('.'), 0, '0,0,0,0,0,0', 0, 0, 0, 0, 0, 500, 500, 0],
   /* a fingerprint of the match, to notice if two devices ever disagree */
-  sum() { const g = UI.game; if (!g || UI.scr !== 'game') return 0; let s = Sim.n + '|' + g.st; for (const k of ['P', 'R', 'F', 'A', 'M', 'C', 'pl']) if (Array.isArray(g[k])) for (const o of g[k]) if (o && typeof o === 'object') for (const q of k === 'F' ? ['hp', 'score'] : ['x', 'y', 'z', 'hp', 'score', 'pts']) if (typeof o[q] === 'number') s += ',' + o[q]; let h = 7; for (let i = 0; i < s.length; i++) h = h * 31 + s.charCodeAt(i) | 0; return h; },
+  sum() { const g = UI.game; if (!g || UI.scr !== 'game') return 0; let s = Sim.n + '|' + g.st; for (const k of ['P', 'R', 'F', 'A', 'M', 'C', 'pl']) if (Array.isArray(g[k])) for (const o of g[k]) if (o && typeof o === 'object') for (const q of k === 'F' ? ['hp', 'score'] : ['x', 'y', 'z', 'hp', 'score', 'pts']) if (typeof o[q] === 'number') s += ',' + o[q]; /* what everyone has picked before the start */ for (const p of g.humans || g.hum || []) if (p) s += '|' + [p.rdy ? 1 : 0, p.kr, p.sty, Array.isArray(p.g) ? p.g.join('.') : '', p.a?.ok ? 1 : 0, Array.isArray(p.a?.W) ? p.a.W.join('.') : '', p.ok ? 1 : 0]; let h = 7; for (let i = 0; i < s.length; i++) h = h * 31 + s.charCodeAt(i) | 0; return h; },
   /* a long run without any change is one number */
   pack(L, a, b, max = 7000) { const o = []; let n = 0, s = 0, i = a; for (; i < b && s < max; i++) { const e = L[i]; if (!e) { n++; continue; } if (n) { o.push(n); n = 0; } o.push(e); s += JSON.stringify(e).length; } if (n) o.push(n); return o; },
 
