@@ -12,13 +12,13 @@ const Press = {
   down(e) {
     this.lift(); if (e.touches.length > 1) return; const q = e.changedTouches[0], t = e.target; if (!t?.closest || t.closest('[data-z],[data-b],[data-raw],canvas:not(#gl)')) return; let b = t.closest(this.SEL), miss = 0; if (b?.matches('input,select,textarea,label')) return;
     /* buttons that act the moment they are touched must not act again */ for (let n = t; n && n !== document; n = n.parentNode) if (n.ontouchstart) return;
-    if (!b || b.classList.contains('dio')) { b = this.near(q.clientX, q.clientY, UI.scr === 'game' && !$('#sheet') ? 10 : 18); miss = 1; } if (!b) return; this.cur = { b, miss, x: q.clientX, y: q.clientY, t: performance.now(), s: this.scroll(b), id: q.identifier }; b.classList.add('down');
+    if (!b || b.classList.contains('dio')) { b = this.near(q.clientX, q.clientY, UI.scr === 'game' && !$('#sheet') ? 10 : 18); miss = 1; } if (!b) return; this.cur = { b, miss, x: q.clientX, y: q.clientY, t: performance.now(), at: e.timeStamp, s: this.scroll(b), id: q.identifier }; b.classList.add('down');
   },
   /* the finger may slide, but not go off scrolling or somewhere else */
   gone(e) { const c = this.cur, q = [...e.changedTouches].find(q => q.identifier === c.id); return q && (Math.hypot(q.clientX - c.x, q.clientY - c.y) > (c.miss ? 16 : 34) || Math.abs(this.scroll(c.b) - c.s) > 5); },
   move(e) { if (this.cur && this.gone(e)) this.lift(); },
   up(e) {
-    const c = this.cur; if (!c || ![...e.changedTouches].some(q => q.identifier === c.id)) return; const no = this.gone(e) || !c.b.isConnected || performance.now() - c.t > 1200; this.lift(1); if (no) return;
+    const c = this.cur; if (!c || ![...e.changedTouches].some(q => q.identifier === c.id)) return; const no = this.gone(e) || !c.b.isConnected || /* by the clock of the finger, not of a busy phone */ e.timeStamp - c.at > 3000; this.lift(1); if (no) return;
     if (c.miss) { this.own = performance.now(); setTimeout(() => this.fire(c.b), 0); } /* the browser's own click comes first, if it is coming at all */ else setTimeout(() => { if (this.clicked < c.t) this.fire(c.b); }, 70);
   },
   fire(b) { if (!b.isConnected || !this.usable(b)) return; this.own = performance.now(); this.pass = 1; try { b.click(); } finally { this.pass = 0; } },
